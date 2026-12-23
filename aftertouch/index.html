@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <meta name="description" content="Matt Cottrell’s Aftertouch turns a drawn gesture into a short melody and a printable score. Play it in your browser.">
+  <meta property="og:title" content="Aftertouch — Matt Cottrell">
+  <meta property="og:description" content="A drawing instrument you can hear.">
+  <meta property="og:image" content="./poster.webp">
+  <title>Aftertouch · Matt Cottrell</title>
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" href="./fonts/BricolageGrotesque-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <script type="module" src="./instrument.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to instrument</a>
+  <header class="mast wrap">
+    <a class="wordmark" href="./" aria-label="Matt Cottrell, home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Matt Cottrell</a>
+    <span class="role">Product designer</span>
+    <nav aria-label="Main"><a href="#studio">Studio note</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <section aria-labelledby="instrument-title">
+      <div class="title-row">
+        <h1 id="instrument-title">Aftertouch<span>.</span></h1>
+        <p>A drawing instrument you can hear. <br class="desktop-break">Trace a line, then play it back.</p>
+      </div>
+      <div class="machine">
+        <div class="screen">
+          <canvas id="score" width="1200" height="540" tabindex="0" aria-label="Drawing surface" aria-describedby="pad-help">
+            A line of purple loops traces a gesture across a pear-green field.
+          </canvas>
+          <img class="poster" src="./poster.webp" width="1200" height="540" alt="The Drift score, a ribbon of violet loops tracing a long, curved gesture.">
+        </div>
+        <div class="controls">
+          <div class="panel-title"><h2>Score controls</h2><span class="speaker" aria-hidden="true"></span></div>
+          <button type="button" id="play" class="play">Play</button>
+          <fieldset class="presets">
+            <legend>Starting shape</legend>
+            <div><button type="button" data-preset="drift" aria-pressed="true">Drift</button><button type="button" data-preset="stairs" aria-pressed="false">Stairs</button><button type="button" data-preset="loop" aria-pressed="false">Loop</button></div>
+          </fieldset>
+          <span id="status" class="status" role="status">Drift is ready to play.</span>
+          <div class="utilities"><button type="button" id="save">Save PNG</button><button type="button" id="reset">Reset</button></div>
+        </div>
+      </div>
+      <div class="caption">
+        <p id="pad-help">Drag across the score to draw a new phrase.</p>
+        <details><summary>Keyboard controls</summary><p>Focus the drawing surface. Arrow keys extend the line. Shift + arrow starts a new line. Space plays or stops. You can also tab to any starting shape.</p></details>
+      </div>
+      <noscript><style>.screen canvas{visibility:hidden}.controls,.caption{display:none}.machine{grid-template-columns:1fr}.screen{border:0}</style><p class="static-note">This is the Drift score. Turn on JavaScript to draw and hear your own.</p></noscript>
+    </section>
+    <section class="studio" aria-labelledby="studio-title" id="studio">
+      <div class="studio-label">Studio note</div>
+      <div><h2 id="studio-title">What does a line sound like?</h2>
+      <p>I’m Matt Cottrell, a product designer who works in code. I built Aftertouch to see how much of an instrument you could learn from a single stroke. Here, a line near the top of the page sounds higher than one near the bottom. A loop brings you back to notes you’ve already heard.</p>
+      <p>I like that a mark can do two jobs. You can listen for the shape with your eyes closed, then take the same gesture away as a print.</p></div>
+    </section>
+  </main>
+  <footer id="contact"><div class="wrap foot">
+    <div><h2>Matt Cottrell</h2><p>Product design &amp; creative coding</p><p><a href="../">All site studies</a></p></div>
+    <a href="https://www.linkedin.com/in/classiccottrell/">Get in touch on LinkedIn <span aria-hidden="true">↗</span></a>
+  </div></footer>
+</body>
+</html>

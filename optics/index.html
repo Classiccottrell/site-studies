@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070809">
+    <title>Matthew A. Cottrell · Product designer</title>
+    <meta name="description" content="Product design, accessibility, creative tools, essays and ink portraits by Matthew A. Cottrell.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22mark%22%20viewBox%3D%220%200%2048%2048%22%20aria-hidden%3D%22true%22%20fill%3D%22%23698994%22%3E%3Cellipse%20transform%3D%22rotate(27%2024%2024)%22%20cx%3D%2210%22%20cy%3D%2224%22%20rx%3D%222.74%22%20ry%3D%2212%22%2F%3E%3Cellipse%20transform%3D%22rotate(27%2024%2024)%22%20cx%3D%2217%22%20cy%3D%2224%22%20rx%3D%222.74%22%20ry%3D%2219%22%2F%3E%3Cellipse%20transform%3D%22rotate(27%2024%2024)%22%20cx%3D%2224%22%20cy%3D%2224%22%20rx%3D%222.74%22%20ry%3D%2222%22%2F%3E%3Cellipse%20transform%3D%22rotate(27%2024%2024)%22%20cx%3D%2231%22%20cy%3D%2224%22%20rx%3D%222.74%22%20ry%3D%2219%22%2F%3E%3Cellipse%20transform%3D%22rotate(27%2024%2024)%22%20cx%3D%2238%22%20cy%3D%2224%22%20rx%3D%222.74%22%20ry%3D%2212%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* ClassicCottrell design system — 2026-07-10 */
+/* DO NOT EDIT THIS BLOCK — copy it verbatim when creating new HTML pages. */
+:root{
+  --bg:#f9f5f1;--surface:#fffdfb;
+  --ink:#2c2c2c;--ink-2:#4a463f;--muted:#77726a;--rule:#e4ddd2;
+  --accent:#437057;--accent-hover:#2f4f3e;--accent-ink:#f9f5f1;
+  --accent-soft:#e2ebe4;--accent-soft-ink:#2f4f3e;
+  --ok:#437057;--warn:#a07d33;--fail:#b4462f;
+  --radius:0.625rem;--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --sans:"Red Hat Display",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Rosarivo",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1e1c;--surface:#262825;
+    --ink:#f2ede5;--ink-2:#cfcac0;--muted:#a7a297;--rule:rgba(255,255,255,.12);
+    --accent:#7fa88c;--accent-hover:#a9c4b3;--accent-ink:#16211a;
+    --accent-soft:#33413a;--accent-soft-ink:#cfe0d5;
+    --ok:#7fa88c;--warn:#c2a878;--fail:#d9694f;--shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:60rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+a{color:var(--accent)}
+header.site{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(120%) blur(12px);border-bottom:1px solid var(--rule)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px}
+.wordmark{font-family:var(--mono);font-size:.875rem;font-weight:600;color:var(--ink);text-decoration:none}
+.wordmark .pr{color:var(--accent)}
+.back{font-family:var(--mono);font-size:.78rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--rule);padding:.4rem .75rem;border-radius:var(--radius)}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:clamp(2.5rem,6vw,4rem) 0}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;color:var(--muted);margin:0 0 .5rem}
+h1{color:var(--ink);font-weight:700;font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem);letter-spacing:-.02em;line-height:1.1;margin:.3rem 0 1rem}
+h2{color:var(--ink);font-weight:600;font-size:1.375rem;line-height:1.25;margin:2rem 0 .75rem}
+h3{color:var(--ink);font-weight:600;font-size:1.125rem;margin:1.5rem 0 .5rem}
+h4{color:var(--ink);font-weight:600;font-size:1rem;margin:1rem 0 .5rem}
+p{max-width:68ch;margin:0 0 1rem}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:60ch;line-height:1.6}
+ul,ol{max-width:68ch;padding-left:1.5rem;margin:.5em 0}
+li{margin:.35rem 0}
+code{font-family:var(--mono);font-size:.85rem;background:var(--accent-soft);color:var(--accent-soft-ink);padding:2px 6px;border-radius:calc(var(--radius)/2)}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem;overflow-x:auto;margin:1rem 0}
+pre code{background:none;color:var(--ink-2);padding:0;font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;max-width:68ch;margin:1rem 0}
+th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;font-weight:600;padding:.6rem .8rem;border-bottom:2px solid var(--rule)}
+td{font-size:.92rem;padding:.6rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:hover{background:var(--accent-soft)}
+hr{border:none;border-top:1px solid var(--rule);margin:2rem 0}
+.card{border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:1.1rem 1.375rem;margin:1.5rem 0;box-shadow:var(--shadow);max-width:68ch}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.875rem;font-weight:600;padding:0 1.1rem;min-height:2.5rem;border-radius:var(--radius);text-decoration:none;background:var(--accent);color:var(--accent-ink);border:1px solid transparent;transition:background .15s}
+.btn.alt{background:transparent;color:var(--accent);border-color:var(--rule)}
+.btn:hover{background:var(--accent-hover)}
+.btn.alt:hover{background:var(--accent-soft);border-color:var(--accent)}
+footer.site{border-top:1px solid var(--rule);margin-top:3rem}
+footer.site .wrap{padding:2rem 0;color:var(--muted);font-size:.85rem}
+footer.site a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius)}
+  .subnav{border-bottom:1px solid var(--rule)}
+  .subnav .wrap{padding:.55rem clamp(1.25rem,5vw,3rem)}
+    
+/* editorial display type — ClassicCottrell */
+h1,h2,.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:0}
+</style>
+<style>
+@font-face{font-family:Hanken;src:url(assets/fonts/HankenGrotesk-latin-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Jet;src:url(assets/fonts/JetBrainsMono-Regular.woff2) format('woff2');font-display:swap}
+html{color-scheme:dark;background:#070809}
+.optics{
+  --bg:#070809;--sans:Hanken,Helvetica,Arial,sans-serif;--serif:var(--sans);--mono:Jet,monospace;
+  --ink:#f5f6f6;--ink-2:#d4d7da;--muted:#a1a7ac;--rule:#333638;--accent:#91ecdd;
+  --edge:clamp(24px,4.3vw,115px);--head:clamp(84px,12svh,130px);--foot:clamp(30px,6.5vh,90px);
+  --size:clamp(16px,1.29vw,22px);
+  color:var(--ink);overflow-x:clip;font-size:var(--size);letter-spacing:-.018em;
+}
+.optics :where(h1,h2,h3,p,figure,ul){margin:0}
+.optics main,.optics main>.wrap{padding:0}
+.optics .wrap{max-width:none;padding:0 var(--edge)}
+.optics a,.optics button{color:inherit;cursor:pointer;text-decoration:none}
+.optics button{font:inherit;letter-spacing:inherit;background:none;padding:0;border:0}
+.optics svg{width:1em;height:1em;flex-shrink:0;display:inline-block;vertical-align:middle}
+.optics img{display:block;max-width:100%;height:auto}
+.optics [hidden]{display:none!important}
+.optics :focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:0}
+.visually-hidden,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:10px;left:10px;z-index:20;background:var(--bg);padding:1em}
+.optics header.site{z-index:8;height:0;top:0;background:none;backdrop-filter:none;border:0}
+.optics header.site .wrap{height:var(--head);background:linear-gradient(var(--bg) 5%,#070809eb 45%,transparent);padding-bottom:6px}
+.optics header.site nav,.links,.spread,.crumb,footer.site .wrap,footer.site .wrap>*{display:flex;align-items:center;gap:clamp(20px,2.5vw,50px)}
+.optics header.site nav,.optics .menu{font-size:clamp(15px,1.2vw,20px);letter-spacing:-.012em;font-weight:480}
+.optics .wordmark{font:610 clamp(19px,1.59vw,25px)/1.05 var(--sans);letter-spacing:-.045em;display:inline-flex;align-items:center;gap:14px}
+.wordmark small{display:block;margin-top:.24em;font-size:.77em;color:#b4b7bb;font-weight:440;letter-spacing:-.016em}
+.optics .mark{width:2.05em;height:2.05em}
+.optics .out{width:.91em;height:.91em;margin-left:.24em;vertical-align:-.105em}
+#menu>a,.menu{min-height:44px;display:inline-flex;align-items:center}
+#menu>a[aria-current="page"]{text-decoration:underline;text-underline-offset:.45em;text-decoration-thickness:1px}
+.optics .menu{display:none}
+.optics .plain{display:inline-flex;align-items:center;gap:.22em;min-height:44px;color:var(--ink);font-weight:540;line-height:1.1}
+.optics .plain .arrow{margin-left:.25em}
+.plain,.entry,.essay,header.site a,.track a,.advance,.motion,.next{transition:color .22s,background-color .22s,border-color .22s}
+.optics :is(.plain,.crumb>a,.profile-copy p a,#menu>a,footer a,.next):hover{color:var(--accent)}
+.room{
+  --glow:43,113,136;--tone:#80eedf;--art:min(115svh,87vw);
+  position:relative;isolation:isolate;height:100vh;height:100svh;min-height:30rem;overflow:hidden;
+  background:radial-gradient(ellipse 50% 67% at 56% 48%,rgba(var(--glow),.19),transparent 88%),var(--bg);
+}
+.room.r1{--glow:138,59,27;--tone:#ff9452}
+.room.r2{--glow:80,139,74;--tone:#d0fb60}
+.room.r3{--glow:91,51,152;--tone:#bbabff;--art:min(128svh,92vw)}
+.room:before,.room:after{position:absolute;pointer-events:none;inset:0;content:""}
+.room:before{background:radial-gradient(ellipse 31% 3% at 56% 90%,rgba(var(--glow),.1),transparent)}
+.room:after{z-index:0;opacity:.18;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.28' d='M0 0h190v170H0z'/%3E%3C/svg%3E")}
+.sculpture{position:absolute;inset:0;pointer-events:none}
+.sculpture>*{pointer-events:auto}
+.optics :is([tabindex="-1"],.sculpture):focus-visible{outline:none}
+.plinth{position:absolute;top:49%;left:56%;transform:translate(-50%,-50%);width:var(--art);aspect-ratio:10/9;user-select:none;touch-action:pan-y pinch-zoom}
+.plinth :is(img,canvas){width:100%;height:100%;position:absolute;inset:0}
+.plinth.live img{visibility:hidden}
+.live canvas{cursor:grab}
+.live canvas:active{cursor:grabbing}
+.label{position:absolute;bottom:var(--foot);left:var(--edge);z-index:1;isolation:isolate}
+.label:before{content:"";position:absolute;inset:-20% -25% -40% -30%;background:radial-gradient(closest-side,#070809b0,transparent);z-index:-1;pointer-events:none}
+.kicker,.track,.index-no,.essay time,.entry time,.spread sup{font:400 clamp(11px,.91vw,15px)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.055em}
+.label .kicker{display:flex;align-items:center;gap:1.05em;color:var(--ink-2)}
+.signal{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tone);box-shadow:0 0 13px color-mix(in srgb,var(--tone),transparent 50%)}
+.separate{color:#848e95}
+.optics .label h2{margin:.07em 0 0 -.05em;font-size:clamp(98px,min(12.5vw,20svh),270px);line-height:.96;letter-spacing:-.066em;font-weight:435;display:flex;align-items:center;gap:.18em}
+.optics .r2 h2,.optics .r3 h2{font-size:clamp(80px,min(9.55vw,18svh),230px)}
+.label .arrow{height:.36em;width:.36em;transform:rotate(-45deg);stroke-width:1.25;transition:transform .4s}
+.label:hover .arrow{transform:rotate(0deg) translateX(.1em)}
+.sculpture:focus-visible .label{outline:2px solid var(--tone);outline-offset:10px}
+.controls{position:fixed;inset:0;z-index:3;pointer-events:none;--tone:#8ae8d9}
+.controls button,.controls a{pointer-events:auto}
+.track{position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);display:grid;gap:7px}
+.track a{height:46px;width:76px;display:flex;align-items:center;gap:15px;justify-content:flex-end;color:var(--muted);position:relative}
+.track b{height:1px;width:40px;background:#666;transform-origin:right;transform:scaleX(calc(18 / 40));transition:transform .3s}
+.track span{position:absolute;right:100%;opacity:0;white-space:nowrap;background:var(--bg);padding:.6em;transform:translateX(12px);transition:opacity .2s,transform .2s}
+.track a:hover span,.track a:focus-visible span{transform:none;opacity:1}
+.track a:is(:hover,[aria-current]){color:var(--ink)}
+.track a[aria-current] b{transform:none;background:var(--tone)}
+.handling,.gesture,.optics .motion,.optics .advance{display:flex;align-items:center;justify-content:center}
+.handling,.advance{position:absolute;bottom:var(--foot);right:var(--edge)}
+.handling{right:calc(var(--edge) + 76px);height:55px;gap:10px}
+.gesture{gap:.55em;font-size:clamp(14px,1.11vw,18px);color:var(--ink-2)}
+.gesture svg{width:1.5em;height:1.5em;stroke-width:1.2}
+.optics .motion{width:44px;height:44px;color:var(--muted);font-size:21px}
+.motion svg{stroke-width:2}
+.motion:not(.stopped) .play,.stopped .pause{display:none}
+.optics .advance{border:1px solid #ffffff60;height:55px;width:55px;border-radius:50%;font-size:27px}
+.advance svg{transform:rotate(90deg);stroke-width:1.25}
+.optics .advance:hover,.optics .motion:hover{border-color:var(--ink);color:var(--ink)}
+.page{padding:calc(var(--head) + clamp(32px,6vh,100px)) var(--edge) 7vw;margin:auto;max-width:2000px}
+.index{min-height:100svh}
+.spread,.crumb,footer.site .wrap{justify-content:space-between}
+.optics .display,.profile h1,.next strong{margin:0 0 0 -.045em;font:425 clamp(68px,10.6vw,192px)/.97 var(--sans);letter-spacing:-.065em;text-wrap:balance}
+.optics .display.long{font-size:clamp(56px,7.35vw,146px)}
+.spread{margin-bottom:clamp(32px,5vw,104px);align-items:flex-end}
+.spread sup{margin:1em 0 0 .9em;color:var(--accent);vertical-align:top;display:inline-block}
+.spread .plain{margin-bottom:.45em}
+.entry,.essay,.next{display:grid;align-items:center;border-top:1px solid var(--rule);gap:1.7vw}
+.entry{grid-template-columns:3.5em 1fr 20% 7em auto;min-height:clamp(76px,7.1vw,136px)}
+.entry :is(span,time),.essay time,.spec span,.next span{color:var(--muted)}
+.entry time{text-align:right}
+.entry h3,.essay h2,.chapter h2,.drawings h2{font-weight:440;font-size:clamp(27px,2.7vw,54px);line-height:1.08;letter-spacing:-.051em;margin:0}
+.entry .arrow,.essay .out{font-size:1.6em;stroke-width:1.3}
+.entry .arrow,.next .arrow,.essay .out{transition:transform .3s}
+.entry:hover .arrow,.next:hover .arrow{transform:translateX(.2em)}
+.essay:hover .out{transform:translate(.13em,-.13em)}
+.entry:hover h3,.essay:hover h2{color:var(--accent)}
+.essay{grid-template-columns:16% 16% 1fr auto;padding:1.8vw 0}
+.essay img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#141516}
+.essay img[src$="boss.png"]{object-fit:contain}
+.essay p,.profile p,.copy p{color:var(--ink-2);margin-top:.55em;line-height:1.51}
+.essay p{max-width:54ch}
+.crumb{font-size:.94em;margin-bottom:4.1vw}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;gap:12px}
+.crumb a:first-child svg{transform:rotate(180deg)}
+.lead .kicker,.profile .kicker,.chapter figcaption,.portrait .kicker,.profile figcaption,.drawings figcaption{color:var(--muted)}
+.lead{display:grid;grid-template-columns:48% 46%;justify-content:space-between;align-items:center;margin-bottom:4.5vw}
+.optics .lead .display{font-size:clamp(60px,8.1vw,152px);margin-top:.15em}
+.optics .lead .display.long{font-size:clamp(43px,5.7vw,108px)}
+.lead figure img{outline:1px solid #ffffff1f;outline-offset:-1px}
+.lead figcaption{color:var(--muted)}
+.lead .enlarge img{max-height:37vw;object-fit:cover;object-position:top}
+.optics .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5vw}
+.optics .strip .enlarge{padding:0}
+.chapter .copy{display:grid;align-items:start;justify-content:space-between;gap:4vw}
+.intro{display:grid;gap:1.8vw;margin-top:2.1vw}
+.intro p{font-size:clamp(23px,2.3vw,44px);letter-spacing:-.039em;line-height:1.19}
+.spec{display:grid}
+.spec b{font-weight:600}
+.links{flex-wrap:wrap;gap:0 1.6em;margin-top:1em}
+.links .plain,.profile-copy p a{text-decoration:underline;text-underline-offset:.26em;text-decoration-thickness:1px}
+.facts{list-style:none;display:flex;justify-content:space-between;flex-wrap:wrap;padding:1.2em 0;border-block:1px solid var(--rule);max-width:none;gap:.7em 1.5em}
+.facts li{margin:0;color:var(--ink-2)}
+.chapter{margin-top:7vw}
+.chapter .copy{grid-template-columns:35% 54%}
+.copy p{font-size:1.12em;margin-top:1.2em;max-width:52ch}
+.copy p:first-child{margin-top:0}
+.chapter figure{margin-top:4.3vw}
+.optics .enlarge{display:block;position:relative;width:100%;cursor:zoom-in}
+.enlarge img{width:100%}
+.enlarge svg{position:absolute;bottom:18px;right:18px;width:40px;height:40px;padding:10px;color:white;background:#08090bc4;border:1px solid #ffffff44;border-radius:50%}
+.enlarge:hover svg{background:#111}
+.chapter .enlarge{background:#16181a;padding:5vw}
+.chapter .enlarge img{max-width:min(100%,1360px);max-height:90vh;width:auto;margin:auto}
+.optics figcaption{font-size:.89em;margin-top:.98em;line-height:1.48}
+.sample{display:flex;align-items:center;justify-content:space-evenly;min-height:26vw;background:#101214;overflow:hidden}
+.rings img{width:52%}
+.rings b{display:block;font-size:1.65em;letter-spacing:-.05em;font-weight:520;color:white}
+.rings b+b{margin-top:1em}
+.rings div{color:var(--muted)}
+.rules{display:grid;align-content:center;padding:3vw;gap:1em}
+.rules>div{display:grid;grid-template-columns:25% 1fr;align-items:center;gap:10px}
+.rules b{font-size:1.6em;letter-spacing:-.045em;color:var(--accent)}
+.brutal{background:white;color:#070809;align-items:baseline;padding-top:8vw;font:700 8vw/1 var(--mono);letter-spacing:-.12em}
+.brutal b:nth-child(2){font-size:66.66%}.brutal b:nth-child(3){font-size:50%}.brutal b:nth-child(4){font-size:33.33%}.brutal b:nth-child(5){font-size:27.08%}
+.swatch span{font:normal 11vw/2.4 Georgia,serif;letter-spacing:-.07em;flex:1;text-align:center;color:#437057;background:#f9f5f1}
+.swatch span+span{background:#1c1e1c;color:#7fa88c}
+.next{grid-template-columns:20% 1fr auto;margin-top:8vw;padding-top:4vw}
+.next strong{font-size:clamp(32px,5vw,96px)}
+.next .arrow{font-size:5vw}
+.portrait,.profile,.sketches{display:grid;align-items:center;grid-template-columns:52% 40%;justify-content:space-between;gap:5vw}
+.portrait{margin-bottom:8vw}
+.portrait h2{font-size:clamp(40px,5.4vw,100px);margin:.2em 0}
+.portrait p{color:var(--ink-2)}
+.portrait:nth-of-type(2){grid-template-columns:40% 52%}
+.portrait:nth-of-type(2) figure{order:2}
+.sketches{margin-top:4vw;grid-template-columns:1fr 1fr;align-items:start}
+.profile{grid-template-columns:48% 40%;min-height:88svh}
+.profile h1{font-size:clamp(70px,8vw,158px);margin:.22em 0 .38em}
+#contact h1{font-size:min(6.7vw,134px)}
+.profile p{max-width:42ch;font-size:1.08em;margin-top:1em}
+.optics footer.site{margin:0}
+.optics footer.site .wrap{padding:2.4em var(--edge);font-size:clamp(14px,1.09vw,20px);flex-wrap:wrap}
+.optics footer.site a{color:var(--muted);text-decoration:none}
+.optics footer.site .plain{min-height:0}
+.optics dialog{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;overflow:auto;background:#070809ee;color:white;cursor:zoom-out}
+dialog::backdrop{background:#070809db}
+.optics dialog[open]{display:grid;place-items:center}
+.optics dialog img{max-width:100vw;max-height:100dvh;object-fit:contain}
+img:is([src*="/sketchbook/"],[src*="/self/"]){background:#e5e3dc}
+img[src$="/self/ink.webp"]{background:linear-gradient(135deg,#dbe1f8,#84e3dd 55%,#8aa7e1)}
+img[src$="/self/studio.webp"]{background:linear-gradient(115deg,#ffdc89,#ffb851)}
+.optics dialog button{position:fixed;top:20px;right:20px;border:1px solid #ffffff70;background:#070809c9;border-radius:50%;width:48px;height:48px;z-index:1}
+.optics dialog .zoom{right:78px}
+.zoom[aria-pressed=false] .outward,.zoom[aria-pressed=true] .in{display:none}
+dialog .zoom:not([hidden])+img{cursor:zoom-in}
+.optics dialog .zoom[aria-pressed=true]+img{max-width:none;max-height:none;cursor:zoom-out;justify-self:safe center;align-self:safe center}
+html:has(dialog[open]){overflow:hidden}
+@media (max-width:950px),(max-aspect-ratio:1/1){
+  .room{--art:min(95svh,101vw)}
+  .room.r3{--art:min(100svh,108vw)}
+  .plinth{left:51%;top:46%}
+  .optics .label h2{font-size:clamp(80px,13vw,150px)}
+  .optics .r2 h2,.optics .r3 h2{font-size:clamp(60px,9vw,100px)}
+  .track{right:2vw}
+  .track a{gap:8px;width:54px}
+  .track b{width:24px;transform:scaleX(calc(13 / 24))}
+  .optics .wordmark{font-size:18px;gap:9px}
+  .optics header.site nav{gap:18px}
+  .entry{grid-template-columns:30px 1fr 25% 92px auto}
+}
+@media (max-width:740px){
+  .optics{--edge:5.4vw;--head:86px;--foot:max(22px,env(safe-area-inset-bottom));--size:16px}
+  .optics .menu{display:flex;gap:9px}
+  .menu svg{width:22px;height:22px}
+  .optics header.site #menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;align-items:stretch;padding:0 var(--edge) 1em;background:var(--bg);border-bottom:1px solid var(--rule);max-height:calc(100dvh - var(--head));overflow-y:auto;font-size:25px;letter-spacing:-.045em}
+  #menu>a{padding:.55em 0;border-top:1px solid var(--rule);justify-content:space-between}
+  .optics header.site .menu[aria-expanded=true]+#menu{display:flex}
+  .optics header.site:has(.menu[aria-expanded=true]) .wrap{background:var(--bg)}
+  .room{--art:min(79svh,123vw)}
+  .room.r3{--art:min(82svh,128vw)}
+  .plinth{left:53%;top:43%}
+  .r1 .plinth,.r2 .plinth,.r3 .plinth{left:50%}
+  .label{bottom:calc(var(--foot) + 74px)}
+  .optics .label h2{font-size:min(23vw,12svh);letter-spacing:-.064em}
+  .optics .r2 h2,.optics .r3 h2{font-size:min(15.5vw,11.5svh)}
+  .signal{width:6px;height:6px}
+  .kicker,.track,.index-no,.essay time,.entry time,.spread sup{font-size:11px}
+  .track{display:flex;left:var(--edge);right:auto;bottom:var(--foot);top:auto;transform:none;gap:0}
+  .track a{width:46px;height:46px;justify-content:center;flex-direction:column-reverse;font-size:12px}
+  .track span{display:none}
+  .track b{width:32px;transform:none}
+  .handling,.advance{height:46px}
+  .optics .advance{width:46px;height:46px;font-size:22px}
+  .handling{right:calc(var(--edge) + 50px)}
+  .gesture{display:none}
+  .page{padding-top:calc(var(--head) + 28px);padding-bottom:64px}
+  .spread{display:block}
+  .spread .plain,.spread>.kicker{margin:.7em 0 0;display:inline-flex}
+  .optics .display{font-size:min(15.2vw,100px)}
+  .optics .display.long{font-size:clamp(40px,11vw,72px)}
+  .entry{grid-template-columns:26px 1fr auto;gap:5px 9px;align-items:center;padding:20px 0}
+  .entry h3{font-size:25px}
+  .entry span:nth-child(3){grid-column:2;font-size:14px}
+  .entry .arrow{grid-area:1/3;font-size:21px}
+  .entry time{grid-area:2/3;white-space:nowrap}
+  .essay{grid-template-columns:23% 1fr auto;align-items:start;gap:8px 14px;padding:22px 0}
+  .essay img{grid-row:1/3;aspect-ratio:1;align-self:start}
+  .essay h2{font-size:23px}
+  .essay time{grid-column:2}
+  .essay>div{grid-column:2/4}
+  .essay .out{grid-area:1/3;font-size:18px}
+  .essay p{font-size:15px}
+  .crumb{margin-bottom:32px}
+  .crumb a{gap:6px}
+  .intro,.chapter .copy,.profile,.portrait,.portrait:nth-of-type(2){grid-template-columns:1fr;gap:24px}
+  .lead{display:block;margin-bottom:30px}
+  .optics .lead .display{font-size:min(16vw,92px)}
+  .optics .lead .display.long{font-size:clamp(38px,11vw,72px)}
+  .lead .enlarge img{max-height:65svh}
+  .intro{margin:24px 0}
+  .optics .strip{gap:2vw}
+  .strip .enlarge svg{display:none}
+  .strip figcaption{font-size:13px}
+  .intro p{font-size:25px}
+  .facts{font-size:14px;gap:.5em 1.25em;justify-content:start}
+  .chapter,.next{margin-top:50px}
+  .chapter .copy{gap:15px}
+  .chapter figure{margin-top:23px}
+  .chapter .enlarge{padding:2.4vw}
+  .chapter .enlarge img{width:100%}
+  .enlarge svg{width:34px;height:34px;padding:8px;right:8px;bottom:8px}
+  .copy p{font-size:17px}
+  .next{grid-template-columns:1fr auto;gap:10px;padding-top:24px}
+  .next span{grid-column:span 2}
+  .next .arrow{font-size:28px}
+  .portrait{margin-bottom:64px}
+  .portrait:nth-of-type(2) figure{order:0}
+  .sketches{grid-template-columns:1fr;gap:2em;margin-top:22px}
+  .profile h1{font-size:min(17vw,112px)}
+  #contact h1{font-size:min(14vw,92px)}
+  .profile p{max-width:none}
+  .sample{min-height:55vw}
+  .rings{font-size:12px;padding:5vw 0}
+  .rings b{font-size:18px}
+  .rules{font-size:13px}
+  .brutal{padding-top:17vw}
+  .swatch span{font-size:25vw}
+  .optics footer.site .wrap,.optics footer.site .wrap>*{gap:22px}
+  .optics footer.site .wrap>*{width:100%;justify-content:space-between}
+}
+@media (max-width:740px) and (min-height:670px) and (max-aspect-ratio:1/2){
+  .r0 .sculpture:has(.live):after{content:"Drag to turn · Tap to open";position:absolute;inset:12% 0 auto;text-align:center;font-size:14px;color:var(--muted)}
+}
+@media (min-width:741px) and (max-width:1090px){
+  .gesture{display:none}
+  .label{bottom:calc(var(--foot) + 22px)}
+}
+@media (orientation:landscape) and (max-height:580px){
+  .optics{--head:68px;--foot:16px}
+  .room{--art:106svh;min-height:320px}
+  .room.r3{--art:118svh}
+  .plinth,.r1 .plinth,.r2 .plinth,.r3 .plinth{left:56%;top:49%}
+  .optics .label h2{font-size:16svh}
+  .optics .r2 h2,.optics .r3 h2{font-size:12svh}
+  .label{bottom:var(--foot)}
+  .track{left:auto;right:var(--edge);top:48%;transform:translateY(-50%);bottom:auto;display:grid;gap:0}
+  .track a{height:40px;width:44px;flex-direction:row;gap:0;justify-content:space-between}
+  .track b{width:22px;transform:scaleX(calc(12 / 22))}
+  .handling,.optics .advance{height:40px}
+  .optics .advance{width:40px;font-size:20px}
+  .handling{right:calc(var(--edge) + 44px)}
+  .gesture{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .optics *,.optics *:before,.optics *:after{transition:none!important;animation:none!important}
+}
+
+</style>
+<noscript><style>
+  .optics [data-view][hidden]:target{display:block!important}
+  .optics main:has([data-view][hidden]:target) #gallery,.optics .menu,.optics .controls,.optics .enlarge svg{display:none}
+  @media(max-width:740px){
+    .optics{--head:118px}
+    .optics header.site .wrap{flex-direction:column;justify-content:center;gap:4px;background:var(--bg)}
+    .optics header.site #menu{display:flex;flex-direction:row;gap:3.3vw;font-size:clamp(12px,3.5vw,17px);position:static;letter-spacing:-.02em;padding:0;border:0}
+    #menu>a{border:0}
+  }
+</style></noscript>
+</head>
+<body class="optics">
+<a class="skip" href="#work">Skip to work index</a>
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#gallery"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor"><ellipse transform="rotate(27 24 24)" cx="10" cy="24" rx="2.74" ry="12"/><ellipse transform="rotate(27 24 24)" cx="17" cy="24" rx="2.74" ry="19"/><ellipse transform="rotate(27 24 24)" cx="24" cy="24" rx="2.74" ry="22"/><ellipse transform="rotate(27 24 24)" cx="31" cy="24" rx="2.74" ry="19"/><ellipse transform="rotate(27 24 24)" cx="38" cy="24" rx="2.74" ry="12"/></svg><span>Matthew A. Cottrell<small>Product designer</small></span></a>
+    <button class="menu" aria-expanded="false" aria-controls="menu" type="button">Menu <svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20M2 15h20"/></svg></button>
+    <nav id="menu" aria-label="Main"><a href="#work">Work index</a><a href="#writing">Writing</a><a href="#drawings">Drawings</a><a href="#about">About</a><a href="#contact">Contact<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></nav>
+  </div>
+</header>
+<main>
+    <div class="wrap">
+<div id="gallery" data-view="">
+  <h1 class="visually-hidden">Featured projects by Matthew A. Cottrell</h1>
+  
+<aside class="controls" aria-label="Exhibition controls">
+  <nav aria-label="Featured projects" class="track">
+    <a href="#piece-forma" aria-label="01 Forma"><span>Forma</span>01<b></b></a><a href="#piece-linefield" aria-label="02 linefield"><span>linefield</span>02<b></b></a><a href="#piece-vpat-vault" aria-label="03 VPAT Vault"><span>VPAT Vault</span>03<b></b></a><a href="#piece-cc-webgl" aria-label="04 cc-webgl"><span>cc-webgl</span>04<b></b></a>
+  </nav>
+  <div class="handling">
+    <span class="gesture"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c2-4 16-4 18 1 2 5-12 7-18 4m4-3-5 3 4 4M12 4v16"/></svg>Drag to rotate</span>
+    <button class="motion" type="button" aria-label="Pause motion"><svg class="pause" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12m6-12v12"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></button>
+  </div>
+  <a class="advance" href="#piece-linefield" aria-label="Next project"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+</aside>
+<section class="room r0" id="piece-forma" aria-labelledby="title-forma">
+  <a class="sculpture" href="#forma" draggable="false" aria-description="A knot of 196 iridescent plates. Each bevel picks up a different part of the light." aria-label="Open Forma, 3D editor">
+    <div class="plinth"><img src="assets/covers/0.webp" width="1800" height="1620" alt="A knot of 196 iridescent plates. Each bevel picks up a different part of the light." draggable="false" fetchpriority="high"></div>
+    <div class="label">
+      <div class="kicker"><span class="signal"></span>3D editor<span class="separate">/</span>2026</div>
+      <h2 id="title-forma">Forma<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></h2>
+    </div>
+  </a>
+</section>
+<section class="room r1" id="piece-linefield" aria-labelledby="title-linefield">
+  <a class="sculpture" href="#linefield" draggable="false" aria-description="A wave made from fine loops of copper. Turn it and the lines gather into bright ridges." aria-label="Open linefield, Generative art">
+    <div class="plinth"><img src="assets/covers/1.webp" width="1800" height="1620" alt="A wave made from fine loops of copper. Turn it and the lines gather into bright ridges." draggable="false" loading="lazy"></div>
+    <div class="label">
+      <div class="kicker"><span class="signal"></span>Generative art<span class="separate">/</span>2026</div>
+      <h2 id="title-linefield">linefield<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></h2>
+    </div>
+  </a>
+</section>
+<section class="room r2" id="piece-vpat-vault" aria-labelledby="title-vpat-vault">
+  <a class="sculpture" href="#vpat-vault" draggable="false" aria-description="A column of glass plates with a green inspection light moving from row to row." aria-label="Open VPAT Vault, Accessibility toolkit">
+    <div class="plinth"><img src="assets/covers/2.webp" width="1800" height="1620" alt="A column of glass plates with a green inspection light moving from row to row." draggable="false" loading="lazy"></div>
+    <div class="label">
+      <div class="kicker"><span class="signal"></span>Accessibility toolkit<span class="separate">/</span>2026</div>
+      <h2 id="title-vpat-vault">VPAT Vault<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></h2>
+    </div>
+  </a>
+</section>
+<section class="room r3" id="piece-cc-webgl" aria-labelledby="title-cc-webgl">
+  <a class="sculpture" href="#cc-webgl" draggable="false" aria-description="A gyroscope with nineteen independent rings sharing the same centre." aria-label="Open cc-webgl, Rendering engine">
+    <div class="plinth"><img src="assets/covers/3.webp" width="1800" height="1620" alt="A gyroscope with nineteen independent rings sharing the same centre." draggable="false" loading="lazy"></div>
+    <div class="label">
+      <div class="kicker"><span class="signal"></span>Rendering engine<span class="separate">/</span>2026</div>
+      <h2 id="title-cc-webgl">cc-webgl<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></h2>
+    </div>
+  </a>
+</section>
+<section class="page index" id="work" aria-labelledby="work-title">
+  <div class="spread"><h2 class="display" id="work-title">Work index<sup>11</sup></h2><a class="plain" href="#gallery">Exhibition<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
+  <div class="list">
+    <a href="#forma" class="entry">
+      <span class="index-no">01</span><h3>Forma</h3><span>3D editor</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#linefield" class="entry">
+      <span class="index-no">02</span><h3>linefield</h3><span>Generative art</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#vpat-vault" class="entry">
+      <span class="index-no">03</span><h3>VPAT Vault</h3><span>Accessibility toolkit</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#cc-webgl" class="entry">
+      <span class="index-no">04</span><h3>cc-webgl</h3><span>Rendering engine</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#agent-bench" class="entry">
+      <span class="index-no">05</span><h3>The Agent Bench</h3><span>AI workspace</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#terry-home-lab" class="entry">
+      <span class="index-no">06</span><h3>Terry</h3><span>Home AI lab</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#ux-skill-repo" class="entry">
+      <span class="index-no">07</span><h3>UX Skill Repo 1.0</h3><span>Design review</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#brutal-ux" class="entry">
+      <span class="index-no">08</span><h3>Brutal UX</h3><span>Design system</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#design-system" class="entry">
+      <span class="index-no">09</span><h3>Classic Cottrell Design System</h3><span>Component library</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#classiccottrell-cli" class="entry">
+      <span class="index-no">10</span><h3>ClassicCottrell CLI</h3><span>Terminal tools</span>
+      <time>2026</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+    <a href="#creative-services" class="entry">
+      <span class="index-no">11</span><h3>Creative services</h3><span>Campaigns & product design</span>
+      <time>2011–2017</time><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </a>
+  </div>
+</section>
+</div>
+<article class="page project" id="forma" data-view="Forma" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a><a href="#piece-forma">View sculpture <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
+    <header class="lead">
+      <div><div class="kicker">3D editor / 2026</div>
+      <h1 class="display">Forma</h1>
+      <div class="intro"><p>I needed a 3D shape on a transparent background. That felt like a lot less work than learning a 3D application.</p>
+        <div class="spec"><b>Design and build</b><span>Three.js · Browser</span>
+          <div class="links"><a class="plain" href="https://classiccottrell.github.io/forma/editor/" target="_blank" rel="noopener noreferrer">Open the editor<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a class="plain" href="https://github.com/Classiccottrell/forma" target="_blank" rel="noopener noreferrer">Source<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+        </div>
+      </div></div>
+      
+<figure>
+  <a class="enlarge" href="assets/work/forma.webp" aria-label="Enlarge. The Forma editor with a copper knot and the Midnight environment selected." aria-haspopup="dialog"><img src="assets/work/forma.webp" loading="lazy" alt="The Forma editor with a copper knot and the Midnight environment selected."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>One search box filters every picker. The shape keeps its place while you change the light.</figcaption>
+</figure>
+    </header>
+    <ul class="facts"><li>30 shapes</li><li>21 materials</li><li>3 export formats</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Start with the shape</h2><div><p>The first version was a sphere and a dropdown. The first thing I changed was the object. Some shapes were inside out. Others looked identical from the opening angle. A few lost their reflections when you switched rooms.</p><p>Now the shape, material, environment and effect are independent. Switch the copper knot to glass and keep the light where you put it. Press H and the whole panel gets out of the way. On a phone it starts there.</p></div>
+    </div><div class="strip">
+<figure>
+  <a class="enlarge" href="assets/work/form-solid.jpg" aria-label="Enlarge. A reflective solid in a midnight-blue space." aria-haspopup="dialog"><img src="assets/work/form-solid.jpg" loading="lazy" alt="A reflective solid in a midnight-blue space."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Solid</figcaption>
+</figure>
+<figure>
+  <a class="enlarge" href="assets/work/form-liquid.jpg" aria-label="Enlarge. The same shape as a pool of liquid chrome." aria-haspopup="dialog"><img src="assets/work/form-liquid.jpg" loading="lazy" alt="The same shape as a pool of liquid chrome."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Liquid</figcaption>
+</figure>
+<figure>
+  <a class="enlarge" href="assets/work/form-gas.jpg" aria-label="Enlarge. A cloud of fine particles dispersed into space." aria-haspopup="dialog"><img src="assets/work/form-gas.jpg" loading="lazy" alt="A cloud of fine particles dispersed into space."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Gas</figcaption>
+</figure></div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Change it fifty times</h2><div><p>Switching a material looks like one action. The engine also has to give the old material back to the GPU. Miss that step and the tab keeps getting heavier.</p><p>The tests cycle compositions at least fifty times across a sample of 360 combinations. I’m looking for what’s still in memory after the last switch. When you leave the tab, the frame scheduler takes a break.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Take it with you</h2><div><p>A transparent PNG was the original ask. Now the same composition can leave as an embed or a standalone HTML file. Open that file from disk and the shape is still there, lit the way you left it.</p></div>
+    </div></section>
+    <a class="next" href="#linefield"><span class="kicker">Next project</span><strong>linefield</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="linefield" data-view="linefield" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a><a href="#piece-linefield">View sculpture <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
+    <header class="lead">
+      <div><div class="kicker">Generative art / 2026</div>
+      <h1 class="display">linefield</h1>
+      <div class="intro"><p>Twice I shipped a slider that moved and did absolutely nothing to the picture. Both times it passed review.</p>
+        <div class="spec"><b>Design and build</b><span>Canvas 2D · JavaScript</span>
+          <div class="links"><a class="plain" href="https://classiccottrell.github.io/linefield/" target="_blank" rel="noopener noreferrer">Open the gallery<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a class="plain" href="https://github.com/Classiccottrell/linefield" target="_blank" rel="noopener noreferrer">Source<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+        </div>
+      </div></div>
+      
+<figure>
+  <a class="enlarge" href="assets/work/linefield.webp" aria-label="Enlarge. The linefield gallery with its monochrome Currents collection, Wake overlay and collection filters." aria-haspopup="dialog"><img src="assets/work/linefield.webp" loading="lazy" alt="The linefield gallery with its monochrome Currents collection, Wake overlay and collection filters."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>An earlier gallery view. Only the piece under your pointer or with keyboard focus runs.</figcaption>
+</figure>
+    </header>
+    <ul class="facts"><li>36 pieces</li><li>5 export options</li><li>No dependencies</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Look at the whole wall</h2><div><p>Each sketch looked good on its own. Put the sketches beside each other and five of them looked like the same picture. The rest looked like they came from different products.</p><p>I took colour out of the default view. Now you get one subject, fine lines on a dark ground, and space for your headline. The brightest parts are where the lines cross.</p></div>
+    </div><div class="strip">
+<figure>
+  <a class="enlarge" href="assets/work/grain-field.png" aria-label="Enlarge. A point of light surrounded by faint grain." aria-haspopup="dialog"><img src="assets/work/grain-field.png" loading="lazy" alt="A point of light surrounded by faint grain."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Grain Field</figcaption>
+</figure>
+<figure>
+  <a class="enlarge" href="assets/work/terminator.png" aria-label="Enlarge. Light catches the rims of craters on a dark surface." aria-haspopup="dialog"><img src="assets/work/terminator.png" loading="lazy" alt="Light catches the rims of craters on a dark surface."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Terminator</figcaption>
+</figure>
+<figure>
+  <a class="enlarge" href="assets/work/longwave.png" aria-label="Enlarge. Fine white lines converge at the crest of a wave." aria-haspopup="dialog"><img src="assets/work/longwave.png" loading="lazy" alt="Fine white lines converge at the crest of a wave."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Longwave</figcaption>
+</figure></div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Test the pixels</h2><div><p>The value changed. The maths worked. Sometimes the effect was smaller than the line I was drawing. Now a script moves each control and checks the rendered frames for a difference.</p><p>Motion needs a second look. I had a galaxy that made a great still. Every star faded on its own cycle. Play them all together and the whole thing looked like a smudge.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Keep the background</h2><div><p>Each piece exports to one HTML file with the settings baked in. Open it years later, make it slower, make it blue. The file has everything it needs.</p></div>
+    </div></section>
+    <a class="next" href="#vpat-vault"><span class="kicker">Next project</span><strong>VPAT Vault</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="vpat-vault" data-view="VPAT Vault" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a><a href="#piece-vpat-vault">View sculpture <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
+    <header class="lead">
+      <div><div class="kicker">Accessibility toolkit / 2026</div>
+      <h1 class="display">VPAT Vault</h1>
+      <div class="intro"><p>When a buyer reads “Supports” in an accessibility report, they assume someone checked. A clean scan can’t make that promise.</p>
+        <div class="spec"><b>Design and build</b><span>Python · Playwright · axe-core</span>
+          <div class="links"><a class="plain" href="https://vpat.classiccottrell.ca/" target="_blank" rel="noopener noreferrer">Visit VPAT Vault<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+        </div>
+      </div></div>
+      
+<figure>
+  <a class="enlarge" href="assets/work/vpat-vault-cli.webp" aria-label="Enlarge. WCAG CLI menu listing setup, sign-in, site, page and code scans, and a report draft." aria-haspopup="dialog"><img src="assets/work/vpat-vault-cli.webp" loading="lazy" alt="WCAG CLI menu listing setup, sign-in, site, page and code scans, and a report draft."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>A scan can start on one page, inside a signed-in application or in a codebase.</figcaption>
+</figure>
+    </header>
+    <ul class="facts"><li>VPAT 2.5</li><li>9 prompts</li><li>Free beta</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Leave the row empty</h2><div><p>One crawl of the demo store found 30 problems across five pages. That gave us enough evidence to draft five criteria. The other 50 stayed blank.</p><p>I capped the scanner at “Partially Supports.” Getting to “Supports” takes a person. That decision shows up in every version of the report.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Keep the evidence attached</h2><div><p>The command line scanner writes a bug sheet, a site summary and files for the reviewer. A Chrome extension lets you collect evidence on a single page and bring the JSON back into that same process.</p><p>Nine prompts turn reviewed findings into rows. A validator checks them and a renderer puts the results into fixed HTML. The reviewer still owns every rating.</p></div>
+    </div>
+<figure>
+  <a class="enlarge" href="assets/work/vpat-vault-site.webp" aria-label="Enlarge. VPAT Vault homepage showing a terminal capture and the words Evidence in, Claims checked." aria-haspopup="dialog"><img src="assets/work/vpat-vault-site.webp" loading="lazy" alt="VPAT Vault homepage showing a terminal capture and the words Evidence in, Claims checked."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>The same evidence follows a finding from the browser to the draft.</figcaption>
+</figure></section>
+    <a class="next" href="#cc-webgl"><span class="kicker">Next project</span><strong>cc-webgl</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="cc-webgl" data-view="cc-webgl" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a><a href="#piece-cc-webgl">View sculpture <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a></div>
+    <header class="lead">
+      <div><div class="kicker">Rendering engine / 2026</div>
+      <h1 class="display">cc-webgl</h1>
+      <div class="intro"><p>Resize the page, switch tabs, come back and scroll. Before a 3D scene can do anything interesting, it has to get those four things right.</p>
+        <div class="spec"><b>Design and build</b><span>TypeScript · WebGL · Three.js</span>
+          <div class="links"><a class="plain" href="https://github.com/Classiccottrell/cc-webgl" target="_blank" rel="noopener noreferrer">View the source<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+        </div>
+      </div></div>
+      <figure><div class="sample rings"><img src="assets/covers/3.webp" width="1800" height="1620" alt="A gyroscope built from concentric rings." draggable="false" loading="lazy"><div><b>Update</b>Input &amp; scroll<b>Render</b>Camera &amp; scene<b>Release</b>Resources &amp; listeners</div></div><figcaption>The gyroscope is a study for this exhibition. All nineteen rings move on one clock.</figcaption></figure>
+    </header>
+    <ul class="facts"><li>One frame scheduler</li><li>3 quality levels</li><li>Optional React adapter</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Start with a cube</h2><div><p>The test scene is a single lit cube. Tilt it with the pointer. Scroll the page. Resize the window. You can see exactly when the camera, the canvas or the input falls a frame behind.</p><p>I put the renderer, camera, input and scroll handling in one place. Each scene has one frame scheduler. An animation library can work through it without starting another clock.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>The machine gets a vote</h2><div><p>Full quality, reduced quality and a fallback give the scene three ways to run. At the last step it can put a regular page element in place of the canvas. The cube test also checks that reduced motion stops the idle rotation.</p><p>There’s a test for leaving, too. Mount the scene, take it down and do it again ten times. The resource and listener counts should come back to where they started.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>What happens when it melts</h2><div><p>Matter lives in a separate module. It samples a mesh into points that can hold a shape, come apart, melt or disperse. The same camera framing has to work through each of those passes, even when a panel pushes the subject off centre.</p></div>
+    </div></section>
+    <a class="next" href="#agent-bench"><span class="kicker">Next project</span><strong>The Agent Bench</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="agent-bench" data-view="The Agent Bench" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a></div>
+    <header class="lead">
+      <div><div class="kicker">AI workspace / 2026</div>
+      <h1 class="display long">The Agent Bench</h1>
+      <div class="intro"><p>Every new project started with copying the same folders and explaining my whole life to a fresh chat window.</p>
+        <div class="spec"><b>Design and build</b><span>Plain Markdown · Codex · Claude Code · Gemini CLI</span>
+          <div class="links"><a class="plain" href="https://github.com/Classiccottrell/Agentic_Light" target="_blank" rel="noopener noreferrer">Agentic Light source<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+        </div>
+      </div></div>
+      
+<figure>
+  <a class="enlarge" href="assets/work/agentic-light.webp" aria-label="Enlarge. The Agentic Light dashboard with health status and specialization presets." aria-haspopup="dialog"><img src="assets/work/agentic-light.webp" loading="lazy" alt="The Agentic Light dashboard with health status and specialization presets."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Agentic Light reads its own configuration to show which roles and checks each preset turns on.</figcaption>
+</figure>
+    </header>
+    <ul class="facts"><li>7 scoped agents</li><li>6 presets in Agentic Light</li><li>4 providers</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Keep the work on disk</h2><div><p>One agent breaks down the request. Seven specialists handle their part of it, from architecture through QA. A research clip goes into Vault Brain, where plain Markdown keeps the notes and the links together.</p><p>The health page matters as much as the jobs that run overnight. I need to see what failed while I was asleep and what to do about it.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Take out the night shift</h2><div><p>The full bench is private. For the public fork I wanted something I could point at a repository for an afternoon. You start Agentic Light by hand. One provider runs once, in front of you. The checks run first and a person decides whether to open a pull request.</p></div>
+    </div></section>
+    <a class="next" href="#terry-home-lab"><span class="kicker">Next project</span><strong>Terry</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="terry-home-lab" data-view="Terry" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a></div>
+    <header class="lead">
+      <div><div class="kicker">Home AI lab / 2026</div>
+      <h1 class="display">Terry</h1>
+      <div class="intro"><p>The Intel MacBook in my closet still worked. The last operating system it could run had stopped being useful.</p>
+        <div class="spec"><b>Design and build</b><span>Ubuntu Server · Docker Compose</span>
+          <div class="links"><a class="plain" href="https://classiccottrell.ca/work/terry-home-lab/guide/" target="_blank" rel="noopener noreferrer">The seven-step guide<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+        </div>
+      </div></div>
+      
+<figure>
+  <a class="enlarge" href="assets/work/terry-home-lab.webp" aria-label="Enlarge. A diagram of the three computers on a private network alongside seven exploded sheets." aria-haspopup="dialog"><img src="assets/work/terry-home-lab.webp" loading="lazy" alt="A diagram of the three computers on a private network alongside seven exploded sheets."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>The lab on one sheet, then taken apart into seven layers.</figcaption>
+</figure>
+    </header>
+    <ul class="facts"><li>3 retired computers</li><li>4 services</li><li>One private network</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Three machines, three jobs</h2><div><p>I put Ubuntu Server on the Mac. It hosts my projects, a chat interface, a design tool and a media library. A 2015 MacBook runs language models and speech recognition. The iMac handles search and backups.</p><p>I drew the lab in layers so I could talk about the machines, the software and the backups separately.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Write down the second install</h2><div><p>The first deployment worked. The second failed because I’d cloned the project without enough of its history. That fix went straight into the process. Each time the lab surprised me I had another step for the guide.</p></div>
+    </div></section>
+    <a class="next" href="#ux-skill-repo"><span class="kicker">Next project</span><strong>UX Skill Repo 1.0</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="ux-skill-repo" data-view="UX Skill Repo 1.0" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a></div>
+    <header class="lead">
+      <div><div class="kicker">Design review / 2026</div>
+      <h1 class="display long">UX Skill Repo 1.0</h1>
+      <div class="intro"><p>“Tighten the hierarchy” sounds like feedback. Give me the rule, the number and the thing you’d change.</p>
+        <div class="spec"><b>Design and build</b><span>Claude Code · Cursor</span>
+          <div class="links"></div>
+        </div>
+      </div></div>
+      <figure><div class="sample rules"><div><b>Plan</b><span>Strategy · Governance</span></div><div><b>Review</b><span>UI review · Critique</span></div><div><b>Make</b><span>Frontend · Implementation · Canvas · Brand · Writing</span></div><div><b>Meta</b><span>Orchestration · Improvement · Discovery</span></div></div><figcaption>Twelve skills sorted by job.</figcaption></figure>
+    </header>
+    <ul class="facts"><li>12 skills</li><li>One rulebook</li><li>6 review rounds</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Give every finding a reference</h2><div><p>I keep the craft rules in one Markdown file and the UX heuristics in JSON. A reviewer can cite a rule by ID or a law by name. When the threshold changes I can change it in one place.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Try to break the rules</h2><div><p>The review loop caught its own accent colour failing contrast as text. It found a selection state that broke in dark mode and a finished page with no link to it.</p><p>Advancing a round takes two things. Clear the blocking findings and add something the rulebook learned from the review. When a landing page stopped giving us useful problems, I moved the test to a dense operations console.</p></div>
+    </div></section>
+    <a class="next" href="#brutal-ux"><span class="kicker">Next project</span><strong>Brutal UX</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="brutal-ux" data-view="Brutal UX" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a></div>
+    <header class="lead">
+      <div><div class="kicker">Design system / 2026</div>
+      <h1 class="display">Brutal UX</h1>
+      <div class="intro"><p>Take away rounding, shadows, gradients, easing and the custom font. Can you still tell what to press?</p>
+        <div class="spec"><b>Design and build</b><span>CSS</span>
+          <div class="links"><a class="plain" href="https://classiccottrell.github.io/Brutal-UX/" target="_blank" rel="noopener noreferrer">Open the system<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a class="plain" href="https://github.com/Classiccottrell/Brutal-UX" target="_blank" rel="noopener noreferrer">Source<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+        </div>
+      </div></div>
+      <figure><div class="sample brutal"><b>48</b><b>32</b><b>24</b><b>16</b><b>13</b></div><figcaption>The five steps in the Brutal UX type scale, set in system monospace.</figcaption></figure>
+    </header>
+    <ul class="facts"><li>0 radius</li><li>0 shadows</li><li>0 ms transitions</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Put the weight on type</h2><div><p>I enforced the experiment at the root of the stylesheet. Five type sizes and black borders carry the layout. Red flags an alert, green marks live data and blue identifies a link. Each state gets a text label.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Account for the first visit</h2><div><p>People who know where everything lives can get straight to work. Someone using it for the first time has more to read. The focus ring is loud, uppercase stops at short labels and state changes land in the same frame.</p></div>
+    </div></section>
+    <a class="next" href="#design-system"><span class="kicker">Next project</span><strong>Classic Cottrell Design System</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="design-system" data-view="Classic Cottrell Design System" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a></div>
+    <header class="lead">
+      <div><div class="kicker">Component library / 2026</div>
+      <h1 class="display long">Classic Cottrell Design System</h1>
+      <div class="intro"><p>Every new interface started with the same questions. Which green? Which radius? Which type pairing did I use last time?</p>
+        <div class="spec"><b>Design and build</b><span>CSS custom properties · React 19 · Base UI</span>
+          <div class="links"><a class="plain" href="https://design.classiccottrell.ca/" target="_blank" rel="noopener noreferrer">Open the system<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a class="plain" href="https://github.com/Classiccottrell/ClassicCottrell_design-system" target="_blank" rel="noopener noreferrer">Source<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+        </div>
+      </div></div>
+      <figure><div class="sample swatch"><span>Cc</span><span>Cc</span></div><figcaption>Two palettes from the Classic Cottrell colour tokens.</figcaption></figure>
+    </header>
+    <ul class="facts"><li>One token layer</li><li>2 themes</li><li>Live examples</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Make one decision once</h2><div><p>I put colour, type and spacing into CSS custom properties. Cream, forest green, Rosarivo and Red Hat Display give the default theme its character. Switching themes changes the values and leaves the components alone.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Use the examples as the manual</h2><div><p>The button, card, input and badge in the showcase are the components I use to build pages. When one changes the examples change with it. That saves me a second round of work every time I touch a primitive.</p></div>
+    </div></section>
+    <a class="next" href="#classiccottrell-cli"><span class="kicker">Next project</span><strong>ClassicCottrell CLI</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="classiccottrell-cli" data-view="ClassicCottrell CLI" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a></div>
+    <header class="lead">
+      <div><div class="kicker">Terminal tools / 2026</div>
+      <h1 class="display long">ClassicCottrell CLI</h1>
+      <div class="intro"><p>The colour function came from the last script. The welcome message came from the one before that. Every new command started with a little archaeology.</p>
+        <div class="spec"><b>Design and build</b><span>Python</span>
+          <div class="links"></div>
+        </div>
+      </div></div>
+      
+<figure>
+  <a class="enlarge" href="assets/work/photo-curator-cli.webp" aria-label="Enlarge. Photo Curation Skill product box with a green aperture and an orange version number." aria-haspopup="dialog"><img src="assets/work/photo-curator-cli.webp" loading="lazy" alt="Photo Curation Skill product box with a green aperture and an orange version number."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Photo Curator CLI was the first product to ship on this framework.</figcaption>
+</figure>
+    </header>
+    <ul class="facts"><li>3 bundled apps</li><li>One shipped product</li><li>Per-brand settings</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>Name, tagline, accent</h2><div><p>I put those three fields in a Brand class. A new command inherits a welcome page and an ASCII logo. The shell checks the terminal for colour support and drops back to plain text when output goes to a pipe.</p><p>Three tools use that same shell to size images, check frontmatter and extract CSS tokens.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Let the photographer set the cutoff</h2><div><p>Point Photo Curator at a folder and it scores the frames for a first pass. The person reviewing the shoot sets the thresholds for keeping and rejecting images.</p></div>
+    </div></section>
+    <a class="next" href="#creative-services"><span class="kicker">Next project</span><strong>Creative services</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><article class="page project" id="creative-services" data-view="Creative services" hidden>
+    <div class="crumb"><a href="#work"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Work index</a></div>
+    <header class="lead">
+      <div><div class="kicker">Campaigns & product design / 2011–2017</div>
+      <h1 class="display long">Creative services</h1>
+      <div class="intro"><p>I used to design the poster that got someone to text a number. Then I designed the software that made sense of all those texts.</p>
+        <div class="spec"><b>Lead designer, then UI/UX lead</b><span>Print · SMS · Responsive web · Adobe XD</span>
+          <div class="links"></div>
+        </div>
+      </div></div>
+      
+<figure>
+  <a class="enlarge" href="assets/work/creative-services.webp" aria-label="Enlarge. Campaign artwork for college sports, the NBA, MLS, E.D. Smith and Kicking Horse Coffee." aria-haspopup="dialog"><img src="assets/work/creative-services.webp" loading="lazy" alt="Campaign artwork for college sports, the NBA, MLS, E.D. Smith and Kicking Horse Coffee."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>A selection of sports and retail campaigns.</figcaption>
+</figure>
+    </header>
+    <ul class="facts"><li>6 years at Tagga</li><li>14 E.D. Smith campaigns</li><li>2 MLS seasons</li></ul>
+    
+    <section class="chapter"><div class="copy">
+      <h2>A stadium screen and a shelf</h2><div><p>At Tagga I designed campaigns for adidas, the NBA, MLS and E.D. Smith. On a small team that meant the key visual, print, social posts, the entry site and testing before launch.</p><p>The person looking at a stadium screen and the person standing in a store both needed a quick way in.</p></div>
+    </div></section>
+    <section class="chapter"><div class="copy">
+      <h2>Keep the entry short</h2><div><p>Every channel got a keyword, link or hashtag. They all led to one responsive entry form. Enter and you got something back, a coupon, exclusive content or a store locator.</p></div>
+    </div>
+<figure>
+  <a class="enlarge" href="assets/work/creative-services-print.webp" aria-label="Enlarge. Sporting Kansas City, Seattle Sounders FC and Philadelphia Union posters with SMS and QR entries." aria-haspopup="dialog"><img src="assets/work/creative-services-print.webp" loading="lazy" alt="Sporting Kansas City, Seattle Sounders FC and Philadelphia Union posters with SMS and QR entries."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Three MLS teams, each with its own keyword and QR code.</figcaption>
+</figure>
+<figure>
+  <a class="enlarge" href="assets/work/creative-services-flow.webp" aria-label="Enlarge. A wireframe connects in-store and online channels to a form, coupon and store locator." aria-haspopup="dialog"><img src="assets/work/creative-services-flow.webp" loading="lazy" alt="A wireframe connects in-store and online channels to a form, coupon and store locator."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>One form served every channel.</figcaption>
+</figure></section>
+    <section class="chapter"><div class="copy">
+      <h2>The list got too long</h2><div><p>In my last two years I moved onto the platform team as UI/UX lead. A single list of customer segments worked until clients had hundreds of them. I tried splitting the page between groups and a list. Folders in a sidebar worked better.</p><p>The detail tabs had another problem. Every time you switched, the information you’d just read disappeared. I changed them to an accordion with the summary pinned above it.</p></div>
+    </div>
+<figure>
+  <a class="enlarge" href="assets/work/creative-services-sketches.webp" aria-label="Enlarge. A desk covered in pencil sketches of interface layouts and flows." aria-haspopup="dialog"><img src="assets/work/creative-services-sketches.webp" loading="lazy" alt="A desk covered in pencil sketches of interface layouts and flows."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>I took the sketches to the front-end developer before the team review.</figcaption>
+</figure>
+<figure>
+  <a class="enlarge" href="assets/work/creative-services-segments.webp" aria-label="Enlarge. Two versions of My Segments. A single list becomes a folder sidebar and a detail panel." aria-haspopup="dialog"><img src="assets/work/creative-services-segments.webp" loading="lazy" alt="Two versions of My Segments. A single list becomes a folder sidebar and a detail panel."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>The original segment list and the final version with folders and a fixed summary.</figcaption>
+</figure></section>
+    <a class="next" href="#forma"><span class="kicker">Next project</span><strong>Forma</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+  </article><section class="page writing" id="writing" data-view="Writing" hidden>
+  <div class="spread"><h1 class="display">Writing<sup>08</sup></h1><a class="plain" href="https://classiccottrell.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+  <div class="list">
+    <a class="essay" href="https://classiccottrell.substack.com/p/i-dont-start-with-a-blank-canvas" target="_blank" rel="noopener noreferrer">
+      <img src="assets/writing/i-dont-start-with-a-blank-canvas.webp" alt="" loading="lazy">
+      <time datetime="2026-11-24">24 Nov 2026</time>
+      <div><h2>I Don’t Start with a Blank Canvas Anymore</h2><p>Most days a phone photo of half a rectangle gives me enough to start.</p></div><svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+    <a class="essay" href="https://classiccottrell.substack.com/p/my-portfolio-has-a-boss-fight-now" target="_blank" rel="noopener noreferrer">
+      <img src="assets/writing/boss.png" alt="" loading="lazy">
+      <time datetime="2026-11-11">11 Nov 2026</time>
+      <div><h2>My portfolio has a boss fight now</h2><p>A guy walks onto a bridge and tells you to make the logo bigger. This time you can hit him.</p></div><svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+    <a class="essay" href="https://classiccottrell.substack.com/p/emerging-agentic-workflows-in-enterprise" target="_blank" rel="noopener noreferrer">
+      <img src="assets/writing/emerging-agentic-workflows-in-enterprise.webp" alt="" loading="lazy">
+      <time datetime="2026-11-09">09 Nov 2026</time>
+      <div><h2>Emerging Agentic Workflows in Enterprise Software</h2><p>Where the handoffs, approval steps and design system fit when several agents share a job.</p></div><svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+    <a class="essay" href="https://classiccottrell.substack.com/p/self-hosting-and-homelab-field-notes" target="_blank" rel="noopener noreferrer">
+      <img src="assets/writing/self-hosting-and-homelab-field-notes.webp" alt="" loading="lazy">
+      <time datetime="2026-10-11">11 Oct 2026</time>
+      <div><h2>Self-Hosting & Homelab Field Notes</h2><p>An old Mac, a closet and the steps that got a server running at home.</p></div><svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+    <a class="essay" href="https://classiccottrell.substack.com/p/the-last-20" target="_blank" rel="noopener noreferrer">
+      <img src="assets/writing/the-last-20.webp" alt="" loading="lazy">
+      <time datetime="2026-09-24">24 Sept 2026</time>
+      <div><h2>The Last 20%</h2><p>At the press check I could circle the problem in red. I want that control back in AI design tools.</p></div><svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+    <a class="essay" href="https://classiccottrell.substack.com/p/a-final-love-letter-to-my-dying-ai" target="_blank" rel="noopener noreferrer">
+      <img src="assets/writing/a-final-love-letter-to-my-dying-ai.webp" alt="" loading="lazy">
+      <time datetime="2026-08-18">18 Aug 2026</time>
+      <div><h2>A Final Love Letter to My Dying AI</h2><p>With less than five percent of my weekly limit left, I tried offering emotional support.</p></div><svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+    <a class="essay" href="https://classiccottrell.substack.com/p/built-to-break-a-lifelong-education" target="_blank" rel="noopener noreferrer">
+      <img src="assets/writing/built-to-break-a-lifelong-education.webp" alt="" loading="lazy">
+      <time datetime="2026-07-01">01 Jul 2026</time>
+      <div><h2>Built to Break: A Lifelong Education</h2><p>Bikes, skates and a childhood spent finding out how much a product could take.</p></div><svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+    <a class="essay" href="https://classiccottrell.substack.com/p/the-disposable-architecture-of-tomorrow" target="_blank" rel="noopener noreferrer">
+      <img src="assets/writing/the-disposable-architecture-of-tomorrow.webp" alt="" loading="lazy">
+      <time datetime="2026-06-18">18 Jun 2026</time>
+      <div><h2>The Disposable Architecture of Tomorrow</h2><p>I ran out of packing tape in the middle of a move and started thinking about software.</p></div><svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+  </div>
+</section><section class="page drawings" id="drawings" data-view="Drawings" hidden>
+  <div class="spread"><h1 class="display">Drawings</h1><span class="kicker">Ink on paper</span></div>
+  
+    <section class="portrait">
+<figure>
+  <a class="enlarge" href="assets/drawings/travis.webp" aria-label="Enlarge. A black ink profile with a mohawk and an army jacket." aria-haspopup="dialog"><img src="assets/drawings/travis.webp" loading="lazy" alt="A black ink profile with a mohawk and an army jacket."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  
+</figure>
+      <div><span class="kicker">01 / Taxi Driver · 1976</span><h2>Travis Bickle</h2>
+      <p>Robert De Niro<br>Directed by Martin Scorsese</p></div>
+    </section>
+    <section class="portrait">
+<figure>
+  <a class="enlarge" href="assets/drawings/kurtz.webp" aria-label="Enlarge. A shaved head emerges from the black paper, eyes in shadow, dog tags at the collar." aria-haspopup="dialog"><img src="assets/drawings/kurtz.webp" loading="lazy" alt="A shaved head emerges from the black paper, eyes in shadow, dog tags at the collar."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  
+</figure>
+      <div><span class="kicker">02 / Apocalypse Now · 1979</span><h2>Colonel Kurtz</h2>
+      <p>Marlon Brando<br>Directed by Francis Ford Coppola</p></div>
+    </section>
+    <section class="portrait">
+<figure>
+  <a class="enlarge" href="assets/drawings/coach.webp" aria-label="Enlarge. Black ink on white. A man in glasses, a flat cap and plaid, one hand raised to his face." aria-haspopup="dialog"><img src="assets/drawings/coach.webp" loading="lazy" alt="Black ink on white. A man in glasses, a flat cap and plaid, one hand raised to his face."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  
+</figure>
+      <div><span class="kicker">03 / The Gentlemen · 2019</span><h2>Coach</h2>
+      <p>Colin Farrell<br>Directed by Guy Ritchie</p></div>
+    </section>
+  <h2 class="display long">Sketchbook</h2>
+  <div class="sketches">
+<figure>
+  <a class="enlarge" href="assets/sketchbook/face.webp" aria-label="Enlarge. A face in ink with a long chin and swept-up hair." aria-haspopup="dialog"><img src="assets/sketchbook/face.webp" loading="lazy" alt="A face in ink with a long chin and swept-up hair."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>A face, mostly hair.</figcaption>
+</figure>
+<figure>
+  <a class="enlarge" href="assets/sketchbook/figure.webp" aria-label="Enlarge. A person with long hair hunched over an open laptop." aria-haspopup="dialog"><img src="assets/sketchbook/figure.webp" loading="lazy" alt="A person with long hair hunched over an open laptop."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Hunched over a laptop.</figcaption>
+</figure></div>
+</section><section class="page profile" id="about" data-view="About" hidden>
+  <div class="profile-copy">
+    <span class="kicker">About / Product designer</span>
+    <h1>Matthew A.<br>Cottrell</h1>
+    <p>I’ve spent seven years designing enterprise IT software. If you use a tool all day, one extra step gets old in a hurry. I like finding the steps I can take out.</p>
+    <p>Before that I spent six years in <a href="#creative-services">creative services</a> working on campaigns for adidas, the NBA and E.D. Smith. Before that I ran large-format printers and presses.</p>
+    <p>Outside work I build tools I wish I’d had, <a href="#writing">write about design and AI</a>, and draw the <a href="#drawings">faces I remember</a> from films.</p>
+    <div class="links"><a class="plain" href="#contact">Get in touch<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a><a class="plain" href="https://github.com/Classiccottrell" target="_blank" rel="noopener noreferrer">GitHub<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a class="plain" href="https://www.instagram.com/classiccottrell" target="_blank" rel="noopener noreferrer">Instagram<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+  </div>
+  
+<figure>
+  <a class="enlarge" href="assets/self/ink.webp" aria-label="Enlarge. Matthew in profile wearing a cap, sunglasses and a backpack." aria-haspopup="dialog"><img src="assets/self/ink.webp" loading="lazy" alt="Matthew in profile wearing a cap, sunglasses and a backpack."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>Self-portrait. A stencil from a photo.</figcaption>
+</figure>
+</section><section class="page profile" id="contact" data-view="Contact" hidden>
+  <div class="profile-copy">
+    <span class="kicker">Contact / Open to new projects</span>
+    <h1>Where do you<br>get stuck?</h1>
+    <p>Send the screen that slows your team down. Tell me what you’re trying to finish and what gets in the way.</p>
+    <p>I read every message. If it’s a fit, we’ll book a 30-minute call. I bring three questions and one sketch.</p>
+    <div class="links"><a class="plain" href="https://classiccottrell.ca/work-with-me/" target="_blank" rel="noopener noreferrer">Send a project brief<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a class="plain" href="https://www.linkedin.com/in/classiccottrell/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+  </div>
+  
+<figure>
+  <a class="enlarge" href="assets/self/studio.webp" aria-label="Enlarge. A black stencil of an easel, art supplies and a sleeping cat on a yellow ground." aria-haspopup="dialog"><img src="assets/self/studio.webp" loading="lazy" alt="A black stencil of an easel, art supplies and a sleeping cat on a yellow ground."><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M3 15v6h6m6 0h6v-6"/></svg></a>
+  <figcaption>The corner where the drawings happen.</figcaption>
+</figure>
+</section>
+    </div>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div><a href="#gallery">Matthew A. Cottrell</a><a class="plain" href="https://www.linkedin.com/in/classiccottrell/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="out" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div>
+  <nav aria-label="Site collection"><a href="../index.html">Site studies</a></nav>
+</div></footer>
+<dialog aria-label="Image detail"><button aria-label="Close image" type="button"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button type="button" class="zoom" aria-label="Full size" aria-pressed="false"><svg class="in" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 14.8 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M7 10h6M10 7v6"/></svg><svg class="outward" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 14.8 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M7 10h6"/></svg></button><img alt=""></dialog>
+<script>
+(() => {
+// Each sculpture is a set of closed, individually bevelled solids.
+function studio(canvas) {
+  const gl = canvas.getContext('webgl', { alpha:true, premultipliedAlpha:true, antialias:true })
+  if (!gl) return null
+  const { sin, cos, pow, abs, PI, hypot } = Math
+  const tau = 2*PI
+  const sub = (a,b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]]
+  const cross = ([a,b,c],[x,y,z]) => [b*z-c*y,c*x-a*z,a*y-b*x]
+  const unit = v => { const l = hypot(...v); return v.map(x => x/l) }
+  const move = (o,d,k) => [o[0]+d[0]*k,o[1]+d[1]*k,o[2]+d[2]*k]
+  const signed = (x,e) => Math.sign(x)*pow(abs(x),e)
+  const aperture = [
+    { size: 3.00, rotation:[-.16,-.46,.43], base:[.008,.103,.66], shine:[.045,1,.898], fire:[1,.29,.039] },
+    { size: 3.00, rotation:[-.28,-.27,-.57], base:[.57,.036,.004], shine:[1,.6,.095], fire:[1,.055,.02] },
+    { size: 3.00, rotation:[.616,.505,2.347], base:[.084,.28,.29], shine:[.57,.98,.94], fire:[.59,1,.04] },
+    { size: 2.78, rotation:[-.838,1.342,3.12], base:[.28,.035,.58], shine:[.34,.49,1], fire:[1,.045,.21] },
+  ]
+  function mesh(id) {
+    const vertices=[], indices=[]
+    const blockers=[]
+    function solid(o,u,v,w,rx,ry,depth,exponent,phase,ao,count,inner=0) {
+      const rim = Math.min(.14, depth*.35/Math.min(rx,ry))
+      const rings = [[1-rim,-1,0,-1],[1-rim*.24,-.92,.68,-.72],[1,-.69,1,0],
+        [1,.69,1,0],[1-rim*.24,.92,.68,.72],[1-rim,1,0,1]]
+      if (inner) rings.push([inner+rim,1,0,1],[inner,.7,-1,0],[inner,-.7,-1,0],[inner+rim,-1,0,-1])
+      const start = vertices.length/10
+      for(let j=0;j<count;j++){
+        const t=tau*j/count
+        const x=signed(cos(t),exponent), y=signed(sin(t),exponent)
+        const edge=move(move([0,0,0],u,x*rx),v,y*ry)
+        const n=unit(move(move([0,0,0],u,signed(cos(t),2-exponent)/rx),v,signed(sin(t),2-exponent)/ry))
+        let ambient = ao
+        const pos=move(o,edge,1)
+        for(const c of blockers) {
+          const x=c[0]-pos[0], y=c[1]-pos[1], z=c[2]-pos[2]
+          const d=x*x+y*y+z*z
+          if(d<3.5) ambient *= 1-.13*Math.max(0,x*n[0]+y*n[1]+z*n[2])*(1-d/3.5)/(.22+d)
+        }
+        for (const [r,d,b,a] of rings) {
+          vertices.push(...move(move(o,edge,r),w,d*depth),...move(move([0,0,0],n,b),w,a),r,phase,ambient,b)
+        }
+        const m=rings.length
+        for(let k=0;k<m-(inner?0:1);k++){
+          const l=start+j*m, h=start+(j+1)%count*m, q=(k+1)%m
+          indices.push(l+k,h+k,l+q,l+q,h+k,h+q)
+        }
+        if(!inner) {
+          const l=start+j*m, h=start+(j+1)%count*m
+          indices.push(start+m*count,h,l,start+m*count+1,l+m-1,h+m-1)
+        }
+      }
+      if (!inner) for(const side of [-1,1]) vertices.push(...move(o,w,side*depth),...w.map(x=>x*side),0,phase,ao,0)
+    }
+    if(id===0) {
+      const path=t=>[.81*sin(t)+1.42*sin(2*t),.81*cos(t)-1.42*cos(2*t),.93*sin(3*t)]
+      for(let i=0;i<78;i++) blockers.push(path(i*tau/78))
+      const count=196
+      for(let i=0;i<count;i++){
+        const t=i*tau/count, p=path(t), d=sub(path(t+.001),path(t-.001))
+        const w=unit(d), a=unit(cross(w,[0,0,1])), b=cross(w,a)
+        const twist=t*2+.35*sin(3*t)
+        const u=move(a.map(x=>x*cos(twist)),b,sin(twist)), v=cross(w,u)
+        solid(p,u,v,w,.63+.12*cos(3*t),.43+.07*sin(3*t),hypot(...d)*tau/count*180,.46,t,.85+.15*cos(3*t),48)
+      }
+    }
+    if(id===1) {
+      for(let i=0;i<81;i++) {
+        const s=i/80, a=PI*(s*1.35-.55)
+        const u=[0,cos(a),sin(a)], w=[1,0,0], v=cross(w,u)
+        solid([(s-.5)*4.28,.51*sin(tau*s),.48*cos(tau*s)],u,v,w,1.76,.69,.016,.65,tau*s,.9,64,.91)
+      }
+    }
+    if(id===2) {
+      for(let i=0;i<33;i++) {
+        const s=i/32, a=PI*.21*(s-.5)
+        const u=[cos(a),0,sin(a)], w=[0,1,0], v=cross(w,u)
+        solid([0,(s-.5)*3.12,0],u,v,w,1.48,1.48,.033,.24,s*tau,.93,76,.49)
+      }
+    }
+    if(id===3) {
+      for(let i=0;i<19;i++) {
+        const s=i/18, a=PI*1.24*s
+        const u=[cos(a),0,sin(a)], v=[0,1,0], w=cross(u,v), r=2.41-1.95*s
+        solid([0,0,0],u,v,w,r,r,.069,1,tau*s,.95,160,1-.079/r)
+      }
+    }
+    if(vertices.length/10>=65536) throw Error('Sculpture exceeds 16 bit indices')
+    return [new Float32Array(vertices),new Uint16Array(indices)]
+  }
+
+  const program=gl.createProgram()
+  function shader(type,code) {
+    const shader=gl.createShader(type)
+    gl.shaderSource(shader,code)
+    gl.compileShader(shader)
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
+    gl.attachShader(program,shader)
+    gl.deleteShader(shader)
+  }
+  shader(gl.VERTEX_SHADER,`
+    precision highp float;
+    attribute vec3 position, normal;
+    attribute vec4 uv;
+    uniform vec3 angles;
+    uniform float scale;
+    varying vec3 p,n;
+    varying vec4 shape;
+    vec3 turn(vec3 q) {
+      vec3 c=cos(angles), s=sin(angles);
+      q.xy=mat2(c.z,s.z,-s.z,c.z)*q.xy;
+      q.yz=mat2(c.x,s.x,-s.x,c.x)*q.yz;
+      q.xz=mat2(c.y,s.y,-s.y,c.y)*q.xz;
+      return q;
+    }
+    void main() {
+      n=turn(normal);
+      p=turn(position);
+      shape=uv;
+      gl_Position=vec4(p.x*.90/scale,p.y/scale,-p.z*.16,1.-p.z*.052);
+    }
+  `)
+  shader(gl.FRAGMENT_SHADER,`
+    precision highp float;
+    varying vec3 p,n;
+    varying vec4 shape;
+    uniform vec3 base,shine,fire;
+    uniform float scan;
+    const vec3 cold=vec3(.86,.94,1.);
+    float blade(float x,float width,float blur){
+      return 1.-smoothstep(width,width+blur,abs(x));
+    }
+    float hash(vec2 p){
+      vec3 p3=fract(vec3(p.xyx)*.1031);
+      p3+=dot(p3,p3.yzx+33.33);
+      return fract((p3.x+p3.y)*p3.z);
+    }
+    void main() {
+      vec3 normal=normalize(n);
+      vec3 view=normalize(vec3(0.,0.,19.23)-p);
+      vec3 r=normalize(reflect(-view,normal)+.166*p);
+      float incidence=abs(dot(normal,view));
+      float fresnel=pow(1.-incidence,3.);
+      float bevel=abs(shape.w);
+      float rim=shape.x;
+      float phase=shape.y;
+      float depth=smoothstep(-2.1,2.0,p.z);
+      float ao=(.036+.964*depth*depth)*pow(shape.z,2.);
+      float skylight=dot(normalize(p),vec3(.03,.85,.48))*.5+.5;
+      float angle=r.y*.8+r.x*.54+r.z*.21;
+      float axis=r.x*.82-r.y*.42+r.z*.42;
+      float luma=sin(phase*5.+1.1)*.5+.5;
+      float strip=blade(angle-.47,.035,.28);
+      float strip2=blade(axis+.21,.04,.25);
+      float thin=blade(angle+.56,.009,.055);
+      float line=blade(axis-.7,.03,.08);
+      float light=blade(angle+.14,.007,.06);
+      float beam=blade(dot(r,vec3(-.92,.25,.3))-.51,.007,.09);
+      float lamp=blade(dot(r,vec3(.293,.918,-.28))-.17,.015,.03);
+      vec3 hue=mix(base,shine,smoothstep(-.33,.88,r.y*.66+.33*p.x+.32*sin(phase*3.)));
+      vec3 pearl=.5+.5*cos(6.*angle+vec3(.4,2.8,4.8)+phase*3.);
+      float heat=pow(max(0.,sin(phase*3.0+.22)),18.);
+      vec3 glass=hue*(.04+1.1*strip2+.24*line+.94*fresnel);
+      vec3 surface=mix(glass,fire,heat*.62)*(.17+.83*rim*rim);
+      surface+=pearl*.16*(strip+thin);
+      surface+=cold*(strip*strip2*2.9+thin*.81+light*.19+beam*.6+lamp*.32);
+      surface+=fire*heat*(light+lamp);
+      float groove=blade(rim-.943,.005,.016)+blade(rim-.89,.003,.007)*.41;
+      surface+=groove*(hue*.8+cold*.34);
+      surface*=mix(.15,1.03,bevel);
+      surface+=pow(rim,14.)*mix(shine,fire,heat)*(.034+1.2*strip)*(.22+.78*luma);
+      surface+=bevel*cold*(.15*line+strip*.12+3.3*thin*strip2);
+      float sky=max(0.,dot(normal,vec3(-.32,.71,.62)));
+      float sheen=blade(r.y+.67,.17,.26);
+      surface+=cold*bevel*(sky*.13+sheen*.18);
+      float glow=pow(rim,22.)*blade(angle+.29,.03,.32);
+      surface+=hue*glow*(.63+2.*fresnel);
+      surface+=pow(rim,28.)*pearl*blade(axis-.34,.005,.11)*1.33;
+      surface*=ao*(.57+.43*luma);
+      float silk=blade(axis+.51,.02,.21)*(.5+.5*r.z);
+      vec3 spectrum=.5+.5*cos(vec3(.3,2.5,4.3)+phase*2.+angle*4.);
+      surface+=(spectrum*.45+cold*.5)*silk*bevel*ao;
+      surface+=hue*pow(rim,21.)*skylight*(.055+.12*strip)*(.5+.5*depth);
+      surface+=cold*skylight*pow(rim,30.)*blade(angle+.8,.03,.12)*.42;
+      surface+=mix(vec3(.31,.12,1.),shine,strip)*(.18+.26*luma)*ao*bevel*pow(1.-abs(sin(phase*2.)),3.);
+      surface+=.001*base+vec3(.5,1.,.27)*blade(phase-scan,.022,.36)*(.12+bevel*.55);
+      surface=1.-exp(-surface*2.2);
+      surface=pow(surface,vec3(.95));
+      surface+=(hash(gl_FragCoord.xy)-.5)*.018;
+      gl_FragColor=vec4(surface,1.);
+    }
+  `)
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
+  gl.useProgram(program)
+  gl.enable(gl.DEPTH_TEST)
+  const buffers=[], vars={}
+  for (const name of ['scale','angles','base','shine','fire','scan']) vars[name]=gl.getUniformLocation(program,name)
+  function draw(id,x=0,y=0,z=0){
+    if(!buffers[id]){
+      const [points,idx]=mesh(id)
+      const vertex=gl.createBuffer(), index=gl.createBuffer()
+      gl.bindBuffer(gl.ARRAY_BUFFER,vertex)
+      gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW)
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index)
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW)
+      buffers[id]={vertex,index,length:idx.length}
+    }
+    const {vertex,index,length}=buffers[id]
+    gl.bindBuffer(gl.ARRAY_BUFFER,vertex)
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index)
+    for(const [name,size,offset] of [['position',3,0],['normal',3,12],['uv',4,24]]) {
+      const location=gl.getAttribLocation(program,name)
+      gl.enableVertexAttribArray(location)
+      gl.vertexAttribPointer(location,size,gl.FLOAT,false,40,offset)
+    }
+    const spec=aperture[id]
+    gl.uniform1f(vars.scale,spec.size)
+    gl.uniform1f(vars.scan,id===2?PI+2.76*sin(y*2-x): -1)
+    gl.uniform3fv(vars.angles,[x+spec.rotation[0],y+spec.rotation[1],z+spec.rotation[2]])
+    for(const name of ['base','shine','fire']) gl.uniform3fv(vars[name],spec[name])
+    gl.viewport(0,0,canvas.width,canvas.height)
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+    gl.drawElements(gl.TRIANGLES,length,gl.UNSIGNED_SHORT,0)
+    return !gl.isContextLost()
+  }
+  return {draw}
+}
+
+const $ = s => document.querySelector(s)
+const all = s => [...document.querySelectorAll(s)]
+const pages=all('[data-view]'), rooms=all('.room'), stops=all('.track a')
+const gallery=$('#gallery'), controls=$('.controls'), advance=$('.advance')
+const motion=$('.motion'), menu=$('.menu'), dialog=$('dialog')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const plainTitle=document.title
+const canvas=document.createElement('canvas')
+canvas.setAttribute('aria-hidden','true')
+let model=null, current=-1, frame=0, last=0, running=!reduced.matches
+let turn=0, tilt=0, targetTurn=0, targetTilt=0, time=0, pointer=null, dragged=false
+
+function menuOpen(show){
+  menu.setAttribute('aria-expanded',show)
+}
+menu.onclick=()=>menuOpen(menu.getAttribute('aria-expanded')!=='true')
+document.addEventListener('click',event=>{
+  if (!menu.contains(event.target)) menuOpen(false)
+})
+document.addEventListener('focusin',event=>{
+  if(!event.target.closest('header.site')) menuOpen(false)
+})
+function toggleMotion(on) {
+  running=on
+  motion.classList.toggle('stopped',!on)
+  motion.setAttribute('aria-label',on?'Pause motion':'Play motion')
+  schedule()
+}
+function fallback(){
+  model=null
+  canvas.parentElement?.classList.remove('live')
+  canvas.remove()
+  $('.handling').hidden=true
+}
+function init() {
+  try{model=studio(canvas)}catch{fallback()}
+  if(!model) return fallback()
+  $('.handling').hidden=false
+  toggleMotion(!reduced.matches)
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
+canvas.addEventListener('webglcontextrestored',init)
+reduced.addEventListener('change',()=>toggleMotion(!reduced.matches))
+
+function schedule(){
+  if(!frame && current>=0 && !document.hidden && model) frame=requestAnimationFrame(render)
+}
+function render(now){
+  frame=0
+  if(!model||current<0||document.hidden)return
+  const plinth=rooms[current].querySelector('.plinth')
+  const dt=Math.min(50,now-last)
+  last=now
+  if(running && !pointer)time+=dt/1000
+  const ease=reduced.matches?1:1-Math.exp(-dt*.018)
+  turn+=(targetTurn-turn)*ease
+  tilt+=(targetTilt-tilt)*ease
+  const width=Math.min(1750,Math.round(plinth.clientWidth*Math.min(devicePixelRatio,2)))
+  if(canvas.width!==width){canvas.width=width;canvas.height=Math.round(width*.9)}
+  if(canvas.parentElement!==plinth){
+    canvas.parentElement?.classList.remove('live')
+    plinth.append(canvas)
+  }
+  try {
+    const ok=model.draw(current,tilt+.092*Math.sin(time*.41),turn+.235*Math.sin(time*.38),.18*Math.sin(time*.26))
+    if(!ok) return fallback()
+    plinth.classList.add('live')
+  } catch {return fallback()}
+  if ((running&&!pointer)||Math.abs(targetTurn-turn)+Math.abs(targetTilt-tilt)>.0001)schedule()
+}
+function update(){
+  const i=gallery.hidden?-1:rooms.findIndex(room=>{
+    const {top,bottom}=room.getBoundingClientRect()
+    return top<=innerHeight*.5 && bottom>innerHeight*.5
+  })
+  controls.hidden=i<0
+  if(i===current)return
+  current=i
+  turn=tilt=targetTurn=targetTilt=time=0
+  pointer=null
+  canvas.parentElement?.classList.remove('live')
+  canvas.remove()
+  if(i<0)return
+  stops.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))
+  controls.style.setProperty('--tone',getComputedStyle(rooms[i]).getPropertyValue('--tone'))
+  advance.href=stops[i+1]?.getAttribute('href')||'#work'
+  advance.setAttribute('aria-label',stops[i+1]?'Next project':'Work index')
+  schedule()
+}
+motion.onclick=()=>toggleMotion(!running)
+canvas.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary)return
+  dragged=false
+  pointer={x:e.clientX,y:e.clientY,turn,tilt}
+  canvas.setPointerCapture(e.pointerId)
+})
+canvas.addEventListener('pointermove',e=>{
+  if(!pointer||!e.isPrimary)return
+  const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y
+  if(!dragged&&Math.hypot(dx,dy)<5)return
+  dragged=true
+  targetTurn=pointer.turn-dx*5/canvas.clientWidth
+  targetTilt=pointer.tilt+dy*5/canvas.clientHeight
+  schedule()
+})
+canvas.addEventListener('lostpointercapture',()=>{pointer=null;schedule()})
+canvas.addEventListener('click',e=>{if(dragged){e.preventDefault();dragged=false}})
+window.addEventListener('scroll',update,{passive:true})
+window.addEventListener('resize',()=>{update();schedule()})
+document.addEventListener('visibilitychange',schedule)
+
+function route(animate=false,scroll){
+  const id=location.hash.slice(1), target=document.getElementById(id)
+  const view=pages.find(page=>page===target)||gallery
+  const inGallery=view===gallery&&!gallery.hidden
+  if(dialog.open)dialog.close()
+  menuOpen(false)
+  for(const page of pages)page.hidden=page!==view
+  const dest=(view===gallery && (rooms.includes(target)||id==='work'))?target:view
+  const label=dest.id==='work'?'Work index':view.dataset.view
+  document.title=label?label+' · Matthew A. Cottrell':plainTitle
+  for(const a of all('#menu>a')){
+    if(a.hash==='#'+dest.id)a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  }
+  if(location.hash||scroll!==undefined){
+    dest.tabIndex=-1
+    dest.focus({preventScroll:true})
+  }
+  const top=scroll??(dest.getBoundingClientRect().top+scrollY)
+  const smooth=animate&&inGallery&&!reduced.matches&&Math.abs(top-scrollY)<innerHeight*1.1
+  window.scrollTo({top,behavior:smooth?'smooth':'instant'})
+  update()
+}
+history.scrollRestoration='manual'
+window.addEventListener('popstate',e=>route(false,e.state?.scroll))
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]')
+  if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+  e.preventDefault()
+  if(link.hash!==location.hash){
+    history.replaceState({scroll:scrollY},'')
+    history.pushState(null,'',link.hash)
+  }
+  route(true)
+})
+document.addEventListener('keydown',e=>{
+  if(dialog.open||e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menuOpen(false);menu.focus();return}
+  if(menu.getAttribute('aria-expanded')==='true'||current<0)return
+  if(model&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+    targetTurn+=e.key==='ArrowLeft'?.25:-.25
+    schedule()
+    e.preventDefault()
+  }
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    const direction=e.key==='ArrowUp'?-1:1
+    const dest=rooms[current+direction]||(direction===1?$('#work'):rooms[0])
+    const link=dest.querySelector('.sculpture')
+    link?.focus({preventScroll:true})
+    dest.scrollIntoView({behavior:reduced.matches?'instant':'smooth'})
+    e.preventDefault()
+  }
+})
+const zoom=$('dialog .zoom'), picture=$('dialog img')
+function fitPicture() {
+  zoom.hidden=picture.naturalWidth<=innerWidth && picture.naturalHeight<=innerHeight
+  zoom.setAttribute('aria-pressed','false')
+  dialog.scrollTo(0,0)
+}
+for(const link of all('.enlarge'))link.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!dialog.showModal)return
+  e.preventDefault()
+  const image=link.querySelector('img')
+  picture.src=image.src
+  picture.alt=image.alt
+  dialog.showModal()
+  fitPicture()
+}
+picture.onload=fitPicture
+window.addEventListener('resize',()=>{if(dialog.open)fitPicture()})
+dialog.onclick=e=>{
+  if(zoom.hidden||!(e.target===picture||zoom.contains(e.target)))return dialog.close()
+  const enlarged=zoom.getAttribute('aria-pressed')==='true'
+  zoom.setAttribute('aria-pressed',!enlarged)
+  if(!enlarged)dialog.scrollTo((dialog.scrollWidth-innerWidth)/2,(dialog.scrollHeight-innerHeight)/2)
+}
+route()
+init()
+
+})()
+</script>
+</body>
+</html>

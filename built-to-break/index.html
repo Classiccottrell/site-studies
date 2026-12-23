@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4efdf">
+<title>Built to Break | Matthew A. Cottrell, Product Designer</title>
+<meta name="description" content="Product design, accessibility tools, drawings and essays by Matthew A. Cottrell.">
+<style>
+/* ClassicCottrell design system — 2026-07-10 */
+/* DO NOT EDIT THIS BLOCK — copy it verbatim when creating new HTML pages. */
+:root{
+  --bg:#f9f5f1;--surface:#fffdfb;
+  --ink:#2c2c2c;--ink-2:#4a463f;--muted:#77726a;--rule:#e4ddd2;
+  --accent:#437057;--accent-hover:#2f4f3e;--accent-ink:#f9f5f1;
+  --accent-soft:#e2ebe4;--accent-soft-ink:#2f4f3e;
+  --ok:#437057;--warn:#a07d33;--fail:#b4462f;
+  --radius:0.625rem;--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --sans:"Red Hat Display",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Rosarivo",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1e1c;--surface:#262825;
+    --ink:#f2ede5;--ink-2:#cfcac0;--muted:#a7a297;--rule:rgba(255,255,255,.12);
+    --accent:#7fa88c;--accent-hover:#a9c4b3;--accent-ink:#16211a;
+    --accent-soft:#33413a;--accent-soft-ink:#cfe0d5;
+    --ok:#7fa88c;--warn:#c2a878;--fail:#d9694f;--shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:60rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+a{color:var(--accent)}
+header.site{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(120%) blur(12px);border-bottom:1px solid var(--rule)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px}
+.wordmark{font-family:var(--mono);font-size:.875rem;font-weight:600;color:var(--ink);text-decoration:none}
+.wordmark .pr{color:var(--accent)}
+.back{font-family:var(--mono);font-size:.78rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--rule);padding:.4rem .75rem;border-radius:var(--radius)}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:clamp(2.5rem,6vw,4rem) 0}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;color:var(--muted);margin:0 0 .5rem}
+h1{color:var(--ink);font-weight:700;font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem);letter-spacing:-.02em;line-height:1.1;margin:.3rem 0 1rem}
+h2{color:var(--ink);font-weight:600;font-size:1.375rem;line-height:1.25;margin:2rem 0 .75rem}
+h3{color:var(--ink);font-weight:600;font-size:1.125rem;margin:1.5rem 0 .5rem}
+h4{color:var(--ink);font-weight:600;font-size:1rem;margin:1rem 0 .5rem}
+p{max-width:68ch;margin:0 0 1rem}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:60ch;line-height:1.6}
+ul,ol{max-width:68ch;padding-left:1.5rem;margin:.5em 0}
+li{margin:.35rem 0}
+code{font-family:var(--mono);font-size:.85rem;background:var(--accent-soft);color:var(--accent-soft-ink);padding:2px 6px;border-radius:calc(var(--radius)/2)}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem;overflow-x:auto;margin:1rem 0}
+pre code{background:none;color:var(--ink-2);padding:0;font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;max-width:68ch;margin:1rem 0}
+th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;font-weight:600;padding:.6rem .8rem;border-bottom:2px solid var(--rule)}
+td{font-size:.92rem;padding:.6rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:hover{background:var(--accent-soft)}
+hr{border:none;border-top:1px solid var(--rule);margin:2rem 0}
+.card{border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:1.1rem 1.375rem;margin:1.5rem 0;box-shadow:var(--shadow);max-width:68ch}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.875rem;font-weight:600;padding:0 1.1rem;min-height:2.5rem;border-radius:var(--radius);text-decoration:none;background:var(--accent);color:var(--accent-ink);border:1px solid transparent;transition:background .15s}
+.btn.alt{background:transparent;color:var(--accent);border-color:var(--rule)}
+.btn:hover{background:var(--accent-hover)}
+.btn.alt:hover{background:var(--accent-soft);border-color:var(--accent)}
+footer.site{border-top:1px solid var(--rule);margin-top:3rem}
+footer.site .wrap{padding:2rem 0;color:var(--muted);font-size:.85rem}
+footer.site a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius)}
+  .subnav{border-bottom:1px solid var(--rule)}
+  .subnav .wrap{padding:.55rem clamp(1.25rem,5vw,3rem)}
+    
+/* editorial display type — ClassicCottrell */
+h1,h2,.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:0}
+</style>
+<style>
+@font-face{font-family:Familjen;src:url(assets/fonts/familjen-grotesk.woff2);font-weight:400 700;font-display:swap}
+@font-face{font-family:Reader;src:url(assets/fonts/newsreader.woff2);font-weight:300 800;font-display:swap}
+@font-face{font-family:Reader;src:url(assets/fonts/newsreader-italic.woff2);font-style:italic;font-weight:300 800;font-display:swap}
+@font-face{font-family:Type;src:url(assets/fonts/red-hat-mono.woff2);font-weight:400 700;font-display:swap}
+
+.press{
+  --bg:#f3efdf;--ink:#13130f;--ink-2:var(--ink);--accent:var(--ink);--red:#f13b1b;--brick:#bf270e;
+  --edge:clamp(22px,3.8vw,100px);--bar:clamp(64px,5vw,92px);
+  --serif:Reader,Georgia,serif;--sans:Familjen,sans-serif;--mono:Type,monospace;
+  font:400 clamp(19px,1.44vw,29px)/1.42 var(--serif);
+}
+.press::after,.press #cover::after{
+  content:"";position:fixed;pointer-events:none;z-index:11;inset:0;background:url(assets/grain.svg);opacity:.12;mix-blend-mode:multiply
+}
+.press #cover::after{position:absolute;background:url(assets/flecks.svg);opacity:.4;mix-blend-mode:normal}
+.press ::selection{color:var(--bg);background:var(--ink)}
+.press :focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:0}
+.press :where(section,article,details){scroll-margin-top:var(--bar)}
+.press button{color:inherit;background:none;cursor:pointer;border:none;font:inherit;padding:0}
+.press a{color:inherit;text-decoration:none}
+.press a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.07em}
+.press img,.press svg{display:block;max-width:100%}
+.press img{height:auto}
+.press .wrap{max-width:none;padding:0}
+.press :is(h1,h2,h3,h4,p,figure,ul,blockquote){margin:0;max-width:none;color:inherit}
+.press p+p{margin-top:.9em}
+.press .sr,.press .skip:not(:focus){position:absolute;clip-path:inset(50%);overflow:hidden;height:1px;width:1px;white-space:nowrap}
+.press .skip:focus{position:fixed;z-index:12;top:8px;left:8px;padding:12px;color:var(--bg);background:var(--ink)}
+.press main{padding:0;overflow:clip}
+.press .cross{width:1.65rem;height:1.65rem;flex:none}
+.press header.site{
+  z-index:10;background:var(--bg);border:0;backdrop-filter:none;
+  box-shadow:inset 0 -2px var(--ink)
+}
+.press header.site .wrap{height:var(--bar);padding:0 var(--edge);gap:clamp(16px,2vw,36px)}
+.press .wordmark{display:flex;align-items:center;gap:9px}
+.press .wordmark .cross{color:var(--red);width:clamp(30px,2.6vw,52px);height:auto}
+.press .wordmark svg+svg{width:clamp(145px,11.8vw,235px);height:clamp(27px,2.2vw,42px)}
+.press .issue,.press .folio,.press .stamp,.press .number,.press figcaption,.press .row small,.press .story time,.press .tools,.press .viewer p,.press .proof,.press footer.site .wrap{
+  font:600 clamp(12px,.94vw,17px)/1.42 var(--mono);letter-spacing:.035em;text-transform:uppercase
+}
+.press .issue{margin-right:auto}
+.press nav{display:flex;gap:clamp(16px,2.2vw,52px);font:600 clamp(17px,1.35vw,28px)/1.1 var(--sans)}
+.press nav a{padding:10px 0}
+.press nav a:last-child{color:var(--brick)}
+.press nav a:last-child::after{content:" ↘"}
+.press #cover{
+  position:relative;isolation:isolate;overflow:hidden;
+  height:calc(100svh - var(--bar));min-height:max(620px,44vw);max-height:80vw;
+  background:linear-gradient(98deg,transparent 33%,#43392408 33.4%,#fffffc52 33.6%,transparent 34%),var(--bg);
+  border-bottom:3px solid;
+}
+.press #name{
+  position:absolute;top:6.5%;left:var(--edge);width:59%;height:54%;z-index:2;
+  pointer-events:none;color:var(--ink);mix-blend-mode:multiply
+}
+.press #name>svg{width:100%;height:49%}
+.press #name>svg+svg{margin-top:1.1%}
+.press .marker{
+  display:block;position:absolute;left:2%;width:82%;top:92%;height:24%;color:var(--red);transform:rotate(-5deg) skew(-6deg)
+}
+.press .marker svg{width:100%;height:100%}
+.press .intro{position:absolute;left:var(--edge);bottom:5.4%;z-index:2;max-width:44%}
+.press .intro p{font:500 clamp(27px,min(3.1vw,4.4svh),70px)/1.04 var(--serif);letter-spacing:-.04em;max-width:22em;text-wrap:balance}
+.press .intro em{font-weight:500}
+.press .start,.press .links,.press .tab{
+  font:700 clamp(15px,1.27vw,23px)/1 var(--sans);text-transform:uppercase;letter-spacing:.025em
+}
+.press .start{display:inline-flex;align-items:center;gap:12px;border-bottom:2px solid;margin-top:clamp(13px,2.1svh,48px);padding:4px 0 6px}
+.press .start:hover{text-decoration:none;color:var(--brick)}
+.press .start span,.press .tab b{font:700 1.55em/.75 var(--sans)}
+.press .portrait{
+  display:block;position:absolute;right:0;top:0;width:56%;height:100%;
+  cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent
+}
+.press .portrait:disabled{pointer-events:none;opacity:1}
+.press .portrait:disabled .tab{display:none}
+.press .portrait:focus-visible{outline-offset:-8px}
+.press .portrait.drag{cursor:grabbing}
+.press .portrait :where(.ink,.pencil){display:block;position:absolute;inset:0;pointer-events:none}
+.press .ink{
+  --rip:110%;clip-path:polygon(0 0,calc(var(--rip) + 2.03%) 0.000%,calc(var(--rip) + 3.34%) 0.667%,calc(var(--rip) + 2.27%) 1.333%,calc(var(--rip) + 3.26%) 2.000%,calc(var(--rip) + 3.29%) 2.667%,calc(var(--rip) + 2.62%) 3.333%,calc(var(--rip) + 2.04%) 4.000%,calc(var(--rip) + 2.74%) 4.667%,calc(var(--rip) + 2.84%) 5.333%,calc(var(--rip) + 3.14%) 6.000%,calc(var(--rip) + 2.09%) 6.667%,calc(var(--rip) + 1.21%) 7.333%,calc(var(--rip) + 1.51%) 8.000%,calc(var(--rip) + 0.81%) 8.667%,calc(var(--rip) + 1.89%) 9.333%,calc(var(--rip) + 1.43%) 10.000%,calc(var(--rip) + 0.63%) 10.667%,calc(var(--rip) + 1.45%) 11.333%,calc(var(--rip) + 0.64%) 12.000%,calc(var(--rip) + 0.02%) 12.667%,calc(var(--rip) + 1.12%) 13.333%,calc(var(--rip) + 0.33%) 14.000%,calc(var(--rip) + -0.01%) 14.667%,calc(var(--rip) + 1.71%) 15.333%,calc(var(--rip) + 0.98%) 16.000%,calc(var(--rip) + 1.36%) 16.667%,calc(var(--rip) + 1.06%) 17.333%,calc(var(--rip) + 1.88%) 18.000%,calc(var(--rip) + 2.68%) 18.667%,calc(var(--rip) + 3.27%) 19.333%,calc(var(--rip) + 2.67%) 20.000%,calc(var(--rip) + 2.31%) 20.667%,calc(var(--rip) + 2.67%) 21.333%,calc(var(--rip) + 4.70%) 22.000%,calc(var(--rip) + 4.38%) 22.667%,calc(var(--rip) + 4.12%) 23.333%,calc(var(--rip) + 5.27%) 24.000%,calc(var(--rip) + 4.49%) 24.667%,calc(var(--rip) + 5.44%) 25.333%,calc(var(--rip) + 6.26%) 26.000%,calc(var(--rip) + 6.67%) 26.667%,calc(var(--rip) + 5.28%) 27.333%,calc(var(--rip) + 5.67%) 28.000%,calc(var(--rip) + 5.73%) 28.667%,calc(var(--rip) + 5.38%) 29.333%,calc(var(--rip) + 5.66%) 30.000%,calc(var(--rip) + 4.95%) 30.667%,calc(var(--rip) + 5.91%) 31.333%,calc(var(--rip) + 5.95%) 32.000%,calc(var(--rip) + 4.43%) 32.667%,calc(var(--rip) + 5.22%) 33.333%,calc(var(--rip) + 4.70%) 34.000%,calc(var(--rip) + 3.16%) 34.667%,calc(var(--rip) + 3.09%) 35.333%,calc(var(--rip) + 1.81%) 36.000%,calc(var(--rip) + 1.50%) 36.667%,calc(var(--rip) + 1.03%) 37.333%,calc(var(--rip) + 1.68%) 38.000%,calc(var(--rip) + -0.01%) 38.667%,calc(var(--rip) + 0.14%) 39.333%,calc(var(--rip) + -0.97%) 40.000%,calc(var(--rip) + -1.52%) 40.667%,calc(var(--rip) + -1.10%) 41.333%,calc(var(--rip) + -2.57%) 42.000%,calc(var(--rip) + -2.63%) 42.667%,calc(var(--rip) + -2.37%) 43.333%,calc(var(--rip) + -2.18%) 44.000%,calc(var(--rip) + -3.09%) 44.667%,calc(var(--rip) + -2.00%) 45.333%,calc(var(--rip) + -3.16%) 46.000%,calc(var(--rip) + -2.73%) 46.667%,calc(var(--rip) + -2.88%) 47.333%,calc(var(--rip) + -2.53%) 48.000%,calc(var(--rip) + -2.55%) 48.667%,calc(var(--rip) + -2.05%) 49.333%,calc(var(--rip) + -1.75%) 50.000%,calc(var(--rip) + -1.94%) 50.667%,calc(var(--rip) + -1.99%) 51.333%,calc(var(--rip) + -0.89%) 52.000%,calc(var(--rip) + -2.23%) 52.667%,calc(var(--rip) + -1.45%) 53.333%,calc(var(--rip) + -0.54%) 54.000%,calc(var(--rip) + -0.57%) 54.667%,calc(var(--rip) + -0.29%) 55.333%,calc(var(--rip) + -1.43%) 56.000%,calc(var(--rip) + 0.16%) 56.667%,calc(var(--rip) + 0.06%) 57.333%,calc(var(--rip) + 0.06%) 58.000%,calc(var(--rip) + -1.20%) 58.667%,calc(var(--rip) + -0.79%) 59.333%,calc(var(--rip) + -0.61%) 60.000%,calc(var(--rip) + -1.26%) 60.667%,calc(var(--rip) + -1.78%) 61.333%,calc(var(--rip) + -1.25%) 62.000%,calc(var(--rip) + -2.54%) 62.667%,calc(var(--rip) + -3.14%) 63.333%,calc(var(--rip) + -2.30%) 64.000%,calc(var(--rip) + -3.91%) 64.667%,calc(var(--rip) + -3.97%) 65.333%,calc(var(--rip) + -3.70%) 66.000%,calc(var(--rip) + -4.69%) 66.667%,calc(var(--rip) + -4.85%) 67.333%,calc(var(--rip) + -4.74%) 68.000%,calc(var(--rip) + -4.49%) 68.667%,calc(var(--rip) + -4.81%) 69.333%,calc(var(--rip) + -6.31%) 70.000%,calc(var(--rip) + -5.86%) 70.667%,calc(var(--rip) + -6.11%) 71.333%,calc(var(--rip) + -6.54%) 72.000%,calc(var(--rip) + -6.40%) 72.667%,calc(var(--rip) + -6.11%) 73.333%,calc(var(--rip) + -6.04%) 74.000%,calc(var(--rip) + -6.25%) 74.667%,calc(var(--rip) + -5.56%) 75.333%,calc(var(--rip) + -4.74%) 76.000%,calc(var(--rip) + -4.75%) 76.667%,calc(var(--rip) + -3.58%) 77.333%,calc(var(--rip) + -3.88%) 78.000%,calc(var(--rip) + -3.40%) 78.667%,calc(var(--rip) + -2.54%) 79.333%,calc(var(--rip) + -2.70%) 80.000%,calc(var(--rip) + -2.69%) 80.667%,calc(var(--rip) + -1.46%) 81.333%,calc(var(--rip) + -0.41%) 82.000%,calc(var(--rip) + -0.66%) 82.667%,calc(var(--rip) + 0.45%) 83.333%,calc(var(--rip) + 0.10%) 84.000%,calc(var(--rip) + 1.08%) 84.667%,calc(var(--rip) + 1.01%) 85.333%,calc(var(--rip) + 0.93%) 86.000%,calc(var(--rip) + 1.98%) 86.667%,calc(var(--rip) + 3.05%) 87.333%,calc(var(--rip) + 2.38%) 88.000%,calc(var(--rip) + 3.35%) 88.667%,calc(var(--rip) + 3.39%) 89.333%,calc(var(--rip) + 3.22%) 90.000%,calc(var(--rip) + 3.67%) 90.667%,calc(var(--rip) + 2.97%) 91.333%,calc(var(--rip) + 1.92%) 92.000%,calc(var(--rip) + 2.80%) 92.667%,calc(var(--rip) + 2.79%) 93.333%,calc(var(--rip) + 2.44%) 94.000%,calc(var(--rip) + 2.82%) 94.667%,calc(var(--rip) + 1.18%) 95.333%,calc(var(--rip) + 2.33%) 96.000%,calc(var(--rip) + 2.29%) 96.667%,calc(var(--rip) + 1.04%) 97.333%,calc(var(--rip) + 1.08%) 98.000%,calc(var(--rip) + 0.89%) 98.667%,calc(var(--rip) + 0.32%) 99.333%,calc(var(--rip) + -0.01%) 100.000%,0 100%);transition:clip-path .65s cubic-bezier(.65,.04,.15,1);
+  background:var(--bg)
+}
+.press .portrait.drag .ink{transition:none}
+.press .portrait[aria-pressed="true"] .ink{--rip:-10%}
+.press .sun{
+  display:block;position:absolute;top:1%;left:19.5%;width:110%;aspect-ratio:1;
+  background:var(--red);border-radius:50%;transform:rotate(-8deg)
+}
+.press .sun::before{content:"";position:absolute;inset:0;background:radial-gradient(#55120166 .8px,transparent 1px) 0 0/3px 3px;border-radius:50%;mask-image:linear-gradient(130deg,transparent 18%,black 80%)}
+.press .portrait img{
+  position:absolute;top:-10%;left:2%;max-width:none;width:148%;height:auto;
+  transform-origin:50% 20%;transform:rotate(-3deg);pointer-events:none
+}
+.press .pencil img{filter:brightness(.15) sepia(.35);opacity:.94}
+.press .paper-grid{position:absolute;inset:0;background:repeating-linear-gradient(#426fb533 0 1px,transparent 1px 30px);mask-image:linear-gradient(to right,transparent,black 48%)}
+.press .proof{position:absolute;right:17%;top:65%;text-align:right;transform:rotate(5deg)}
+.press .proof i{color:var(--brick);font-size:2em}
+.press .tab{
+  position:absolute;bottom:8%;right:11%;background:var(--bg);padding:1.1em 1.4em;
+  transform:rotate(-8deg);line-height:1.2;transition:transform .2s;
+  clip-path:polygon(0 0,100% 1%,98% 11%,100% 18%,98% 30%,100% 42%,98% 54%,100% 67%,99% 73%,100% 81%,98% 88%,100% 100%,0 99%,2% 85%,0 70%,2% 63%,0 53%,1% 40%,0 24%,2% 13%)
+}
+.press .tab span{display:flex;align-items:center;gap:10px}
+.press .portrait[aria-pressed="true"] .tab{transform:rotate(7deg);background:var(--ink);color:var(--bg)}
+.press .portrait[aria-pressed="true"] .before,.press .portrait[aria-pressed="false"] .after{display:none}
+.press .crosshair{position:absolute;top:4%;right:2%;pointer-events:none}
+@media(hover:hover){
+  .press .portrait:hover .tab{transform:translateX(-9px) rotate(-6deg)}
+}
+
+.press .sheet{padding:clamp(32px,4vw,88px) var(--edge) clamp(54px,7vw,140px)}
+.press .folio{display:flex;align-items:center;justify-content:space-between;gap:1em;border-bottom:2px solid;padding-bottom:1.15em;margin-bottom:clamp(32px,4vw,88px)}
+.press .folio .cross{position:absolute;left:50%;transform:translateX(-50%)}
+.press .folio a{display:inline-block;text-decoration:underline;text-underline-offset:.28em}
+.press .work-links{display:flex;gap:1.8em}
+.press .work-links a:first-child{color:var(--brick)}
+.press .stamp{display:table;border-left:11px solid var(--red);padding:.1em 0 .1em .85em;margin-bottom:1.8em}
+.press .lead{font-size:1.5em;line-height:1.15;font-weight:500;letter-spacing:-.035em;text-wrap:pretty}
+.press :is(h2,h3,h4){font:600 clamp(72px,11vw,245px)/.89 var(--serif);letter-spacing:-.07em;text-wrap:balance}
+.press h2{margin-bottom:.38em}
+.press h2 i,.press h3 em{color:var(--brick);font-weight:500}
+.press h3{font-size:clamp(62px,7.6vw,175px);margin-bottom:.36em}
+.press h4{font-size:clamp(36px,3.4vw,82px);line-height:1;margin-bottom:.54em}
+.press .links{margin-top:1.7em;display:flex;flex-wrap:wrap;gap:1em 1.5em}
+.press .links a{padding-bottom:.4em;border-bottom:2px solid}
+.press .links a:hover{text-decoration:none;color:var(--brick)}
+.press .enlarge{position:relative;display:block;cursor:zoom-in}
+.press .enlarge::after{content:"+";position:absolute;bottom:0;right:0;color:var(--bg);background:var(--ink);font:500 24px/34px var(--mono);width:34px;text-align:center}
+.press .enlarge:hover::after{background:var(--brick)}
+.press figure img{width:100%;height:auto}
+.press figcaption{margin-top:1em;text-wrap:balance}
+.press .lead-spread,.press .process,.press .line-spread,.press .evidence,.press .entry,.press .reading,.press .editor,.press .invitation,.press .doodles{
+  display:grid;gap:5vw;align-items:center
+}
+.press .lead-spread{grid-template-columns:.88fr 1.12fr}
+.press .lead-spread>div{align-self:start}
+.press .pinned{transform:rotate(3.5deg);position:relative}
+.press .pinned::after{content:"";position:absolute;top:-5%;height:12%;left:35%;width:30%;transform:rotate(-9deg);background:#d3bf8ac7;pointer-events:none}
+.press .pinned img{box-shadow:0 3px 8px #2a211435}
+.press .process{margin-top:6vw;grid-template-columns:1fr 1.25fr 1fr;gap:3.5vw;padding-top:4vw;border-top:1px solid}
+.press .marked .correction{inset:51% auto auto -5%;width:30%;height:28%;transform:rotate(-8deg)}
+.press .marked .correction path{stroke-width:9px}
+@supports (animation-timeline:view()){
+  .press .marked .correction{animation:mark-up both linear;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes mark-up{from{stroke-dasharray:1380;stroke-dashoffset:1380}to{stroke-dasharray:1380;stroke-dashoffset:0}}
+}
+.press .process figure:first-child{align-self:start;margin-top:2vw;transform:rotate(-3deg)}
+.press .night{background:var(--ink);color:var(--bg);position:relative}
+.press .line-spread{grid-template-columns:1fr 1fr}
+.press .night em,.press .night a:hover{color:#ff6546}
+.press .night .enlarge::after,.press .type-plate{background:var(--red);color:var(--ink)}
+.press .vault{border-bottom:3px solid}
+.press .evidence{grid-template-columns:.85fr 1.15fr;gap:3vw 5vw}
+.press .evidence h3{grid-column:1/-1;font-size:11.6vw;margin:.2em 0}
+.press .evidence h3 span{display:inline-block;position:relative;color:inherit}
+.press .correction{position:absolute;inset:-23% -35%;width:174%;max-width:none!important;height:133%;color:var(--red);transform:rotate(-13deg);pointer-events:none}
+.press .row{
+  display:grid;grid-template-columns:4% 1fr 25% 13% 4%;align-items:center;gap:1%;padding:.5em 0;
+  font:600 clamp(24px,3.1vw,70px)/1 var(--serif);letter-spacing:-.045em;list-style:none;cursor:pointer
+}
+.press .row::-webkit-details-marker{display:none}
+.press .row b{font:500 .9em/1 var(--sans);text-align:center;justify-self:center}
+.press .row small:nth-last-child(2){text-align:right}
+.press .directory>.row,.press .directory details{border-top:1px solid}
+.press .directory details:last-child{border-bottom:1px solid}
+.press .row:hover,.press details[open] .row{color:var(--brick);text-decoration:none}
+.press details[open] .row b{transform:rotate(45deg)}
+.press .entry{grid-template-columns:1fr 1fr;padding:1.3em 5% 3em}
+.press .type-plate{font:600 8vw/1 var(--serif);text-align:center;padding:.5em 0;letter-spacing:-.1em}
+.press .type-plate i{font-weight:400}
+.press .writing{background:var(--red)}
+.press .writing h2 i,.press .contact h2 em{color:var(--bg)}
+.press .reading{grid-template-columns:1fr 1.4fr;align-items:start}
+.press .proof-stack{position:sticky;top:calc(var(--bar) + 15vh);display:grid;place-items:center;transform:rotate(-5deg);margin:3vw}
+.press .proof-stack::before{content:"";transform:rotate(7deg);position:absolute;inset:-5%;background:var(--ink)}
+.press .print{grid-area:1/1;width:100%;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .18s}
+.press .print.current{position:relative;opacity:1;outline:.85vw solid var(--bg)}
+.press .story{display:block;position:relative;padding:1em 10% 1em 0;border-top:1px solid}
+.press .story:last-child{border-bottom:1px solid}
+.press .story strong{display:block;margin:.25em 0;font-size:clamp(30px,2.85vw,67px);line-height:1;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
+.press .story b{position:absolute;top:50%;right:0;font:600 2em/.5 var(--sans);transform:translateY(-50%)}
+.press .story:hover{text-decoration:none}
+.press .story:hover strong{text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.1em}
+.press .gallery-head{display:flex;gap:3vw;justify-content:space-between;align-items:baseline}
+.press .gallery-head p{max-width:24em}
+.press .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.press .gallery img{aspect-ratio:1;object-fit:contain;background:white;mix-blend-mode:multiply}
+.press .gallery figure:nth-child(2) img{background:black}
+.press .gallery figure:nth-child(2){transform:rotate(-3deg)}
+.press .doodles{grid-template-columns:1fr 1.4fr 1fr;margin:6vw auto 0;max-width:84%;gap:3vw;text-align:center}
+.press .doodles h3{font-size:5.3vw;margin:0}
+.press .opinions{color:var(--bg);background:var(--ink)}
+.press blockquote{display:grid;grid-template-columns:7% 1fr 22%;gap:4vw;align-items:baseline;border-bottom:1px solid;padding:2em 0}
+.press blockquote p{text-wrap:balance;font-size:clamp(36px,4.4vw,99px);line-height:.97;letter-spacing:-.045em}
+.press blockquote:nth-child(odd) p{font-style:italic;color:#ff6746}
+.press blockquote>span,.press blockquote cite{font:600 clamp(13px,1vw,20px)/1.4 var(--mono);text-transform:uppercase}
+.press blockquote cite{text-align:right}
+.press .editor{grid-template-columns:1.5fr 1fr;gap:12vw}
+.press .editor figure img{max-height:67vh;object-fit:contain}
+.press .contact{background:var(--red)}
+.press .contact h2{font-size:10.35vw}
+.press .invitation{grid-template-columns:1fr 1fr;align-items:start;gap:10vw}
+.press .invitation ul{padding-left:1em}
+.press .invitation li{margin:0 0 .4em}
+.press .write-me{display:flex;gap:1em;flex-wrap:wrap;font:600 clamp(28px,3.7vw,108px)/1 var(--sans);letter-spacing:-.05em;margin:1em 0 1.3em}
+.press .write-me a{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:.05em}
+.press footer.site{margin:0;background:var(--ink);border:none}
+.press footer.site .wrap{padding:2em var(--edge);color:var(--bg);display:flex;flex-wrap:wrap;gap:1em 2em}
+.press footer.site span{margin-right:auto}
+.press footer.site a{color:inherit}
+.press:has(dialog[open]){overflow:hidden}
+.press dialog{color:var(--bg);background:transparent;border:none;max-width:98vw;padding:0;max-height:98svh}
+.press dialog::backdrop{background:#11110ff5}
+.press .viewer{display:grid;gap:1rem;place-items:center}
+.press .tools{display:flex;align-items:center;gap:1em;width:100%}
+.press .tools button{min-width:44px;min-height:44px;border:1px solid;font-size:20px}
+.press .tools .close{margin-left:auto;font-size:16px;padding:0 14px}
+.press .tools button:hover{color:var(--ink);background:var(--bg)}
+.press .viewer img{max-height:73svh;max-width:90vw;background:var(--bg)}
+.press .viewer p{max-width:min(80ch,88vw);text-align:center}
+
+@media (max-width:920px){
+  .press .issue{display:none}
+  .press .lead-spread,.press .line-spread{gap:3vw}
+  .press .process{grid-template-columns:1fr 1fr;gap:4vw}
+  .press .process>div{grid-column:1/-1;grid-row:1}
+  .press .process figure:first-child{margin-top:0;transform:none}
+  .press .evidence{grid-template-columns:1fr 1fr}
+  .press .row{grid-template-columns:5% 1fr 21% 17% 5%}
+  .press .entry{padding-inline:0}
+  .press .editor,.press .invitation{gap:5vw}
+  .press .gallery-head{display:block}
+  .press .gallery-head p{margin-bottom:1em}
+}
+@media (max-width:725px){
+  .press{--bar:90px;--edge:5vw;font-size:19px}
+  .press header.site .wrap{flex-wrap:wrap;gap:0;padding-top:10px}
+  .press .issue{display:block;margin:0;font-size:11px}
+  .press nav{width:100%;justify-content:space-between;gap:0;font-size:clamp(14px,3.7vw,18px)}
+  .press nav a{padding:13px 0}
+  .press nav a:last-child::after{content:""}
+  .press .wordmark svg+svg{width:132px;height:25px}
+  .press .wordmark .cross{width:27px}
+  .press .wordmark{gap:6px}
+  .press .sheet{padding-top:30px}
+  .press .folio{font-size:11px;letter-spacing:0}
+  .press .folio .cross{display:none}
+  .press .lead-spread,.press .process,.press .line-spread,.press .evidence,.press .entry,.press .reading,.press .editor,.press .invitation{grid-template-columns:1fr;gap:28px}
+  .press .stamp{font-size:11px;margin-bottom:1.6em}
+  .press .lead{font-size:1.3em}
+  .press .lead-spread .pinned{transform:rotate(2deg);margin:12px 0}
+  .press .process{margin-top:2em;padding-top:2em}
+  .press .process figure:last-child{margin-top:0}
+  .press .links{gap:1.25em}
+  .press .evidence h3{font-size:17vw;margin-bottom:0}
+  .press .evidence .correction{height:113%}
+  .press .row{grid-template-columns:8% 1fr 8%;padding:.63em 0;font-size:clamp(24px,6.2vw,32px)}
+  .press .row small{display:none}
+  .press .row .number{font-size:11px}
+  .press .entry{padding:1em 0 2em}
+  .press .type-plate{font-size:18vw}
+  .press .proof-stack{position:relative;top:0;margin:5vw 12vw;transform:rotate(-3deg)}
+  .press .story span{font-size:.96em}
+  .press .story b{top:1.3em;font-size:1.4em}
+  .press .story strong{font-size:28px}
+  .press .gallery{grid-template-columns:1fr;gap:36px}
+  .press .gallery figure:nth-child(2){transform:rotate(-2deg)}
+  .press .doodles{grid-template-columns:1fr 1fr;max-width:100%;gap:1em;margin-top:52px}
+  .press .doodles h3{grid-row:1;grid-column:1/-1;font-size:12vw}
+  .press blockquote{grid-template-columns:1fr 2fr;gap:1em;padding:1.5em 0}
+  .press blockquote:first-of-type{padding-top:0}
+  .press blockquote p{grid-column:1/-1;grid-row:2}
+  .press blockquote cite{grid-row:1;grid-column:2}
+  .press .editor figure img{max-height:40svh}
+  .press .editor figure{text-align:center}
+  .press .contact h2{font-size:18vw}
+  .press .write-me{font-size:7.2vw}
+  .press footer.site span{width:100%}
+  .press footer.site .wrap{gap:1em 1.5em;font-size:11px}
+}
+@media (max-aspect-ratio:19/20), (max-width:539px){
+  .press #cover{height:calc(100svh - var(--bar));min-height:max(470px,115vw);max-height:200vw}
+  .press #name{top:3.5%;width:calc(100% - 2 * var(--edge));height:clamp(42vw,29%,58vw)}
+  .press .marker{height:26%;top:91%;width:86%;left:1%}
+  .press .crosshair{display:none}
+  .press .portrait{width:100%;bottom:0;top:auto;height:57%;overflow:hidden}
+  .press .portrait img{width:198%;left:2%;top:-11%}
+  .press .sun{top:2%;width:117%;left:42%}
+  .press .tab{bottom:9%;right:4%;font-size:clamp(12px,3.3vw,19px);padding:1em 1.1em}
+  .press .tab span{gap:5px}
+  .press .proof{top:10%;left:var(--edge);right:auto;font-size:11px;transform:rotate(-5deg);text-align:left}
+  .press .intro{bottom:9%;max-width:36%}
+  .press .intro p{font-size:clamp(19px,min(6.45vw,3.8svh),50px);text-wrap:initial;line-height:1.06}
+  .press .start{font-size:clamp(12px,3.2vw,21px);gap:5px;margin-top:clamp(12px,3svh,44px)}
+}
+@media (min-aspect-ratio: .7) and (max-aspect-ratio:19/20){
+  .press .portrait{height:52%}
+  .press .portrait img{width:164%;left:10%;top:-17%}
+  .press .intro{max-width:37%}
+  .press .sun{left:40%}
+}
+@media (max-width:380px){
+  .press #work .folio{flex-wrap:wrap}
+  .press .work-links{width:100%;justify-content:space-between}
+}
+@media (max-width:355px){
+  .press .issue{font-size:10px;letter-spacing:0}
+  .press .wordmark svg+svg{width:115px}
+  .press .wordmark .cross{width:23px}
+  .press nav{font-size:13px}
+  .press .intro{max-width:36%}
+  .press .tab{font-size:11px}
+}
+@media (min-aspect-ratio: 19/20) and (min-width:540px) and (max-width:1110px){
+  .press #cover{min-height:540px;max-height:93vw}
+  .press .intro p{font-size:clamp(23px,3.1vw,38px)}
+  .press .portrait img{top:-4%}
+}
+@media (max-width:539px) and (max-height:700px), (min-aspect-ratio:7/10) and (max-aspect-ratio:19/20){
+  .press .proof{display:none}
+}
+@media (max-height:600px) and (min-width:540px) and (min-aspect-ratio:19/20){
+  .press{--bar:50px;--edge:3vw}
+  .press header.site .wrap{padding-top:0;min-height:0;flex-wrap:nowrap}
+  .press .wordmark svg+svg{width:110px;height:22px}
+  .press .wordmark .cross{width:24px}
+  .press .issue{display:none}
+  .press nav{width:auto;gap:1.8vw;font-size:clamp(13px,2.15vw,17px)}
+  .press #cover{min-height:265px;max-height:none}
+  .press #name{top:5%;height:50%}
+  .press .intro{bottom:4%;max-width:48%}
+  .press .intro p{font-size:clamp(16px,min(3vw,5.1svh),26px)}
+  .press .start{font-size:13px;margin-top:6px}
+  .press .portrait img{top:-12%}
+  .press .tab{font-size:12px;right:7%;padding:.85em 1.2em}
+  .press .proof{display:none}
+}
+@media(prefers-reduced-motion: reduce){
+  .press *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  .press::after,.press .tab,.press header.site,.press .enlarge::after,.press .start,.press .tools{display:none}
+  .press .sheet{break-before:page}
+  .press #cover{height:95vh}
+  .press{print-color-adjust:exact}
+}
+
+</style>
+</head>
+<body class="press">
+
+<a class="skip" href="#work">Skip to the work</a>
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#cover" aria-label="Built to Break, return to cover"><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg><svg aria-hidden="true" viewBox="0 -2 1341 204" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd"><path transform="translate(0)" d="M1 0H54Q105 0 105 41V65Q105 92 81 97Q107 101 107 126V158Q107 200 55 200H1ZM45 36V79H49Q62 79 62 67V48Q62 36 49 36ZM45 114V164H49Q63 164 63 151V128Q63 114 49 114Z"/><path transform="translate(116)" d="M1 0H45V152Q45 167 54 167Q64 167 64 152V0H108V150Q108 202 54 202Q1 202 1 150Z"/><path transform="translate(233)" d="M1 0H45V200H1Z"/><path transform="translate(287)" d="M1 0H45V161H85V200H1Z"/><path transform="translate(380)" d="M0 0H96V40H70V200H26V40H0Z"/><path transform="translate(523)" d="M0 0H96V40H70V200H26V40H0Z"/><path transform="translate(627)" d="M1 50Q1 -2 54 -2Q108 -2 108 50V150Q108 202 54 202Q1 202 1 150ZM45 152Q45 167 54 167Q64 167 64 152V48Q64 33 54 33Q45 33 45 48Z"/><path transform="translate(783)" d="M1 0H54Q105 0 105 41V65Q105 92 81 97Q107 101 107 126V158Q107 200 55 200H1ZM45 36V79H49Q62 79 62 67V48Q62 36 49 36ZM45 114V164H49Q63 164 63 151V128Q63 114 49 114Z"/><path transform="translate(899)" d="M1 0H55Q105 0 105 41V65Q105 92 81 97Q106 102 106 127V177L109 200H65Q62 192 62 179V128Q62 114 48 114H45V200H1ZM45 36V79H49Q62 79 62 67V48Q62 36 49 36Z"/><path transform="translate(1016)" d="M1 0H85V39H45V77H81V115H45V161H87V200H1Z"/><path transform="translate(1111)" d="M0 200L23 0H86L109 200H66L64 165H45L43 200ZM47 130H62L55 36Z"/><path transform="translate(1228)" d="M1 0H45V77L65 0H111L82 93L113 200H66L45 117V200H1Z"/></svg></a>
+    <span class="issue">Vol. 01 &nbsp; / &nbsp; 2026</span>
+    <nav aria-label="Portfolio"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#drawings">Drawings</a><a href="#takes">Takes</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+<main><div class="wrap">
+<section id="cover" aria-labelledby="name">
+  <button type="button" class="portrait" disabled>
+    <span class="pencil" aria-hidden="true">
+      <span class="paper-grid"></span>
+      <img src="assets/img/self/pencil.webp" alt="Matthew’s pencil outline in profile, wearing a cap and sunglasses." draggable="false">
+      <span class="proof">Self-portrait<br><i>01</i> / Pencil</span>
+    </span>
+    <span class="ink">
+      <span class="sun"></span>
+      <img src="assets/img/self/ink.webp" alt="A self-portrait, a stencil from a photo: Matthew in profile, in black on a colour field, with cap, sunglasses and backpack." draggable="false" fetchpriority="high">
+    </span>
+    <span class="tab"><span class="before"><b aria-hidden="true">←</b> Pull for pencil</span><span class="after">Ink it again <b aria-hidden="true">→</b></span></span>
+  </button>
+  <span id="portrait-hint" hidden>Drag sideways or activate to switch between Matthew’s pencil and ink self-portraits.</span>
+  <h1 id="name"><span class="sr">Matthew A. Cottrell, Product Designer</span><svg aria-hidden="true" viewBox="0 -2 1000 204" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd"><path transform="translate(0)" d="M1 200V0H52L65 96L78 0H129V200H93V83L76 200H54L37 83V200Z"/><path transform="translate(135)" d="M0 200L23 0H86L109 200H66L64 165H45L43 200ZM47 130H62L55 36Z"/><path transform="translate(249)" d="M0 0H96V40H70V200H26V40H0Z"/><path transform="translate(350)" d="M0 0H96V40H70V200H26V40H0Z"/><path transform="translate(451)" d="M1 0H45V76H63V0H107V200H63V116H45V200H1Z"/><path transform="translate(564)" d="M1 0H85V39H45V77H81V115H45V161H87V200H1Z"/><path transform="translate(656)" d="M0 0H43L48 131L61 0H91L104 131L109 0H151L133 200H87L76 94L65 200H18Z"/><path transform="translate(848)" d="M0 200L23 0H86L109 200H66L64 165H45L43 200ZM47 130H62L55 36Z"/><path transform="translate(962)" d="M0 159H38V200H0Z"/></svg><svg aria-hidden="true" viewBox="0 -2 810 204" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd"><path transform="translate(0)" d="M107 85H63V48Q63 33 54 33Q45 33 45 48V152Q45 167 54 167Q63 167 63 152V110H107V150Q107 202 54 202Q1 202 1 150V50Q1 -2 54 -2Q107 -2 107 50Z"/><path transform="translate(113)" d="M1 50Q1 -2 54 -2Q108 -2 108 50V150Q108 202 54 202Q1 202 1 150ZM45 152Q45 167 54 167Q64 167 64 152V48Q64 33 54 33Q45 33 45 48Z"/><path transform="translate(227)" d="M0 0H96V40H70V200H26V40H0Z"/><path transform="translate(328)" d="M0 0H96V40H70V200H26V40H0Z"/><path transform="translate(429)" d="M1 0H55Q105 0 105 41V65Q105 92 81 97Q106 102 106 127V177L109 200H65Q62 192 62 179V128Q62 114 48 114H45V200H1ZM45 36V79H49Q62 79 62 67V48Q62 36 49 36Z"/><path transform="translate(543)" d="M1 0H85V39H45V77H81V115H45V161H87V200H1Z"/><path transform="translate(635)" d="M1 0H45V161H85V200H1Z"/><path transform="translate(725)" d="M1 0H45V161H85V200H1Z"/></svg><span class="marker"><svg viewBox="0 0 780 110" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="bevel">
+    <g id="letters" stroke-width="9"><path transform="translate(8 7) rotate(4)" d="M3 69L15 3M10 7C73 -8 50 31 12 37"/><path transform="translate(61 9) rotate(2)" d="M4 67L15 4M10 6C63 -7 48 23 12 33L39 68"/><path transform="translate(111 4) rotate(-2)" d="M25 7C11 5 -6 66 13 68C35 72 58 6 33 3L24 5"/><path transform="translate(164 9) rotate(-4)" d="M3 66L16 3M9 6C65 -6 46 59 3 67"/><path transform="translate(217 8) rotate(-3)" d="M15 3C11 17 -6 70 10 68Q27 72 46 3L34 67"/><path transform="translate(272 4) rotate(1)" d="M39 21C55 -12 22 -2 9 32S11 85 36 48"/><path transform="translate(324 10) rotate(4)" d="M3 7L49 2M28 7L13 68"/><path transform="translate(392 6) rotate(-1)" d="M3 66L16 3M9 6C65 -6 46 59 3 67"/><path transform="translate(445 10) rotate(-4)" d="M42 2L15 6L3 67L35 61M9 37L32 32"/><path transform="translate(491 4) rotate(-3)" d="M42 12C43 -9 15 8 11 20S45 35 31 56S-8 71 5 53"/><path transform="translate(539 7) rotate(0)" d="M16 3L2 67"/><path transform="translate(560 9) rotate(3)" d="M42 19C49 -9 22 -1 8 36C-5 73 14 83 37 42M23 40L42 36L33 70"/><path transform="translate(614 4) rotate(4)" d="M2 66L17 2L30 65L47 1"/><path transform="translate(669 9) rotate(1)" d="M42 2L15 6L3 67L35 61M9 37L32 32"/><path transform="translate(715 7) rotate(-3)" d="M4 67L15 4M10 6C63 -7 48 23 12 33L39 68"/></g>
+    <use href="#letters" transform="translate(-3 2)" opacity=".7"/>
+    <path stroke-width="4" d="M5 99Q210 76 765 91Q400 85 73 101M32 105Q360 79 675 95"/>
+  </svg></span></h1>
+  <div class="intro">
+    <p>I take complicated software apart, then put it back <em>simpler.</em></p>
+    <a class="start" href="#work">See the work <span aria-hidden="true">↓</span></a>
+  </div>
+  <span class="crosshair" aria-hidden="true"><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg></span>
+</section>
+<section id="work" aria-labelledby="work-heading">
+  <div class="sheet">
+    <div class="folio"><span>01 / Work</span><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg><span class="work-links"><a href="#vpat-vault">VPAT Vault · 2026 ↓</a><a href="#index">All 10 projects ↓</a></span></div>
+    <h2 id="work-heading" class="sr">Selected work</h2>
+    <article id="creative-services" class="feature tagga">
+      <div class="stamp">Creative services &nbsp; / &nbsp; Tagga &nbsp; / &nbsp; 2011–17</div>
+      <div class="lead-spread">
+        <div>
+          <h3>From the <em>stadium</em> to the sidebar.</h3>
+          <p class="lead">Text a word from a stadium screen. Get a link back. Fill out a form on your phone.</p>
+          <p>I designed those screens for adidas. I also designed what the people at the other end of that form saw.</p>
+        </div>
+        
+  <figure class="pinned"><a class="enlarge" href="assets/img/work/creative-services-print.webp" aria-label="Enlarge 01 / In-store posters for adidas and MLS">
+    <img src="assets/img/work/creative-services-print.webp" alt="Three MLS posters for stores, side by side, for Sporting Kansas City, Seattle Sounders FC and the Philadelphia Union. Each shows a player above the line Win a VIP game experience, a QR code, a keyword to text to 82442, and the prizes: weekly ticket giveaways and a grand prize of game tickets, a gift card, pre-game field access and a post-game meet and greet." width="1100" height="601" loading="lazy">
+  </a><figcaption>01 / In-store posters for adidas and MLS</figcaption></figure>
+      </div>
+      <div class="process">
+        
+  <figure class=""><a class="enlarge" href="assets/img/work/creative-services-sketches.webp" aria-label="Enlarge 02 / Paper sketches before the prototype">
+    <img src="assets/img/work/creative-services-sketches.webp" alt="Pencil sketches of interface layouts and a flow diagram on sheets of paper, on a desk in front of a laptop, with a purple ruler, markers and pencils." width="1100" height="750" loading="lazy">
+  </a><figcaption>02 / Paper sketches before the prototype</figcaption></figure>
+        <div>
+          <h4>One list worked.<br>Then it didn’t.</h4>
+          <p>Over six years at Tagga, I went from building campaigns for the NBA, MLS and E.D. Smith to leading the UI for the customer data platform behind them.</p>
+          <p>A brand could group people who’d left something in their cart. My first design put all those groups on one page. Then a client had hundreds.</p>
+          <p>I tried splitting the screen between the list and its groups. Folders in a sidebar won. The detail tabs still hid information every time you switched, so I put a summary above an accordion. The numbers stayed put.</p>
+          <div class="links"><a href="https://classiccottrell.ca/work/creative-services/">Full case study <span aria-hidden="true">↗</span></a></div>
+        </div>
+        
+  <figure class="marked"><a class="enlarge" href="assets/img/work/creative-services-segments.webp" aria-label="Enlarge 03 / My Segments, new folders circled in red">
+    <img src="assets/img/work/creative-services-segments.webp" alt="Two versions of the My Segments page. The first is a single list of three segments with profile counts and who created them. The final one adds a sidebar of segment folders on the left and a Segment Info panel on the right with the profile count, export and edit buttons, and collapsible sections for rules, snapshots and exports." width="1100" height="1143" loading="lazy">
+  <svg class="correction" aria-hidden="true" viewBox="0 0 450 186" preserveAspectRatio="none" fill="none" stroke="currentColor"><path stroke-width="6" d="M343 29C234 -19 -13 30 12 114C43 222 441 171 439 75C438 24 313 -1 201 14"/><path stroke-width="3" d="M325 17C235 1 11 29 7 103C2 213 440 183 445 71C447 35 341 6 289 6"/></svg></a><figcaption>03 / My Segments, new folders circled in red</figcaption></figure>
+      </div>
+    </article>
+  </div>
+  <article id="linefield" class="feature night sheet">
+    <div class="stamp">linefield &nbsp; / &nbsp; Generative art &nbsp; / &nbsp; 2026</div>
+    <div class="line-spread">
+      <div>
+        <h3>A slider that did <em>nothing.</em></h3>
+        <p class="lead">The value changed. The math checked out. The difference was smaller than the line I was drawing.</p>
+        <p>I built linefield so you could take a background home in one HTML file. Thirty-six pieces. Twice, a control that didn’t move a pixel made it through review.</p>
+        <p>Now a script changes each control and checks the picture. I still line up every piece next to its neighbours. That’s how I caught five that looked like the same idea.</p>
+        <div class="links"><a href="https://classiccottrell.github.io/linefield/">Gallery <span aria-hidden="true">↗</span></a><a href="https://github.com/Classiccottrell/linefield">Source <span aria-hidden="true">↗</span></a><a href="https://classiccottrell.ca/work/linefield/">Full case study <span aria-hidden="true">↗</span></a></div>
+      </div>
+      
+  <figure class=""><a class="enlarge" href="assets/img/work/linefield.webp" aria-label="Enlarge 04 / An earlier gallery with 32 of the 36 pieces">
+    <img src="assets/img/work/linefield.webp" alt="The top of the linefield gallery: the headline Generative backgrounds, shipped as one file, a short intro, the Wake overlay panel, seven collection filters, and the first row of the Currents collection, three monochrome hairline pieces on near-black." width="1360" height="1611" loading="lazy">
+  </a><figcaption>04 / An earlier gallery with 32 of the 36 pieces</figcaption></figure>
+    </div>
+  </article>
+  <article id="vpat-vault" class="feature vault sheet">
+    <div class="stamp">VPAT Vault &nbsp; / &nbsp; Accessibility &nbsp; / &nbsp; 2026</div>
+    <div class="evidence">
+      <h3>The <span>50<svg class="correction" aria-hidden="true" viewBox="0 0 450 186" preserveAspectRatio="none" fill="none" stroke="currentColor"><path stroke-width="6" d="M343 29C234 -19 -13 30 12 114C43 222 441 171 439 75C438 24 313 -1 201 14"/><path stroke-width="3" d="M325 17C235 1 11 29 7 103C2 213 440 183 445 71C447 35 341 6 289 6"/></svg></span> I left blank.</h3>
+      <div>
+        <p class="lead">One crawl of the demo store found 30 problems on five pages. Enough evidence to draft five criteria in the accessibility report.</p>
+        <p>What about the other 50? If I put “Supports” next to one, a buyer would assume somebody had checked. I left them out.</p>
+        <p>I built a terminal scanner, a Chrome extension and nine prompts to carry the evidence from a bug sheet to a VPAT 2.5 draft. “Partially Supports” is as far as the scanner can go. A person signs off on every row.</p>
+        <div class="links"><a href="https://vpat.classiccottrell.ca/">vpat.classiccottrell.ca <span aria-hidden="true">↗</span></a><a href="https://classiccottrell.ca/work/vpat-vault/">Full case study <span aria-hidden="true">↗</span></a></div>
+      </div>
+      
+  <figure class=""><a class="enlarge" href="assets/img/work/vpat-vault-cli.webp" aria-label="Enlarge 05 / The WCAG scanner, from setup to draft">
+    <img src="assets/img/work/vpat-vault-cli.webp" alt="The WCAG CLI home screen in a terminal: a large WCAG logo, Accessibility scanner, wcag-toolkit 0.1.2, Setup ready, and a menu: 1 Check my setup (selected), 2 Sign in and save a session, 3 Scan a whole site, 4 Scan one page, 5 Scan code, 6 Make a VPAT draft from a bug sheet, 7 Open the how-to site, 0 Quit." width="1360" height="741" loading="lazy">
+  </a><figcaption>05 / The WCAG scanner, from setup to draft</figcaption></figure>
+    </div>
+  </article>
+</section>
+<section id="index" class="sheet directory" aria-label="Project index">
+  <div class="folio"><span>Work / Index</span><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg><span>2011–2026</span></div>
+  <h2>All ten<i>.</i></h2>
+  <a class="row" href="#creative-services"><span class="number">01</span><span>Creative services</span><small>Campaigns and platform UI</small><small>2011–2017</small><b aria-hidden="true">↖</b></a><a class="row" href="#linefield"><span class="number">02</span><span>linefield</span><small>Generative art</small><small>2026</small><b aria-hidden="true">↖</b></a><a class="row" href="#vpat-vault"><span class="number">03</span><span>VPAT Vault</span><small>Product</small><small>2026</small><b aria-hidden="true">↖</b></a><details id="forma">
+      <summary class="row"><span class="number">04</span><span>Forma</span><small>Tool</small><small>2026</small><b aria-hidden="true">+</b></summary>
+      <div class="entry">
+        
+  <figure class=""><a class="enlarge" href="assets/img/work/forma.webp" aria-label="Enlarge Forma editor. Shape, material and light in one canvas.">
+    <img src="assets/img/work/forma.webp" alt="Forma editor with a copper torus knot against a dark backdrop and the complete environment picker open, with Midnight selected." width="1360" height="900" loading="lazy">
+  </a><figcaption>Forma editor. Shape, material and light in one canvas.</figcaption></figure>
+        <div><div class="stamp">Design and build / Live, v1 in review</div><p>I wanted a transparent PNG of a 3D shape. The first version of Forma was a sphere and a dropdown.</p><p>Now I can change the shape, material, environment and effect independently, then export a still or put the live object on a page. Every swap has to give the old object’s memory back to the GPU. I test that by cycling compositions at least 50 times across a sample of 360 combinations.</p><div class="links"><a href="https://classiccottrell.github.io/forma/editor/">Open the editor <span aria-hidden="true">↗</span></a><a href="https://github.com/Classiccottrell/forma">Source <span aria-hidden="true">↗</span></a><a href="https://classiccottrell.ca/work/forma/">Full case study <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </details><details id="agent-bench">
+      <summary class="row"><span class="number">05</span><span>The Agent Bench</span><small>Agent system</small><small>2026</small><b aria-hidden="true">+</b></summary>
+      <div class="entry">
+        
+  <figure class=""><a class="enlarge" href="assets/img/work/agentic-light.webp" aria-label="Enlarge Repository health and specialization presets.">
+    <img src="assets/img/work/agentic-light.webp" alt="The Agentic Light status dashboard on a dark page: a health banner reading 59 pass, 2 warn, 0 fail, category chips, and the first three preset cards." width="1360" height="822" loading="lazy">
+  </a><figcaption>Repository health and specialization presets.</figcaption></figure>
+        <div><div class="stamp">Design and build / Private, with a public light fork</div><p>Every new chat started with the same chores. Copy the agents. Copy the skills. Explain the project again.</p><p>I put the rules, roles and working notes in one folder. Seven agents split the work, a health check runs every four hours and Vault Brain keeps my notes in plain Markdown. For jobs that only need an afternoon, I made Agentic Light. You start it by hand and watch one provider run once.</p><div class="links"><a href="https://github.com/Classiccottrell/Agentic_Light">Agentic Light source <span aria-hidden="true">↗</span></a><a href="https://classiccottrell.ca/work/agent-bench/">Full case study <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </details><details id="terry-home-lab">
+      <summary class="row"><span class="number">06</span><span>Terry: Home AI Lab</span><small>Home lab</small><small>2026</small><b aria-hidden="true">+</b></summary>
+      <div class="entry">
+        
+  <figure class=""><a class="enlarge" href="assets/img/work/terry-home-lab.webp" aria-label="Enlarge The lab taken apart. One sheet face-on, and all seven stacked.">
+    <img src="assets/img/work/terry-home-lab.webp" alt="The Terry home lab drawn two ways in ink and blue pencil. On the left, one sheet face-on: the server in the middle, a 2015 MacBook, an old iMac and my own computer around it inside a dashed private-network border, and a dashed Mac mini marked planned. On the right, seven numbered sheets taken apart and stacked, from 01 The machine at the bottom to 07 The backups on top." width="1360" height="860" loading="lazy">
+  </a><figcaption>The lab taken apart. One sheet face-on, and all seven stacked.</figcaption></figure>
+        <div><div class="stamp">Design and build / Ongoing</div><p>An Intel MacBook was stuck on an operating system the tools had left behind. I put Ubuntu Server on it. A second MacBook runs the language models. An old iMac handles search and backups.</p><p>When the disk reached 71% full, I found 100 GB tied up in three copies of one folder. Backups now check for space first. If last night’s failed, I see it when I log in.</p><div class="links"><a href="https://classiccottrell.ca/work/terry-home-lab/guide/">Build-your-own guide <span aria-hidden="true">↗</span></a><a href="https://classiccottrell.ca/work/terry-home-lab/">Full case study <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </details><details id="ux-skill-repo">
+      <summary class="row"><span class="number">07</span><span>UX Skill Repo 1.0</span><small>AI agent skills</small><small>2026</small><b aria-hidden="true">+</b></summary>
+      <div class="entry">
+        <div aria-hidden="true" class="type-plate">12 <i>÷</i> 1</div>
+        <div><div class="stamp">Design and build / Private repo</div><p>“Improve the hierarchy” gives me nothing I can test. So I gave twelve agent skills one rulebook. A finding has to name a rule or show the measurement behind it.</p><p>I started with nine colour rules and six interaction rules. A real issue has to turn up in review before the next rule goes in.</p><div class="links"><a href="https://classiccottrell.ca/work/ux-skill-repo/">Full case study <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </details><details id="brutal-ux">
+      <summary class="row"><span class="number">08</span><span>Brutal UX</span><small>Design system</small><small>2026</small><b aria-hidden="true">+</b></summary>
+      <div class="entry">
+        <div aria-hidden="true" class="type-plate">0<i>ms</i></div>
+        <div><div class="stamp">Design and build / Live</div><p>I took out every shadow, gradient, rounded corner, custom font and transition at once. Five type sizes and a few widths of black border had to carry the page.</p><p>A first-time visitor has more to read. Someone who knows where to look gets every change in the same frame. That’s the trade I wanted to see before I put anything back.</p><div class="links"><a href="https://classiccottrell.github.io/Brutal-UX/">Live system <span aria-hidden="true">↗</span></a><a href="https://github.com/Classiccottrell/Brutal-UX">Source <span aria-hidden="true">↗</span></a><a href="https://classiccottrell.ca/work/brutal-ux/">Full case study <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </details><details id="design-system">
+      <summary class="row"><span class="number">09</span><span>Classic Cottrell Design System</span><small>Design system</small><small>2026</small><b aria-hidden="true">+</b></summary>
+      <div class="entry">
+        <div aria-hidden="true" class="type-plate">Aa<i>Aa</i></div>
+        <div><div class="stamp">Design and build / Live</div><p>Which green? How round? I kept making the same decisions, then hunting through a dozen components to change my mind.</p><p>I put colour, type and spacing in one set of CSS properties. The React components read those values. The same showcase runs in both themes, so I can see what a token change did across the whole set.</p><div class="links"><a href="https://design.classiccottrell.ca/">Live system <span aria-hidden="true">↗</span></a><a href="https://github.com/Classiccottrell/ClassicCottrell_design-system">Source <span aria-hidden="true">↗</span></a><a href="https://classiccottrell.ca/work/design-system/">Full case study <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </details><details id="classiccottrell-cli">
+      <summary class="row"><span class="number">10</span><span>ClassicCottrell CLI</span><small>CLI framework</small><small>2026</small><b aria-hidden="true">+</b></summary>
+      <div class="entry">
+        
+  <figure class=""><a class="enlarge" href="assets/img/work/photo-curator-cli.webp" aria-label="Enlarge Photo Curator CLI, the first shipped product on the framework.">
+    <img src="assets/img/work/photo-curator-cli.webp" alt="Product box for the Photo Curation Skill v1: a white box with a black spine, a green aperture logo, a large orange v1 with an AI-powered badge, and the line Photo Curation Skill, Provider-Neutral Real Estate Photo Selection." width="1600" height="872" loading="lazy">
+  </a><figcaption>Photo Curator CLI, the first shipped product on the framework.</figcaption></figure>
+        <div><div class="stamp">Design and build / Private repo</div><p>I got tired of pasting a colour function into every Python script. Now I give a new tool a name, a tagline and a colour. It gets a welcome screen, an ASCII logo and terminal styling.</p><p>Photo Curator CLI uses that same framework to rank a folder of photos. The shortlist still needs to make sense in a plain log file, so the framework checks what the terminal supports before it adds colour.</p><div class="links"><a href="https://classiccottrell.ca/work/classiccottrell-cli/">Full case study <span aria-hidden="true">↗</span></a></div></div>
+      </div>
+    </details>
+</section>
+<section id="writing" class="sheet writing" aria-label="Writing">
+  <div class="folio"><span>02 / Writing</span><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg><a href="https://classiccottrell.substack.com/subscribe">Subscribe on Substack <span aria-hidden="true">↗</span></a></div>
+  <h2>Writing<i>.</i></h2>
+  <div class="reading">
+    <div aria-hidden="true" class="proof-stack"><img src="assets/img/writing/i-dont-start-with-a-blank-canvas.webp" alt="" class="print current" loading="lazy"><img src="assets/img/arcade-guide/title-card.png" alt="" class="print " loading="lazy"><img src="assets/img/writing/emerging-agentic-workflows-in-enterprise.webp" alt="" class="print " loading="lazy"><img src="assets/img/writing/self-hosting-and-homelab-field-notes.webp" alt="" class="print " loading="lazy"><img src="assets/img/writing/the-last-20.webp" alt="" class="print " loading="lazy"><img src="assets/img/writing/a-final-love-letter-to-my-dying-ai.webp" alt="" class="print " loading="lazy"><img src="assets/img/writing/built-to-break-a-lifelong-education.webp" alt="" class="print " loading="lazy"><img src="assets/img/writing/the-disposable-architecture-of-tomorrow.webp" alt="" class="print " loading="lazy"></div>
+    <div><a class="story" href="https://classiccottrell.substack.com/p/i-dont-start-with-a-blank-canvas">
+      <time datetime="2026-11-24">24 Nov 2026</time>
+      <strong>I Don't Start with a Blank Canvas Anymore</strong>
+      <span>I draw half a rectangle, take a photo and send it to an agent.</span><b aria-hidden="true">↗</b>
+    </a><a class="story" href="https://classiccottrell.substack.com/p/my-portfolio-has-a-boss-fight-now">
+      <time datetime="2026-11-11">11 Nov 2026</time>
+      <strong>My portfolio has a boss fight now</strong>
+      <span>Six rounds against “Make the logo bigger” and “Just one small change.”</span><b aria-hidden="true">↗</b>
+    </a><a class="story" href="https://classiccottrell.substack.com/p/emerging-agentic-workflows-in-enterprise">
+      <time datetime="2026-11-09">09 Nov 2026</time>
+      <strong>Emerging Agentic Workflows in Enterprise Software</strong>
+      <span>Who gets to make a change, who checks it and where the decision lives.</span><b aria-hidden="true">↗</b>
+    </a><a class="story" href="https://classiccottrell.substack.com/p/self-hosting-and-homelab-field-notes">
+      <time datetime="2026-10-11">11 Oct 2026</time>
+      <strong>Self-Hosting &amp; Homelab Field Notes</strong>
+      <span>The MacBook in my closet still worked. Docker had given up on it.</span><b aria-hidden="true">↗</b>
+    </a><a class="story" href="https://classiccottrell.substack.com/p/the-last-20">
+      <time datetime="2026-09-24">24 Sept 2026</time>
+      <strong>The Last 20%</strong>
+      <span>At a press check, you circle the mistake in red. I miss that circle.</span><b aria-hidden="true">↗</b>
+    </a><a class="story" href="https://classiccottrell.substack.com/p/a-final-love-letter-to-my-dying-ai">
+      <time datetime="2026-08-18">18 Aug 2026</time>
+      <strong>A Final Love Letter to My Dying AI</strong>
+      <span>I had 5% of my weekly limit left. I tried offering emotional support.</span><b aria-hidden="true">↗</b>
+    </a><a class="story" href="https://classiccottrell.substack.com/p/built-to-break-a-lifelong-education">
+      <time datetime="2026-07-01">01 Jul 2026</time>
+      <strong>Built to Break: A Lifelong Education</strong>
+      <span>Bikes, rollerblades and what happens when you hand me your interface.</span><b aria-hidden="true">↗</b>
+    </a><a class="story" href="https://classiccottrell.substack.com/p/the-disposable-architecture-of-tomorrow">
+      <time datetime="2026-06-18">18 Jun 2026</time>
+      <strong>The Disposable Architecture of Tomorrow</strong>
+      <span>Try finding the end of a roll of packing tape without the gun.</span><b aria-hidden="true">↗</b>
+    </a></div>
+  </div>
+</section>
+<section id="drawings" class="sheet drawings" aria-label="Drawings">
+  <div class="folio"><span>03 / Drawings</span><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg><span>Ink on paper</span></div>
+  <div class="gallery-head"><h2>Drawings<i>.</i></h2><p>I draw ink portraits of film characters who stuck with me.</p></div>
+  <div class="gallery">
+    
+  <figure class=""><a class="enlarge" href="assets/img/drawings/travis.webp" aria-label="Enlarge 01 / Travis Bickle · Taxi Driver, 1976">
+    <img src="assets/img/drawings/travis.webp" alt="Ink drawing of Travis Bickle from Taxi Driver in profile, with a mohawk and an army jacket, in solid black on white." width="1100" height="1206" loading="lazy">
+  </a><figcaption>01 / Travis Bickle · Taxi Driver, 1976</figcaption></figure>
+  <figure class=""><a class="enlarge" href="assets/img/drawings/kurtz.webp" aria-label="Enlarge 02 / Colonel Kurtz · Apocalypse Now, 1979">
+    <img src="assets/img/drawings/kurtz.webp" alt="Ink drawing of Colonel Kurtz from Apocalypse Now, white on black: a shaved head with the eyes lost in shadow, and dog tags on a chain at his collar." width="1100" height="1040" loading="lazy">
+  </a><figcaption>02 / Colonel Kurtz · Apocalypse Now, 1979</figcaption></figure>
+  <figure class=""><a class="enlarge" href="assets/img/drawings/coach.webp" aria-label="Enlarge 03 / Coach · The Gentlemen, 2019">
+    <img src="assets/img/drawings/coach.webp" alt="Ink drawing of Coach from The Gentlemen in a flat cap and glasses, one hand raised to his face, wearing a plaid track jacket." width="1100" height="1161" loading="lazy">
+  </a><figcaption>03 / Coach · The Gentlemen, 2019</figcaption></figure>
+  </div>
+  <div class="doodles">
+    
+  <figure class=""><a class="enlarge" href="assets/img/sketchbook/face.webp" aria-label="Enlarge A face, mostly hair.">
+    <img src="assets/img/sketchbook/face.webp" alt="Ink sketch of a man's head and shoulders: tall swept-up hair, a long plain face with dot eyes, and a dark open collar." width="680" height="802" loading="lazy">
+  </a><figcaption>A face, mostly hair.</figcaption></figure>
+    <h3>From the <em>sketchbook.</em></h3>
+    
+  <figure class=""><a class="enlarge" href="assets/img/sketchbook/figure.webp" aria-label="Enlarge Hunched over a laptop.">
+    <img src="assets/img/sketchbook/figure.webp" alt="Ink sketch of a long-haired person hunched in an office chair, typing on a laptop at a desk." width="680" height="793" loading="lazy">
+  </a><figcaption>Hunched over a laptop.</figcaption></figure>
+  </div>
+</section>
+<section id="takes" class="sheet opinions" aria-label="Takes">
+  <div class="folio"><span>04 / Takes</span><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg><span>In my opinion</span></div>
+  <h2 class="sr">Takes</h2>
+  <blockquote><span>01</span><p>A design system is a mood board until a script can fail it.</p><cite><a href="#linefield">linefield ↑</a></cite></blockquote><blockquote><span>02</span><p>Background automation without a status page is a haunting.</p><cite><a href="#agent-bench">The Agent Bench ↑</a></cite></blockquote><blockquote><span>03</span><p>AI gets you to 80% by lunch. The last 20% is still the job.</p><cite><a href="https://classiccottrell.substack.com/p/the-last-20">The Last 20% <span aria-hidden="true">↗</span></a></cite></blockquote><blockquote><span>04</span><p>Breaking things is a design method. You don’t grow out of it.</p><cite><a href="https://classiccottrell.substack.com/p/built-to-break-a-lifelong-education">Built to Break <span aria-hidden="true">↗</span></a></cite></blockquote>
+</section>
+<section id="about" class="sheet about" aria-label="About">
+  <div class="folio"><span>05 / About</span><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg><span>Matthew A. Cottrell</span></div>
+  <div class="editor">
+    <div>
+      <h2>About me<i>.</i></h2>
+      <p class="lead">I spent ten years making signs and running large-format printers and presses.</p>
+      <p>Then six years in creative services, designing campaigns for adidas, the NBA and E.D. Smith. The last seven years I’ve designed enterprise IT software.</p>
+      <p>I like the parts of a job people have to do a hundred times a day. A step you can cut, a status you can’t see, a report you can’t find. Those add up.</p>
+      <p>Outside work I build the tools I wish I’d had and draw faces from films that stuck with me.</p>
+      <div class="links"><a href="https://www.linkedin.com/in/classiccottrell/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/Classiccottrell">GitHub <span aria-hidden="true">↗</span></a><a href="https://classiccottrell.substack.com/">Substack <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/classiccottrell">Instagram <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <figure><img src="assets/img/self/desk.webp" alt="A stencil from a photo of my desk from above: a phone, keys, pens, sunglasses, sticky notes and a cable." loading="lazy" width="725" height="1020"><figcaption>My desk on a normal day.</figcaption></figure>
+  </div>
+</section>
+<section id="contact" class="sheet contact" aria-label="Contact">
+  <div class="folio"><span>06 / Contact</span><svg class="cross" viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="22" cy="22" r="15"/><path d="M0 22H44M22 0V44"/><path fill="currentColor" d="M22 11a11 11 0 0 0-11 11h11v11a11 11 0 0 0 11-11H22Z"/></svg><a href="#cover">Back to cover ↑</a></div>
+  <h2>Bring me <em>a problem.</em></h2>
+  <div class="write-me"><a href="https://classiccottrell.ca/work-with-me/">Send a project brief <span aria-hidden="true">↗</span></a> <a href="https://www.linkedin.com/in/classiccottrell/">Message me on LinkedIn <span aria-hidden="true">↗</span></a></div>
+  <div class="invitation">
+    <div><p>I take on a few projects at a time, and every one starts with a message.</p><p>I read every message myself. If it’s a fit, we book a 30-minute teardown call. I bring three questions and one sketch. You get a written plan with scope, timing and price.</p></div>
+    <ul><li>Taking a complicated workflow apart and putting it back simpler.</li><li>Turning a design system into rules a script can check.</li><li>Accessibility audits that end in a VPAT you can publish.</li><li>Setting up an AI workspace your team can see into.</li></ul>
+  </div>
+</section></div></main>
+
+<footer class="site"><div class="wrap">
+  <span>© Matthew A. Cottrell &nbsp; 2026</span>
+  <a href="../index.html">Site studies</a>
+</div></footer>
+<dialog aria-label="Artwork viewer">
+  <div class="viewer"><div class="tools">
+    <button type="button" class="prev" aria-label="Previous image">←</button>
+    <button type="button" class="next" aria-label="Next image">→</button>
+    <button type="button" class="close" autofocus>Close ×</button>
+  </div><img alt=""><p aria-live="polite"></p></div>
+</dialog>
+<script>
+const portrait = document.querySelector('.portrait')
+const ink = portrait.querySelector('.ink')
+ink.setAttribute('aria-hidden','true')
+portrait.setAttribute('aria-describedby','portrait-hint')
+portrait.setAttribute('aria-pressed','false')
+portrait.disabled = false
+let start = null
+let drag = false
+let pencil = false
+
+function reveal(active) {
+  pencil = active
+  portrait.setAttribute('aria-pressed', String(active))
+  portrait.classList.remove('drag')
+  ink.style.removeProperty('--rip')
+}
+
+portrait.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return
+  start = event.clientX
+  drag = false
+  portrait.setPointerCapture(event.pointerId)
+})
+portrait.addEventListener('pointermove', event => {
+  if (start === null || !event.isPrimary) return
+  const delta = event.clientX - start
+  if (Math.abs(delta) < 7 && !drag) return
+  drag = true
+  portrait.classList.add('drag')
+  const progress = (pencil ? 0 : 100) + 200 * delta / portrait.clientWidth
+  ink.style.setProperty('--rip', Math.min(110, Math.max(-10,progress)) + '%')
+})
+portrait.addEventListener('pointerup', event => {
+  if (start === null || !event.isPrimary) return
+  const delta = event.clientX - start
+  if (drag) reveal(Math.abs(delta)>24 ? delta<0 : pencil)
+  start = null
+})
+portrait.addEventListener('lostpointercapture', () => {
+  if (start !== null) reveal(pencil)
+  start = null
+})
+portrait.addEventListener('click', event => {
+  if (!drag || !event.detail) reveal(!pencil)
+  drag = false
+})
+portrait.addEventListener('keydown', event => {
+  if (['ArrowLeft','ArrowRight'].includes(event.key)) {
+    event.preventDefault()
+    reveal(event.key === 'ArrowLeft')
+  }
+})
+
+const prints = document.querySelectorAll('.proof-stack .print')
+document.querySelectorAll('.story').forEach((story, index) => {
+  const select = () => prints.forEach((print,i)=>print.classList.toggle('current', i===index))
+  story.addEventListener('pointerenter', select)
+  story.addEventListener('focus', select)
+})
+
+function openProject() {
+  const project = document.getElementById(location.hash.slice(1))
+  if (project?.matches('.directory details')) {
+    project.open = true
+    project.scrollIntoView({block:'start'})
+  }
+}
+window.addEventListener('hashchange',openProject)
+openProject()
+
+const viewer = document.querySelector('dialog')
+const photo = viewer.querySelector('img')
+let group
+let cursor
+function showImage(index) {
+  cursor = (index + group.length) % group.length
+  const anchor = group[cursor]
+  photo.src = anchor.href
+  photo.alt = anchor.querySelector('img').alt
+  viewer.querySelector('p').textContent = (cursor + 1) + ' / ' + group.length + '   ' + anchor.nextElementSibling.textContent
+}
+document.querySelectorAll('.enlarge').forEach(anchor => {
+  anchor.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    group = [...anchor.closest('section').querySelectorAll('.enlarge')]
+    showImage(group.indexOf(anchor))
+    viewer.showModal()
+  })
+})
+viewer.querySelector('.prev').onclick = () => showImage(cursor-1)
+viewer.querySelector('.next').onclick = () => showImage(cursor+1)
+viewer.querySelector('.close').onclick = () => viewer.close()
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close()
+})
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') showImage(cursor+1)
+  if (event.key === 'ArrowLeft') showImage(cursor-1)
+})
+
+</script>
+</body>
+</html>

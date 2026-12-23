@@ -1,0 +1,83 @@
+.study-main {
+  --ticket: #481e2d;
+  --muted: #64545b;
+  width: min(1180px, calc(100% - clamp(32px, 9vw, 120px)));
+  margin-inline: auto;
+  padding-block: clamp(38px, 5.5vw, 86px);
+  color: var(--ink, #21151d);
+  font-family: var(--sans, Arial, sans-serif);
+}
+.study-main, .study-main *, .study-main *::before, .study-main *::after { box-sizing: border-box }
+.study-page { background: var(--paper, #f3f0e8) }
+.study-main [hidden] { display: none }
+.study-intro { display: grid; grid-template-columns: 1.3fr .85fr; gap: clamp(20px, 8vw, 96px); align-items: end }
+.study-back, .study-bottom a { color: var(--red, #a22d2c); text-decoration-thickness: 1px; text-underline-offset: .21em }
+.study-back { font-size: .88rem }
+.study-intro h1 { margin: .27em 0 0; font: 400 clamp(3.6rem, 6.7vw, 6.5rem)/.96 var(--serif, Georgia, serif); letter-spacing: -.055em; max-width: 12ch }
+.study-intro p, .study-fallback p { margin: 0; max-width: 40ch; color: var(--ink, #21151d); font: 400 clamp(1.08rem, 1.65vw, 1.35rem)/1.45 var(--sans, Arial, sans-serif) }
+.study-ticket { margin: clamp(24px, 3.6vw, 54px) 0; padding: 16px clamp(20px, 3vw, 44px) 20px; border-radius: 3px; background: var(--ticket); color: #fff3df }
+.ticket-label, .ticket-times, .ticket-trip { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.ticket-label { font-size: .74rem; font-weight: 600; color: #f3c6c9 }
+.ticket-trip { margin-block: 12px 18px; font: 400 clamp(2rem, 4.2vw, 4rem)/1.05 var(--serif, Georgia, serif); letter-spacing: -.04em }
+.rail-line { flex: 1; height: 1px; background: #d39aa7; position: relative; margin-inline: 4px; }
+.rail-line::before, .rail-line::after { content: ''; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #f3c6c9; top: -3px }
+.rail-line::before { left: 0 } .rail-line::after { right: 0 }
+.ticket-times { border-top: 1px dashed #9b7080; padding-top: 11px; font-size: .81rem; font-variant-numeric: tabular-nums }
+.ticket-times strong, .ticket-times s { margin-right: .25em }
+.study-console { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(28px, 6vw, 82px); align-items: start }
+.study-console h2, .study-fallback h2 { margin: 0 0 22px; font: 400 clamp(2.1rem, 3vw, 3rem)/1.02 var(--serif, Georgia, serif); letter-spacing: -.045em }
+.study-main fieldset { min-width: 0; border: 0; padding: 0; margin: 0 }
+.study-main legend, .fare-pick label { font: 650 1rem/1.4 var(--sans, Arial, sans-serif); padding: 0; margin: 0 0 10px }
+.policy-pick label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line, #b9afa6); cursor: pointer }
+.policy-pick label + label { margin-top: -1px }
+.study-main input[type=radio] { appearance: auto; width: 17px; height: 17px; flex: none; margin: 0; accent-color: var(--red, #a22d2c) }
+.policy-pick label:has(:checked), .terms-pick label:has(:checked) { background: #ece1da; box-shadow: inset 0 0 0 1px #725952 }
+.policy-pick strong, .policy-pick small { display: block }
+.policy-pick strong { font-size: 1rem }
+.policy-pick small { color: var(--muted); line-height: 1.4; margin-top: 2px }
+.fare-pick { margin-block: 24px }
+.fare-pick > div { display: flex; justify-content: space-between; align-items: baseline }
+.fare-pick label { margin: 0 }
+.fare-pick output { color: var(--red, #a22d2c); font: 600 1.22rem var(--sans, Arial, sans-serif); font-variant-numeric: tabular-nums }
+.fare-pick input { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--red, #a22d2c); cursor: ew-resize }
+.fare-scale { font-size: .76rem; color: var(--muted) }
+.terms-pick label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; margin: 0 4px 4px 0; border: 1px solid var(--line, #b9afa6); cursor: pointer }
+.study-actions, .study-review { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 22px }
+.study-main button { min-height: 42px; padding: 10px 16px; border: 1px solid currentColor; border-radius: 2px; font: 650 .93rem/1.2 var(--sans, Arial, sans-serif); cursor: pointer }
+.study-main .run-study, .study-main #approve { background: var(--ink, #21151d); border-color: var(--ink, #21151d); color: var(--paper, #f3f0e8) }
+.run-study span { margin-left: 12px }
+.study-main .study-reset, .study-main #decline { border-color: transparent; background: transparent; color: var(--ink, #21151d); text-decoration: underline; text-underline-offset: .19em }
+.study-main button:hover { filter: brightness(.83) }
+.study-main :is(a, button, input):focus-visible { outline: 3px solid var(--red, #a22d2c); outline-offset: 3px }
+.decision-sheet { position: relative; min-width: 0; padding: clamp(22px, 3vw, 40px); background: #fffaf1; border: 1px solid #b9aaa0; }
+.decision-sheet h2 { margin: 0 0 28px; padding-bottom: 13px; border-bottom: 1px solid #ccbeb2; font: 650 .85rem/1.2 var(--sans, Arial, sans-serif); letter-spacing: 0 }
+.decision-sheet h3 { margin: 0; color: var(--ticket); font: 400 clamp(2.3rem, 3.7vw, 3.65rem)/1 var(--serif, Georgia, serif); letter-spacing: -.055em }
+.decision-sheet h3:focus { outline: 0 }
+.decision-sheet h3:focus-visible { outline: 2px solid var(--red, #a22d2c); outline-offset: 4px }
+.decision-sheet p { font-size: 1.04rem; line-height: 1.48; margin: 14px 0 0; max-width: 36ch }
+.decision-sheet dl { margin: 22px 0 0 }
+.decision-sheet dl > div { border-top: 1px dotted #b7a59b; display: grid; grid-template-columns: 1fr 1.45fr; gap: 12px; padding-block: 8px; font-size: .89rem }
+.decision-sheet dt { color: var(--muted) } .decision-sheet dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere }
+.study-bottom { margin-top: 52px; padding-top: 16px; border-top: 1px solid var(--line, #b9afa6); display: flex; justify-content: space-between; align-items: baseline; gap: 12px 26px; flex-wrap: wrap; font-size: .87rem }
+.study-bottom p { margin: 0; max-width: 60ch; color: var(--muted); line-height: 1.45 }
+.study-fallback p + p { margin-top: 1em }
+@media (max-width: 740px) {
+  .study-intro, .study-console { grid-template-columns: 1fr }
+  .study-intro p { max-width: 46ch }
+  .study-console { gap: 32px }
+  .study-intro h1 { max-width: 12ch }
+  .study-bottom { margin-top: 32px }
+}
+@media (max-width: 400px) {
+  .ticket-times { align-items: flex-start }
+  .ticket-times span { flex-basis: 50% }
+  .ticket-times span + span { text-align: right }
+}
+@media (forced-colors: active) {
+  .study-ticket, .decision-sheet { border: 1px solid CanvasText }
+  .rail-line { border-top: 1px solid CanvasText }
+}
+.limit-pick { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-top: 12px; }
+.limit-pick label { font-weight: 650 }
+.limit-pick select { padding: 7px 10px; background-color: #fffaf1; color: var(--ink, #21151d); font: inherit; border: 1px solid var(--line, #b9afa6); border-radius: 2px }
+.limit-pick select:focus-visible { outline: 3px solid var(--red, #a22d2c); outline-offset: 3px }

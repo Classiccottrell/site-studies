@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The missed connection · Agency Studies · Matt Cottrell</title>
+  <meta name="description" content="A hands-on study of delegated decisions. Set the boundaries for a travel assistant and see exactly when it stops to ask.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../studio.css">
+  <script type="module" src="../studio.js"></script>
+</head>
+<body class="study-page">
+<a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><div class="shell">
+    <a class="brand" href="../"><span class="emblem" aria-hidden="true"></span>Agency Studies</a>
+    <nav aria-label="Main"><a aria-current="page" href="../study/">Study</a><a href="../notes/">Notes</a><a href="#contact">Contact</a></nav>
+  </div></header>
+<main id="main" class="study-main">
+  <div class="study-intro">
+    <div>
+      <a class="study-back" href="../">← Agency Studies</a>
+      <h1>The missed connection.</h1>
+    </div>
+    <p>Your train is cancelled. The next departure has a seat. Give a travel assistant permission to rebook, then change the offer and see where it stops.</p>
+  </div>
+
+  <section class="study-ticket" aria-label="Fictional train itinerary">
+    <div class="ticket-label"><span>Rail itinerary</span><span>Simulation</span></div>
+    <div class="ticket-trip"><span>Vancouver</span><span class="rail-line" aria-hidden="true"></span><span>Seattle</span></div>
+    <div class="ticket-times"><span><s>09:10</s> Cancelled</span><span><strong>11:40</strong> Replacement departure</span></div>
+  </section>
+
+  <div class="study-console" id="console" hidden>
+    <form class="study-form" id="study-form">
+      <h2>Set the terms</h2>
+      <fieldset class="policy-pick">
+        <legend>Your standing instruction</legend>
+        <label><input type="radio" name="policy" value="bounded" checked><span><strong>Book within my rules</strong><small>Let the assistant book refundable tickets within my spending limit.</small></span></label>
+        <label><input type="radio" name="policy" value="ask"><span><strong>Always ask me</strong><small>Review each replacement first.</small></span></label>
+      </fieldset>
+      <div id="limit-pick" class="limit-pick">
+        <label for="limit">Spending limit</label>
+        <select name="limit" id="limit">
+          <option value="10">C$10 extra</option>
+          <option value="25" selected>C$25 extra</option>
+          <option value="50">C$50 extra</option>
+        </select>
+      </div>
+      <div class="fare-pick">
+        <div><label for="extra">Extra fare</label><output for="extra" id="cost" aria-hidden="true">C$18</output></div>
+        <input id="extra" name="extra" type="range" min="0" max="60" step="1" value="18" aria-valuetext="18 Canadian dollars extra">
+        <div class="fare-scale" aria-hidden="true"><span>C$0</span><span>C$60</span></div>
+      </div>
+      <fieldset class="terms-pick">
+        <legend>Replacement fare</legend>
+        <label><input type="radio" name="terms" value="refundable" checked>Refundable</label>
+        <label><input type="radio" name="terms" value="final">Final sale</label>
+      </fieldset>
+      <div class="study-actions">
+        <button type="submit" class="run-study">Run the decision <span aria-hidden="true">↗</span></button>
+        <button type="reset" class="study-reset">Reset</button>
+      </div>
+    </form>
+
+    <section class="decision-sheet" aria-labelledby="receipt-heading">
+      <h2 id="receipt-heading">Decision receipt</h2>
+      <div id="receipt-update" role="status" aria-live="polite" aria-atomic="true">
+        <h3 id="result" tabindex="-1">Ready to run</h3>
+        <p id="reason">Run the decision to see what the assistant does with this offer.</p>
+      </div>
+      <dl id="audit" hidden>
+        <div><dt>Instruction</dt><dd id="audit-policy"></dd></div>
+        <div><dt>Extra fare</dt><dd id="audit-fare"></dd></div>
+        <div><dt>Ticket</dt><dd id="audit-terms"></dd></div>
+        <div><dt>Decision by</dt><dd id="audit-owner"></dd></div>
+      </dl>
+      <div id="review" class="study-review" hidden>
+        <button type="button" id="approve">Approve this fare</button>
+        <button type="button" id="decline">Decline</button>
+      </div>
+    </section>
+  </div>
+
+  <noscript>
+    <section class="study-fallback">
+      <h2>A worked example</h2>
+      <p>You authorize refundable changes up to C$25 extra. At C$18 the assistant books the replacement. At C$26 it asks you. A final-sale fare needs your approval at either price.</p>
+      <p>Enable JavaScript to try other offers.</p>
+    </section>
+  </noscript>
+  <div class="study-bottom"><p>This simulation uses a fictional trip and Canadian dollars. All decisions stay in this browser tab.</p><a href="../notes/">Read the field notes <span aria-hidden="true">↗</span></a></div>
+</main>
+<footer class="colophon" id="contact"><div class="shell">
+    <div><h2>Matt Cottrell</h2><p>Designing a product that can book, buy, or send on someone’s behalf? I’d like to hear where you draw the line.</p><p><a href="../../">All site studies</a></p></div>
+    <a href="https://www.linkedin.com/in/classiccottrell/">Get in touch on LinkedIn <span aria-hidden="true">↗</span></a>
+  </div></footer>
+</body>
+</html>

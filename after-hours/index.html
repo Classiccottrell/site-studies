@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17112d">
+    <meta name="description" content="Matthew A. Cottrell, product designer. Work, writing and ink portraits from a studio by the sea.">
+    <title>Matthew A. Cottrell · Product designer · After Hours</title>
+<style>
+/* ClassicCottrell design system — 2026-07-10 */
+/* DO NOT EDIT THIS BLOCK — copy it verbatim when creating new HTML pages. */
+:root{
+  --bg:#f9f5f1;--surface:#fffdfb;
+  --ink:#2c2c2c;--ink-2:#4a463f;--muted:#77726a;--rule:#e4ddd2;
+  --accent:#437057;--accent-hover:#2f4f3e;--accent-ink:#f9f5f1;
+  --accent-soft:#e2ebe4;--accent-soft-ink:#2f4f3e;
+  --ok:#437057;--warn:#a07d33;--fail:#b4462f;
+  --radius:0.625rem;--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --sans:"Red Hat Display",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Rosarivo",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1e1c;--surface:#262825;
+    --ink:#f2ede5;--ink-2:#cfcac0;--muted:#a7a297;--rule:rgba(255,255,255,.12);
+    --accent:#7fa88c;--accent-hover:#a9c4b3;--accent-ink:#16211a;
+    --accent-soft:#33413a;--accent-soft-ink:#cfe0d5;
+    --ok:#7fa88c;--warn:#c2a878;--fail:#d9694f;--shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:60rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+a{color:var(--accent)}
+header.site{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(120%) blur(12px);border-bottom:1px solid var(--rule)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px}
+.wordmark{font-family:var(--mono);font-size:.875rem;font-weight:600;color:var(--ink);text-decoration:none}
+.wordmark .pr{color:var(--accent)}
+.back{font-family:var(--mono);font-size:.78rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--rule);padding:.4rem .75rem;border-radius:var(--radius)}
+.back:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:clamp(2.5rem,6vw,4rem) 0}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;color:var(--muted);margin:0 0 .5rem}
+h1{color:var(--ink);font-weight:700;font-size:clamp(1.9rem,1.4rem + 2vw,2.6rem);letter-spacing:-.02em;line-height:1.1;margin:.3rem 0 1rem}
+h2{color:var(--ink);font-weight:600;font-size:1.375rem;line-height:1.25;margin:2rem 0 .75rem}
+h3{color:var(--ink);font-weight:600;font-size:1.125rem;margin:1.5rem 0 .5rem}
+h4{color:var(--ink);font-weight:600;font-size:1rem;margin:1rem 0 .5rem}
+p{max-width:68ch;margin:0 0 1rem}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:60ch;line-height:1.6}
+ul,ol{max-width:68ch;padding-left:1.5rem;margin:.5em 0}
+li{margin:.35rem 0}
+code{font-family:var(--mono);font-size:.85rem;background:var(--accent-soft);color:var(--accent-soft-ink);padding:2px 6px;border-radius:calc(var(--radius)/2)}
+pre{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem;overflow-x:auto;margin:1rem 0}
+pre code{background:none;color:var(--ink-2);padding:0;font-family:var(--mono)}
+table{border-collapse:collapse;width:100%;max-width:68ch;margin:1rem 0}
+th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;font-weight:600;padding:.6rem .8rem;border-bottom:2px solid var(--rule)}
+td{font-size:.92rem;padding:.6rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:hover{background:var(--accent-soft)}
+hr{border:none;border-top:1px solid var(--rule);margin:2rem 0}
+.card{border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);background:var(--surface);padding:1.1rem 1.375rem;margin:1.5rem 0;box-shadow:var(--shadow);max-width:68ch}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.875rem;font-weight:600;padding:0 1.1rem;min-height:2.5rem;border-radius:var(--radius);text-decoration:none;background:var(--accent);color:var(--accent-ink);border:1px solid transparent;transition:background .15s}
+.btn.alt{background:transparent;color:var(--accent);border-color:var(--rule)}
+.btn:hover{background:var(--accent-hover)}
+.btn.alt:hover{background:var(--accent-soft);border-color:var(--accent)}
+footer.site{border-top:1px solid var(--rule);margin-top:3rem}
+footer.site .wrap{padding:2rem 0;color:var(--muted);font-size:.85rem}
+footer.site a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius)}
+  .subnav{border-bottom:1px solid var(--rule)}
+  .subnav .wrap{padding:.55rem clamp(1.25rem,5vw,3rem)}
+    
+/* editorial display type — ClassicCottrell */
+h1,h2,.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:0}
+</style>
+<style>
+@font-face {font-family:Departure;src:url(assets/arcade/v0.1.0-2fc517e12c/art/font/DepartureMono-Regular.woff2) format("woff2");font-display:swap}
+@font-face {font-family:Familjen;src:url(assets/fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face {font-family:Newsreader;src:url(assets/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+
+:root {
+  --night:#17112e;
+  --vanilla:#fff0c9;
+  --lemon:#ffd478;
+  --peach:#ffad75;
+  --ink:#211934;
+  --accent:#462c66;
+  --mono:Departure,ui-monospace,monospace;
+  --sans:Familjen,system-ui,sans-serif;
+  --serif:Newsreader,Georgia,serif;
+  --bar:clamp(60px,5.5vw,84px);
+  --inset:clamp(14px,2.4vw,42px);
+  --chunk:0 3px 0 var(--night),0 -3px 0 var(--night),3px 0 0 var(--night),-3px 0 0 var(--night),0 6px 0 var(--night);
+}
+html {background:var(--night)}
+body {font:1rem/1.4 var(--mono);color:var(--ink);background:var(--night);overflow-wrap:anywhere}
+button,a,summary {color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button,summary {border:0;background:none;padding:0}
+button,a {text-underline-offset:.2em}
+button[hidden],[hidden] {display:none!important}
+a {text-decoration-thickness:1px}
+img {display:block;max-width:100%;height:auto}
+p,figure,h1,h2,h3,blockquote {margin:0;max-width:none}
+h1,h2 {font:inherit;color:inherit}
+main {padding:0}
+.wrap {max-width:none;padding:0}
+.px {width:1em;height:1em;fill:currentColor;vertical-align:middle;flex:none}
+.sr {position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+:focus-visible {outline:3px solid #1a1358;box-shadow:0 0 0 6px #ffe36b;outline-offset:0;border-radius:0}
+.view:focus,.room:focus {outline:0;box-shadow:none}
+::selection {color:var(--night);background:var(--lemon)}
+[data-paused] *, [data-paused] *::after, [data-paused] *::before {animation:none!important;transition:none!important}
+
+header.site {z-index:5;backdrop-filter:none;background:transparent;border:0;pointer-events:none;height:var(--bar);margin-bottom:calc(-1 * var(--bar))}
+header.site .wrap {height:100%;min-height:0;padding:0 var(--inset);color:var(--vanilla)}
+header.site :is(a,button,summary) {display:inline-flex;align-items:center;justify-content:center;gap:.55em;color:inherit;font-size:clamp(14px,1.1vw,18px);font-weight:400;text-decoration:none;pointer-events:auto}
+header.site :is(.wordmark,.studio-link) {font-size:clamp(16px,1.3vw,21px)}
+header.site .studio-link {display:none}
+header.site :is(.wordmark,.studio-link,summary,.sound) {min-height:42px;padding:.3em .8em;background:#19132fe8;border:2px solid #f7d69d6b;box-shadow:0 3px 0 #1a0d28;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 6px),calc(100% - 4px) calc(100% - 6px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 6px),0 calc(100% - 6px))}
+header.site :is(.wordmark,.studio-link,summary,.sound):is(:hover,:focus-visible), .menu[open] summary {color:var(--night);background:var(--lemon);border-color:var(--night)}
+header.site .wordmark {border:0;box-shadow:none;background:var(--night);padding-inline:.6em .85em}
+.wordmark .moon {width:1.35em;height:1.35em}
+header.site .commands {display:flex;align-items:center;gap:10px}
+header.site .sound {font-size:20px;width:44px;padding:0}
+.sound[aria-pressed=false] .volume,.sound[aria-pressed=true] .mute {display:none}
+.menu {position:relative;pointer-events:auto}
+summary {list-style:none}
+summary::-webkit-details-marker {display:none}
+.menu nav {position:absolute;top:calc(100% + 9px);right:0;display:grid;min-width:min(240px,90vw);max-height:calc(100dvh - var(--bar) - 12px);overflow:auto;background:var(--vanilla);color:var(--night);box-shadow:var(--chunk),5px 9px #17112ea6;padding:6px}
+.menu nav :is(a,button) {padding:8px 12px;min-height:44px;justify-content:space-between;text-align:start;font-size:16px}
+.menu nav :is(a,button):is(:hover,:focus-visible,[aria-current]) {background:var(--night);color:var(--vanilla)}
+.menu button {border-top:1px dashed currentColor;margin-top:4px}
+kbd {font:inherit;font-size:.8em}
+body:has(.keys[hidden]) kbd {display:none}
+footer.site {margin:0;background:#141023;border-top:1px solid #57435d}
+footer.site .wrap {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;padding:.75rem var(--inset);font:13px/1.5 var(--mono);color:#bcaec6}
+footer.site .wrap span {margin-right:auto}
+footer.site a {color:var(--vanilla);display:inline-flex;align-items:center;min-height:32px}
+footer.site a:is(:hover,:focus-visible) {color:var(--lemon)}
+
+/* Objects stay on the same coordinate system as the picture and sky animation. */
+.room {height:100vh;height:100dvh;min-height:320px;position:relative;isolation:isolate;overflow:hidden;background:#180e27}
+.scene {position:absolute;inset:0;margin:auto;width:100%;max-width:213vh;max-width:213dvh;height:100%;--pixel:clamp(2px,.19vw,4px)}
+.scene picture,.scene picture img,.scene canvas {position:absolute;inset:0;width:100%;height:100%}
+.scene canvas {pointer-events:none;image-rendering:pixelated}
+@media (min-aspect-ratio:213/100) {
+  .scene::before,.scene::after {content:"";position:absolute;top:0;width:100%;height:100%;transform:scaleX(-1);background:url(art/wide.webp) 0 0 / 100% 100%;pointer-events:none;filter:brightness(.76)}
+  .scene::before {right:100%;mask-image:linear-gradient(to right,#000 2%,transparent 10%)}
+  .scene::after {left:100%;mask-image:linear-gradient(to left,#000 2%,transparent 10%)}
+}
+.identity {position:absolute;top:11%;width:55%;left:50%;transform:translateX(-50%);color:var(--vanilla);text-align:center;pointer-events:none}
+.identity h1 {color:inherit;font:inherit}
+.identity svg:not(.px) {display:block;width:100%;overflow:visible}
+.short-name {display:none}
+.identity p {margin-top:.23em;display:flex;align-items:center;justify-content:center;gap:.85em;font-size:clamp(17px,min(1.9vw,3.4dvh),36px);text-shadow:0 3px var(--night),0 -2px var(--night),2px 0 var(--night),-2px 0 var(--night);line-height:1.3}
+.identity p .px {color:var(--lemon);width:.68em;height:.68em;filter:drop-shadow(0 2px var(--night))}
+.spot {position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translateX(-50%);display:block;color:var(--vanilla);text-decoration:none;overflow-wrap:normal;-webkit-tap-highlight-color:transparent}
+.spot::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#fff2a838,transparent 72%);opacity:0;mix-blend-mode:screen;transition:opacity .22s}
+.marker {position:absolute;left:var(--mx,50%);top:var(--my,0);display:flex;align-items:center;justify-content:center;white-space:nowrap;transform:translate(-50%,-105%);transition:translate .16s steps(3);font:clamp(15px,min(1.3vw,2.5dvh),26px)/1.3 var(--mono);letter-spacing:.01em;color:var(--vanilla);background:#211734;padding:.25em .72em .28em;box-shadow:0 0 0 2px #ffe6ac,0 0 0 5px #1d1231,0 4px 0 5px #1d123180}
+.marker::before {content:"";position:absolute;inset:-2px;background:transparent;border:2px solid currentColor;pointer-events:none}
+.marker::after {content:"";position:absolute;top:calc(100% + 2px);left:50%;width:18px;height:12px;margin-left:-9px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 33%,78% 33%,78% 66%,61% 66%,61% 100%,39% 100%,39% 66%,22% 66%,22% 33%,0 33%);animation:hint 2s steps(3) infinite}
+@keyframes hint {50% {translate:0 3px}}
+.spot:is(:focus-visible,:hover,:active) {z-index:3}
+.spot:is(:focus-visible,:hover,:active)::before {opacity:1}
+.spot:is(:focus-visible,:hover,:active) .marker {color:var(--night);background:var(--lemon);translate:0 -5px;box-shadow:0 0 0 2px var(--night),0 0 0 5px var(--lemon),0 4px 0 5px var(--night)}
+.spot:is(:focus-visible,:hover,:active) .marker::after {background:var(--lemon)}
+.spot:focus-visible {outline:2px dashed var(--vanilla);outline-offset:3px;box-shadow:0 0 0 4px var(--night)}
+.spot:active .marker {translate:0 1px}
+.work {--x:19.6%;--y:43%;--w:21%;--h:43%}
+.writing {--x:45.4%;--y:52%;--w:18%;--h:29%}
+.drawings {--x:67.4%;--y:68.7%;--w:25%;--h:22%}
+.about {--x:78.4%;--y:48%;--w:15.5%;--h:17%}
+.contact {--x:91%;--y:65.5%;--w:15%;--h:21%}
+.cartridge {--x:5%;--y:83%;--w:8%;--h:8%;min-width:40px;min-height:32px}
+.cartridge .star {position:absolute;left:53%;top:26%;font-size:clamp(16px,1.45vw,32px);color:#fff3bf;animation:spark 4s steps(4) infinite}
+@keyframes spark {0%,26%,100% {scale:.45;opacity:.8} 9%,16% {scale:1.2;opacity:1}}
+.cartridge .marker {display:none;left:53%}
+.cartridge:is(:focus-visible,:hover,:active) .marker {display:flex}
+.about .heart {opacity:0;position:absolute;left:9%;top:14%;font-size:clamp(20px,2.1vw,36px);filter:drop-shadow(0 3px #271438)}
+.about:is(:focus-visible,:hover) .heart {opacity:1;animation:heart 1.2s steps(6) infinite}
+@keyframes heart {to {translate:3px -16px;opacity:0}}
+@media (max-aspect-ratio:4/3) {
+  .identity {width:66%;top:13.5%}
+  .identity p {font-size:clamp(16px,2.55vw,32px)}
+  .work {--x:18.5%;--y:46%;--w:24%;--h:31%}
+  .writing {--x:46.5%;--y:53%;--w:21%;--h:19%}
+  .drawings {--x:62%;--y:73%;--w:33%;--h:16%;--mx:56%}
+  .about {--x:75%;--y:48.3%;--w:19%;--h:14%}
+  .contact {--x:89.8%;--y:62%;--w:17%;--h:15%}
+  .cartridge {--x:7.4%;--y:78%;--w:10%;--h:7%}
+}
+@media (max-aspect-ratio:7/10) {
+  .identity {width:61%;top:11.4%}
+  .full-name {display:none}
+  .short-name {display:block}
+  .short-name svg+svg {width:78%!important;margin:-1% auto 0}
+  .identity p {font-size:clamp(15px,4vw,24px);gap:.62em;margin-top:.4em}
+  .work {--x:28%;--y:41%;--w:35%;--h:21%}
+  .writing {--x:29.5%;--y:66%;--w:32%;--h:14%}
+  .drawings {--x:69%;--y:75%;--w:49%;--h:13%;--mx:50%;--my:119%}
+  .drawings .marker {transform:translate(-50%,0)}
+  .drawings .marker::after {bottom:calc(100% + 2px);top:auto;rotate:180deg}
+  .about {--x:73%;--y:47%;--w:31%;--h:12%}
+  .contact {--x:75%;--y:62%;--w:31%;--h:12%}
+  .cartridge {--x:7%;--y:62.5%;--w:12%;--h:4%}
+  .cartridge .marker {left:97%}
+}
+@media (max-width:680px),(max-height:560px) {
+  :root {--bar:60px}
+  header.site :is(.wordmark,.studio-link) {font-size:15px}
+  header.site :is(.wordmark,.studio-link,summary,.sound) {min-height:38px}
+  header.site .commands {gap:7px}
+  header.site .sound {width:39px}
+  .marker {font-size:clamp(13px,3.6vw,16px);padding:.2em .52em;box-shadow:0 0 0 2px var(--vanilla),0 0 0 4px var(--night),0 3px 0 4px #150d2980}
+  .marker::after {width:14px;height:9px;margin-left:-7px}
+  footer.site .wrap span {width:100%}
+}
+@media (max-height:520px) {
+  .identity {top:max(13.5%,55px);width:50%}
+  .identity p {font-size:15px}
+  .marker {font-size:13px}
+  .cartridge .marker {left:83%}
+}
+@media (max-aspect-ratio:4/3) and (min-aspect-ratio:701/1000) and (max-width:570px) {
+  .cartridge .marker {left:90%}
+  .contact {--x:87%}
+  .drawings {--mx:50%;--my:114%}
+  .drawings .marker {transform:translate(-50%,0)}
+  .drawings .marker::after {bottom:calc(100% + 2px);top:auto;rotate:180deg}
+}
+
+.view {display:none;min-height:100vh;min-height:100dvh;padding:calc(var(--bar) + 18px) var(--inset) 48px}
+.view:target {display:grid;place-items:center}
+.view:target~.room {display:none}
+body:has(.view:target) header.site {background:var(--night)}
+body:has(.view:target) header.site .wordmark {display:none}
+body:has(.view:target) header.site .studio-link {display:inline-flex}
+
+.view {--pad:clamp(18px,4vw,56px);scroll-margin-top:var(--bar);isolation:isolate}
+.view:target>* {animation:unfold .2s steps(6)}
+@keyframes unfold {from {translate:0 12px;opacity:.3}}
+.filebar,.pager,.folio,.filebar>a,.disk-info,.disk-foot,.file-meta,.file-data,.social {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.filebar,.folio,.disk-info,.disk-foot {font-size:clamp(14px,1.25vw,18px)}
+.filebar {padding:6px var(--pad);border-bottom:2px solid}
+.filebar>a,.pager a,.next,.disk-foot a,.file-data a,.social a,.related,.read-on,.game a {min-height:44px;display:inline-flex;align-items:center;gap:.48em}
+.filebar a,.next,.disk-foot a,.read-on {text-decoration:none}
+.filebar a:is(:focus-visible,:hover),.next:is(:focus-visible,:hover),.disk-foot a:is(:focus-visible,:hover) {text-decoration:underline}
+.pager {font-size:14px;gap:.5em;white-space:nowrap}
+.pager a {width:44px;justify-content:center;border:2px solid;box-shadow:inset -3px -3px 0 #21193431}
+.pager a[rel=next] .px {rotate:180deg}
+.pager a .px {width:18px;height:18px}
+.pager a:is(:hover,:focus-visible) {background:var(--night);color:var(--vanilla);border-color:var(--night)}
+.folio {border-bottom:1px solid;padding-bottom:10px}
+.folio a {margin-left:auto}
+.folio .px {color:#a03927}
+.next {font:18px var(--mono);margin-top:24px}
+.read-on {background:#942d23;color:#fff7de;box-shadow:3px 3px var(--night);padding:.6em .8em;font:16px var(--mono);border:2px solid var(--night);text-decoration:none;margin:18px 18px 18px 0}
+.read-on:is(:hover,:focus-visible) {background:var(--night);color:var(--lemon)}
+.zoom {display:block;cursor:zoom-in}
+.zoom img {width:100%}
+dialog {padding:0;max-height:100dvh;max-width:100vw;border:0;overflow:auto;background:transparent}
+dialog::backdrop {background:#150e24ed}
+dialog img {max-width:none;width:auto;min-width:min(92vw,1200px);cursor:zoom-out}
+dialog button {position:fixed;top:14px;right:14px;min-width:46px;min-height:46px;background:var(--vanilla);color:var(--night);box-shadow:var(--chunk);font-size:22px}
+
+/* Work disk */
+.computer {background-color:#468387;background-image:conic-gradient(#29285350 25%,transparent 25% 50%,#29285350 50% 75%,transparent 75%);background-size:5px 5px}
+.window {width:min(100%,1096px);background:#fdf5dc;border:3px solid var(--night);box-shadow:inset 3px 3px #fffefa,inset -3px -3px #ae9fa0,8px 8px #17112eba;color:var(--night)}
+.titlebar {display:flex;align-items:center;gap:18px;padding:8px 14px;border-bottom:3px solid;font-size:clamp(20px,2vw,26px);background:#eadbcc;box-shadow:inset 3px 3px #fffefa,inset -3px -3px #ae9fa0}
+.titlebar span {height:18px;flex:1;background:repeating-linear-gradient(currentColor 0 2px,transparent 2px 4px)}
+.disk-info,.disk-foot {padding:10px 22px;border-bottom:4px double}
+.disk-foot {border-top:3px solid;border-bottom:0;padding-block:2px;background:#eadbcc;box-shadow:inset 3px 3px #fffefa,inset -3px -3px #ae9fa0}
+.files {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:clamp(22px,4vw,50px) 1rem;row-gap:clamp(18px,4vw,48px)}
+.files a {display:flex;align-items:center;flex-direction:column;text-align:center;text-decoration:none;font-size:clamp(16px,1.4vw,20px);padding:0 5px 6px}
+.files a .px {width:clamp(58px,5.3vw,84px);height:auto;aspect-ratio:1;filter:drop-shadow(3px 4px #17112e3a);transition:translate .16s steps(3)}
+.files a span {margin:14px 0 6px;padding:2px 6px;line-height:1.15}
+.files small {font-size:14px;color:#644f62;text-wrap:balance}
+.files a:is(:hover,:focus-visible) span {background:var(--night);color:var(--vanilla)}
+.files a:is(:hover,:focus-visible) .px {translate:0 -5px}
+.document {padding-top:calc(var(--bar) + 14px);place-items:start center}
+.document .window {width:min(100%,990px);--pad:clamp(20px,5.5vw,78px)}
+.document .filebar {position:sticky;top:var(--bar);background:#eadbcc;box-shadow:inset 3px 3px #fffefa,inset -3px -3px #ae9fa0;z-index:2}
+.document article {padding:calc(.7 * var(--pad)) var(--pad) var(--pad)}
+.file-meta {justify-content:start;font-size:clamp(14px,1.3vw,18px)}
+.file-meta .px {width:38px;height:38px}
+.document h1 {margin:18px 0 14px;font:600 clamp(34px,5.4vw,68px)/.98 var(--sans);letter-spacing:-.05em}
+.intro {font:clamp(20px,2.5vw,28px)/1.24 var(--sans);max-width:55ch;text-wrap:pretty}
+.file-data {margin:16px 0 28px;justify-content:start;gap:4px 22px;flex-wrap:wrap;font-size:15px}
+.file-data a {color:#553278}
+.document figure {margin:18px 0 28px}
+.document figure img {border:2px solid var(--night)}
+.document figcaption {font:14px/1.5 var(--mono);margin-top:10px}
+.read {width:min(100%,66ch);margin:0 auto;font:clamp(19px,1.7vw,22px)/1.42 var(--sans)}
+.stats,.stack {font:clamp(14px,1.1vw,18px)/1.6 var(--mono);margin:24px 0;border-block:1px dashed currentColor;padding:18px 0}
+.read h2 {font:600 clamp(26px,2.7vw,34px)/1.12 var(--sans);letter-spacing:-.03em;margin:1.55em 0 .6em}
+.read p+p {margin-top:1em}
+.read small {font:14px var(--mono);background:#c4e2d0;color:#173327;padding:.1em .25em}
+.read code {background:#eadbcc;color:var(--night);font-size:.78em}
+.read blockquote {margin:36px 0;color:#44315c;font:clamp(22px,2.3vw,29px)/1.28 var(--mono);letter-spacing:-.03em;text-wrap:balance}
+.read blockquote::before {content:'“'}
+.read blockquote::after {content:'”'}
+
+/* Paper and feed holes on the typewriter */
+.typewriter,.sketch,.pinboard {background-color:#793f35;background-image:repeating-linear-gradient(0deg,#3c19234d 0 3px,transparent 3px 109px),repeating-linear-gradient(0deg,#fff6ad08 0 1px,transparent 1px 7px,#290d210f 7px 10px,transparent 10px 26px),linear-gradient(116deg,#452239 0%,#b35735 53%,#742f2a 100%)}
+.typewriter {padding-block:calc(var(--bar) + 36px) 64px;--margin:clamp(32px,6vw,72px)}
+.sheet {position:relative;width:min(100%,810px);color:#3b2332;padding:28px var(--margin) 42px;background:linear-gradient(90deg,transparent 18px,#b687695e 18px 19px,transparent 19px calc(100% - 19px),#b687695e calc(100% - 19px) calc(100% - 18px),transparent calc(100% - 18px)),linear-gradient(#f8e6cd,#fff5df);box-shadow:0 5px #572333,0 10px #361828,10px 18px 0 #2a0e233d}
+.sheet::before {content:"";position:absolute;inset:0;background:radial-gradient(circle,#6b3434 3px,transparent 4px) 0 0/18px 22px repeat-y,radial-gradient(circle,#6b3434 3px,transparent 4px) 100% 0/18px 22px repeat-y;pointer-events:none}
+.sheet::after {content:"";position:absolute;left:-3%;right:-3%;bottom:-16px;height:30px;background:linear-gradient(90deg,#27192a 2%,#8e493b 2% 3%,transparent 3% 97%,#8e493b 97% 98%,#27192a 98%),linear-gradient(#241728 12%,#593546 12% 34%,#3e253b 34% 63%,#1a1125 63% 80%,#e76134 80%);box-shadow:0 3px #241227,0 7px #ce422e,0 11px #5f202c}
+.sheet .filebar {padding:0 0 12px;border-width:1px}
+.archive h1 {font-size:clamp(32px,4.3vw,52px);margin:16px 0;color:#8d2e26;letter-spacing:-.06em}
+.index a {display:grid;gap:8px 18px;align-items:center;grid-template-columns:74px 1fr auto;padding:9px 0;border-top:1px dashed #7e503f95;text-decoration:none;font-size:clamp(16px,1.5vw,20px);line-height:1.2}
+.index img {width:74px;height:46px;object-fit:cover;box-shadow:1px 1px #2b192c}
+.index time,.copy time {font-size:14px;color:#834037}
+.index a:is(:hover,:focus-visible) span {color:#8d2e26;text-decoration:underline}
+.copy {padding-top:28px}
+.copy h1 {font:clamp(25px,3.5vw,42px)/1.12 var(--mono);letter-spacing:-.045em;margin:14px 0 22px;text-wrap:balance}
+.copy img {max-height:42dvh;width:100%;object-fit:contain;object-position:left;mix-blend-mode:multiply}
+.copy p {font:clamp(20px,2.2vw,26px)/1.35 var(--serif);margin-top:24px}
+.copy p::after {content:"";display:inline-block;margin-left:5px;width:.45em;height:.8em;background:#952b24;animation:caret 1.1s steps(1) infinite}
+@keyframes caret {50% {opacity:0}}
+
+
+/* A spread with actual ink drawings */
+.sketch {--pad:clamp(24px,4vw,50px)}
+.book {width:min(100%,1130px);display:grid;grid-template-columns:1fr 1fr;background:#fff5dc;box-shadow:0 5px #c59f81,0 8px #e7bc91,0 10px #4e2432,0 0 0 8px #442135,10px 18px 0 #30112887;position:relative}
+.book::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 38%,#6e343117 47%,#77463240 49.9%,#643928b3 50%,#b48e6244 50.3%,transparent 56%)}
+.leaf {display:flex;flex-direction:column;gap:36px;padding:var(--pad);min-width:0;background:repeating-linear-gradient(0deg,transparent 0 24px,#4657831a 24px 25px)}
+.leaf .filebar {padding:0 0 14px;border-width:1px}
+.ink-note {margin:auto 0}
+.ink-note h1,.notecard h1 {font:500 clamp(34px,4vw,58px)/1.05 var(--serif);letter-spacing:-.04em}
+.ink-note p {margin-top:14px;font:clamp(15px,1.45vw,18px)/1.3 var(--sans)}
+.ink-note q {display:block;margin-top:25px;font:clamp(19px,1.9vw,26px)/1.2 var(--serif);color:#763330}
+.thumbs {display:flex;gap:clamp(8px,1.4vw,18px)}
+.thumbs a {background:white;flex:1;border:1px solid #522f2c}
+.thumbs img {width:100%;aspect-ratio:1;object-fit:cover}
+.thumbs a[aria-current],.thumbs a:is(:hover,:focus-visible) {outline:3px solid #8f3828;outline-offset:2px}
+.book figure {display:grid;align-items:center;padding:5%;background:#fff9e9}
+.book figure img {height:auto;max-height:68dvh;object-fit:contain;mix-blend-mode:multiply}
+
+/* Photos pinned over a handwritten note */
+.pinboard {background-size:auto,auto,100% 100%;background-color:#502136}
+.memo {display:grid;grid-template-columns:32% 1fr;align-items:center;width:min(100%,990px);padding-inline:2%}
+.snapshot {position:relative;z-index:1;rotate:-7deg;background:#fff6e4;padding:14px 14px 22px;box-shadow:6px 12px 0 #26132d80,0 3px 0 #bd926f;translate:6% 0}
+.snapshot::before {content:"";position:absolute;width:34%;height:34px;left:30%;top:-18px;rotate:-5deg;background:#ebd898a8;border-inline:2px dashed #fff8d599}
+.snapshot img {width:100%;background:#edac59;mix-blend-mode:multiply}
+.snapshot figcaption {margin-top:14px;font-size:14px;text-align:center}
+.notecard {padding:clamp(28px,5vw,64px);padding-inline-start:clamp(54px,6vw,86px);background:#fff0c9;box-shadow:0 3px #c88e73,6px 10px 0 #31122ba8}
+.notecard h1 {margin:24px 0}
+.notecard p {font:clamp(18px,1.65vw,22px)/1.4 var(--sans)}
+.notecard p+p {margin-top:1em}
+.notecard a:not(.read-on):is(:hover,:focus-visible) {color:#953524;text-decoration-thickness:2px}
+.phone-card .folio {flex-wrap:wrap;gap:6px 12px}
+.phone-card .folio .px {font-size:1.8em}
+.phone-card .snapshot {rotate:6deg}
+.phone-card .snapshot img {background:#eca587}
+.phone-card .linked {display:inline-flex;align-items:center;gap:.4em;min-height:44px}
+.phone-card p:last-of-type {margin-top:16px}
+.social {justify-content:flex-start;flex-wrap:wrap;gap:0 22px;border-top:1px dashed;margin-top:26px;padding-top:10px}
+
+/* Cassette */
+.game {color:#fff6d9;background-color:#20133b;background-image:linear-gradient(#441e5b 0,transparent),repeating-linear-gradient(0deg,#fff2e60c 0 1px,transparent 1px 4px)}
+.game article {max-width:840px;text-align:center;padding:18px 0}
+.game .folio {justify-content:center;color:var(--lemon);border:0}
+.game .folio .px {width:26px;height:26px}
+.game h1 {font-size:clamp(29px,4vw,56px);line-height:1.12;margin:14px 0 30px;text-shadow:0 4px #af4257}
+.game img {image-rendering:pixelated;border:4px solid #161129;box-shadow:0 0 0 3px #f8ae73;width:100%}
+.game p {font:clamp(19px,2vw,24px)/1.3 var(--sans);margin:26px auto 10px;width:min(100%,55ch)}
+.game a {margin:12px}
+.game .read-on {color:var(--night);background:var(--lemon)}
+.game a:is(:focus-visible,:hover) {color:var(--peach)}
+.game .read-on:is(:hover,:focus-visible) {background:var(--peach);color:var(--night)}
+.game h2 {font-size:20px;color:var(--lemon);margin:26px 0 10px}
+.tracks {border-top:1px dashed #a5799b;text-align:left}
+.tracks div {display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:20px;padding:6px;border-bottom:1px dashed #a5799b}
+.tracks a {margin:0}
+.tracks span {font:18px var(--sans)}
+
+@media (max-width:900px) {
+  .files {grid-template-columns:repeat(3,minmax(0,1fr));padding:22px 6px}
+  .files a span {margin:6px 0}
+  .files .px {width:56px}
+  .leaf {padding:24px 20px;gap:24px}
+  .leaf .filebar {font-size:14px;gap:6px}
+  .pager {gap:.3em;font-size:13px}
+  .pager a {width:40px;min-height:40px}
+}
+@media (max-width:740px) {
+  .view {padding-inline:18px;padding-bottom:38px}
+  .computer .window {box-shadow:4px 5px #17112ed9}
+  .files {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+  .files a {font-size:16px}
+  .files a .px {width:52px}
+  .files small {font-size:13px}
+  .disk-info,.disk-foot {padding-inline:12px;font-size:13px}
+  .disk-foot {gap:2px}
+  .document .window {--pad:16px}
+  .document article {padding-block:24px}
+  .file-meta .px {width:30px;height:30px}
+  .filebar {gap:4px}
+  .filebar>a {gap:6px;line-height:1.1}
+  .file-data {margin:12px 0 18px;gap:4px 14px;font-size:14px}
+  .file-data a {min-height:36px}
+  .read {font-size:18px}
+  .document figcaption {font-size:13px}
+  .typewriter {padding-top:calc(var(--bar) + 18px)}
+  .sheet {padding-block:18px 30px}
+  .index a {gap:4px 12px;grid-template-columns:60px 1fr}
+  .index img {width:60px;grid-row:span 2;align-self:start}
+  .index time {font-size:12px}
+  .sketch {padding-inline:24px}
+  .book {display:flex;flex-direction:column}
+  .book::after {display:none}
+  .leaf {display:contents}
+  .leaf .filebar {padding:12px 14px;order:0}
+  .book figure {order:1;padding:14px 18px}
+  .book figure img {max-height:45dvh}
+  .thumbs {order:2;padding:6px 18px 20px;gap:12px;justify-content:center;background:#fff9e9}
+  .thumbs a {max-width:54px}
+  .ink-note {order:3;padding:22px 18px;border-top:1px dashed}
+  .ink-note h1 {font-size:34px}
+  .ink-note p {margin-top:8px}
+  .ink-note q {margin-top:18px}
+  .memo {display:flex;flex-direction:column;padding:0}
+  .snapshot {width:min(40vw,180px);translate:0 8%;padding:7px 7px 12px}
+  .snapshot::before {height:24px;top:-13px}
+  .snapshot figcaption {font-size:11px;margin-top:9px}
+  .notecard {padding:36px 22px 24px}
+  .notecard .folio {font-size:13px}
+  .social {font-size:14px;gap:8px 12px}
+  .game a {margin:4px 10px}
+  .tracks div {display:block;padding:8px 0 14px}
+  .tracks span {display:block}
+  .tracks a {margin:0}
+}
+@media (max-width:410px) {
+  .sheet {--margin:24px}
+  .sheet::before {background:radial-gradient(circle,#6b3434 2px,transparent 3px) 0 0/12px 18px repeat-y,radial-gradient(circle,#6b3434 2px,transparent 3px) 100% 0/12px 18px repeat-y}
+  .sheet {background:#fff5df}
+  .pager {font-size:12px}
+  .pager a {width:36px;min-height:38px}
+  .filebar {font-size:13px}
+  .filebar>a .px {width:12px}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media (prefers-contrast:more) {
+  .identity p {background:var(--night);width:max-content;margin:0 auto}
+  .marker {background:#090616;color:white}
+  .marker::before {border-width:3px}
+}
+@media (forced-colors:active) {
+  .identity h1 {font-size:clamp(16px,4.6vw,72px);line-height:1.2;background:Canvas;color:CanvasText}
+  .identity .sr {position:static;clip-path:none;white-space:normal}
+  .identity p {background:Canvas;color:CanvasText}
+  .identity .full-name,.identity .short-name {display:none}
+  .marker,header.site :is(.wordmark,.studio-link,summary,.sound),.menu nav {background:Canvas;border:2px solid LinkText}
+  .px {forced-color-adjust:none}
+  header.site .commands .px,.filebar .px {color:CanvasText}
+  a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid Highlight}
+}
+
+@media (max-width:360px) {
+  :root {--inset:10px}
+  header.site .wrap {gap:6px}
+  header.site :is(.wordmark,.studio-link,summary) {font-size:14px;padding-inline:8px;white-space:nowrap}
+  header.site .commands {gap:6px}
+  .phone-card .read-on {margin-right:0;font-size:14px}
+}
+@media (min-aspect-ratio:114/100) and (max-aspect-ratio:4/3) {
+  .scene {height:109%;top:-4%;bottom:auto}
+  .identity {top:15%;width:62%}
+}
+@media (min-aspect-ratio:701/1000) and (max-aspect-ratio:87/100) {
+  .scene {width:106%;left:-3%}
+  .contact {--x:88%}
+}
+@media (min-aspect-ratio:134/100) and (max-aspect-ratio:15/10) {
+  .scene {width:105%;left:-2.5%}
+}
+@media (max-aspect-ratio:1/2) {
+  .scene {width:106%;left:-3%}
+  .cartridge {--x:8%}
+}
+
+
+@media (max-height:480px) and (max-aspect-ratio:4/3) {
+  .identity {top:max(17%,68px);width:60%}
+}
+
+@media (max-width:410px) {
+  .files {grid-template-columns:1fr;gap:0;padding:6px 14px}
+  .files a {display:grid;grid-template-columns:42px 1fr;gap:2px 13px;padding:10px 0;text-align:left}
+  .files a+a {border-top:1px dotted #a3988b}
+  .files a .px {grid-row:span 2;width:42px}
+  .files a span {margin:0;padding:0}
+  .file-meta span {text-wrap:balance}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="i-vault" viewBox="0 0 16 16"><path fill="#a6e1da" d="M2 2h12v11H2z"/><path fill="#458caa" d="M2 11h12v3H2zM4 4h8v7H4z"/><path fill="#fff0af" d="M6 6h4v3H6z"/><path d="M3 14h2v1H3zm8 0h2v1h-2zM1 1h14v12H1zM4 4h8v7H4zM7 7h2v1H7z" fill-rule="evenodd"/></symbol><symbol id="i-line" viewBox="0 0 16 16"><path fill="#6f5baf" d="M1 2h14v12H1z"/><path fill="#fbbe7e" d="M1 8h2V6h2V4h2V3h1v2H6v2H4v2H1zm3 3h2V9h2V7h2V5h2v2h-1v1H9v2H7v2H4zm5 2v-2h2V9h3v1h-2v2h-1v1z"/><path d="M0 1h16v14H0zM1 2h14v12H1z" fill-rule="evenodd"/></symbol><symbol id="i-cube" viewBox="0 0 16 16"><path fill="#ffe9b6" d="M7 1h2v1h2v1h2v1h2v8h-2v1h-2v1H9v1H7v-1H5v-1H3v-1H1V4h2V3h2V2h2z"/><path fill="#fa9b61" d="M2 5h2v1h2v1h2v7H6v-1H4v-1H2z"/><path fill="#b85459" d="M8 7h2V6h2V5h2v7h-2v1h-2v1H8z"/><path d="M7 0h2v1h2v1h2v1h2v1h-2V3h-2V2H9V1H7v1H5v1H3v1H1V3h2V2h2V1h2zM1 4h1v1h3v1h2v1h2V6h2V5h3V4h1v8h-2v1h-2v1H9v1H7v-1H5v-1H3v-1H1zM2 6h3v1h2v6H5v-1H3v-1H2zm7 1h2V6h3v5h-1v1h-2v1H9z" fill-rule="evenodd"/></symbol><symbol id="i-bot" viewBox="0 0 16 16"><path fill="#9adac9" d="M2 5h12v8H2z"/><path fill="#f07a70" d="M6 1h3v2H6zM1 7h2v4H1zm12 0h2v4h-2z"/><path fill="#fff4cd" d="M4 6h8v4H4z"/><path d="M7 2h1v2h6v3h2v4h-2v3H2v-3H0V7h2V4h5zM3 5h10v8H3zM5 7h2v2H5zm4 0h2v2H9zm-3 4h4v1H6z" fill-rule="evenodd"/></symbol><symbol id="i-lab" viewBox="0 0 16 16"><path fill="#fed087" d="M2 2h12v12H2z"/><path fill="#4d4275" d="M4 3h8v6H4z"/><path fill="#91e4be" d="M5 4h2v2H5zm3 3h3v1H8z"/><path d="M1 1h14v10h-1v1h1v3H1v-3h1v-1H1zM2 2h12v8H2zm1 9h10v1H3zm-1 2h12v1H2z" fill-rule="evenodd"/></symbol><symbol id="i-skills" viewBox="0 0 16 16"><path fill="#f79b72" d="M3 4h11v10H3z"/><path fill="#fff0c4" d="M2 2h10v10H2z"/><path d="M1 1h12v2h2v12H3v-2H1zM2 2h10v10H2zm2 11h9V4h1v10H4zM4 4h6v1H4zm0 2h6v1H4zm0 2h4v1H4z" fill-rule="evenodd"/></symbol><symbol id="i-brutal" viewBox="0 0 16 16"><path d="M1 1h14v14H1z"/><path fill="#ffd94c" d="M3 3h8v1h2v3h-2v2h2v3h-2v1H3zm4 2v2h3V5zm0 4v2h3V9z" fill-rule="evenodd"/></symbol><symbol id="i-system" viewBox="0 0 16 16"><path fill="#f98d7c" d="M1 1h8v8H1z"/><path fill="#fed076" d="M8 1h7v7H8z"/><path fill="#62b2ba" d="M1 8h7v7H1z"/><path fill="#9980ce" d="M8 8h7v7H8z"/><path d="M1 1h14v14H1zM2 2h5v5H2zm7 0h5v5H9zM2 9h5v5H2zm7 0h5v5H9z" fill-rule="evenodd"/></symbol><symbol id="i-cli" viewBox="0 0 16 16"><path d="M0 2h16v12H0z"/><path fill="#9687ce" d="M1 3h14v2H1z"/><path fill="#a4f3bf" d="M3 6h2v1h1v1h1v1H6v1H5v1H3V9h2V8H3zm5 4h5v1H8z"/></symbol><symbol id="i-camera" viewBox="0 0 16 16"><path fill="#fe9869" d="M1 5h14v8H1z"/><path fill="#fbe8b8" d="M5 6h6v6H5z"/><path fill="#77bac6" d="M7 8h3v3H7z"/><path d="M5 2h6v2h5v10H0V4h5zM1 5h14v8H1zm5 1h4v1h1v4h-1v1H6v-1H5V7h1zm0 1v4h4V7zm6-1h2v1h-2z" fill-rule="evenodd"/></symbol><symbol id="i-receiver" viewBox="0 0 16 16"><path fill="#241331" d="M4 3h8v1h2v1h1v2h1v5h-1v1h-4v-1h-1V8H6v4H5v1H1v-1H0V7h1V5h1V4h2z"/><path fill="#f8b338" d="M4 4h8v1h2v1h1v5h-4V7H5v4H1V6h1V5h2z"/><path fill="#fff6c5" d="M4 4h7v1H4zM2 6h2v1H2z"/><path fill="#ba5720" d="M1 10h4v2H1zm10 0h4v2h-4zM4 6h8v1H4z"/></symbol><symbol id="i-moon" viewBox="0 0 16 16"><path fill="#ffca73" d="M6 1h3v1H7v2H6v4h1v2h2v1h4v-1h2v2h-2v2h-2v1H5v-1H3v-2H2v-2H1V6h1V4h2V2h2z"/><path fill="#fff9cb" d="M12 1h1v2h2v1h-2v2h-1V4h-2V3h2zM4 4h1v2H4v4H3V6h1z"/></symbol><symbol id="i-star" viewBox="0 0 16 16"><path d="M7 1h2v4h2v2h4v2h-4v2H9v4H7v-4H5V9H1V7h4V5h2z"/></symbol><symbol id="i-menu" viewBox="0 0 16 16"><path d="M1 3h14v2H1zm0 4h14v2H1zm0 4h14v2H1z"/></symbol><symbol id="i-mute" viewBox="0 0 16 16"><path d="M1 6h3V5h1V4h2V3h1v10H7v-1H5v-1H4v-1H1zM10 6h1v1h1v1h1V7h1V6h1v2h-1v1h1v2h-1v-1h-1V9h-1v1h-1v1h-1V9h1V8h-1z"/></symbol><symbol id="i-volume" viewBox="0 0 16 16"><path d="M1 6h3V5h1V4h2V3h1v10H7v-1H5v-1H4v-1H1zM10 5h1v1h1v4h-1v1h-1V9h1V7h-1zm2-2h1v1h1v2h1v4h-1v2h-1v1h-1v-2h1V5h-1z"/></symbol><symbol id="i-left" viewBox="0 0 16 16"><path d="M6 2h2v2H6v2H4v1h11v2H4v1h2v2h2v2H6v-2H4v-2H2V9H1V7h1V6h2V4h2z"/></symbol><symbol id="i-home" viewBox="0 0 16 16"><path d="M7 1h2v2h2v2h2v2h2v2h-2v6H9v-5H7v5H3V9H1V7h2V5h2V3h2z"/></symbol><symbol id="i-heart" viewBox="0 0 16 16"><path fill="#e76474" d="M3 2h3v1h1v1h2V3h1V2h3v1h2v5h-2v2h-2v2H9v2H7v-2H5v-2H3V8H1V3h2z"/><path fill="#fff3bc" d="M3 4h2v2H3z"/></symbol></defs></svg>
+<header class="site"><div class="wrap"><a class="wordmark" href="../index.html" aria-label="After Hours, return to Site studies"><svg class="px moon" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-moon"/></svg>After Hours</a>
+<a class="studio-link" href="#studio"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Studio</a>
+<div class="commands">
+  <button type="button" class="sound" aria-label="Ocean sound" aria-pressed="false" title="Turn ocean sound on" hidden><svg class="px mute" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-mute"/></svg><svg class="px volume" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-volume"/></svg></button>
+  <details class="menu">
+    <summary><svg class="px menu" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-menu"/></svg>Menu</summary>
+    <nav aria-label="Quick links">
+      <a href="#studio">Studio<kbd>Esc</kbd></a>
+      <a href="#work">Work<kbd>1</kbd></a><a href="#writing">Writing<kbd>2</kbd></a><a href="#drawings">Drawings<kbd>3</kbd></a><a href="#about">About<kbd>4</kbd></a><a href="#contact">Contact<kbd>5</kbd></a>
+      <a href="#arcade">Arcade<kbd>6</kbd></a>
+      <button class="keys" type="button" aria-pressed="true" hidden>Number keys on</button>
+      <button class="pause" type="button" aria-pressed="false" hidden>Pause motion</button>
+    </nav>
+  </details>
+</div></div></header>
+<main>
+    <div class="wrap">
+<section id="work" aria-label="Work" tabindex="-1" class="view computer"><div class="window">
+  <div class="titlebar"><span></span><h1>Work</h1><span></span></div>
+  <div class="disk-info"><span>10 projects</span><span>2011 – 2026</span></div>
+  <nav class="files" aria-label="Project files"><a href="#work-vpat-vault" title="Scan a site, get a bug sheet and a VPAT 2.5 draft. A person signs off every row."><svg class="px vault" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-vault"/></svg><span>VPAT Vault</span><small>Accessibility reports</small></a><a href="#work-linefield" title="Thirty-six generative backgrounds you own outright."><svg class="px line" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-line"/></svg><span>linefield</span><small>Generative art</small></a><a href="#work-forma" title="Pick a shape, set the light, export a transparent PNG, or run it live on your own page."><svg class="px cube" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-cube"/></svg><span>Forma</span><small>3D editor</small></a><a href="#work-agent-bench" title="A folder that turns an AI chat tool into an operating environment."><svg class="px bot" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-bot"/></svg><span>The Agent Bench</span><small>AI workspace</small></a><a href="#work-terry-home-lab" title="Three retired computers, one private network, and a lab that runs my AI work at home."><svg class="px lab" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-lab"/></svg><span>Terry: Home AI Lab</span><small>Home server</small></a><a href="#work-ux-skill-repo" title="Twelve agent skills held to one measurable rulebook."><svg class="px skills" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-skills"/></svg><span>UX Skill Repo 1.0</span><small>Design reviews</small></a><a href="#work-brutal-ux" title="Every soft-UI cue removed at once, and the trade defended in writing."><svg class="px brutal" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-brutal"/></svg><span>Brutal UX</span><small>Interface experiment</small></a><a href="#work-design-system" title="Tokens, primitives and a showcase that documents itself."><svg class="px system" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-system"/></svg><span>Classic Cottrell Design System</span><small>UI components</small></a><a href="#work-classiccottrell-cli" title="A CLI framework so every new tool starts branded, not blank."><svg class="px cli" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-cli"/></svg><span>Classic<wbr>Cottrell CLI</span><small>Terminal tools</small></a><a href="#work-creative-services" title="Six years of campaigns for adidas, the NBA, MLS and E.D. Smith, and the platform behind them."><svg class="px camera" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-camera"/></svg><span>Creative services</span><small>Campaigns</small></a></nav>
+  <div class="disk-foot"><span>Matthew A. Cottrell</span><a class="" href="https://github.com/Classiccottrell" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+</div></section>
+<section id="work-vpat-vault" aria-label="VPAT Vault" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-creative-services" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>01 / 10</span>
+    <a href="#work-linefield" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px vault" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-vault"/></svg><span>Accessibility reports · 2026 · Design and build</span></div>
+        <h1>VPAT Vault</h1>
+        <p class="intro">A free-beta accessibility toolkit: a terminal scanner, a Chrome extension and nine Claude prompts that turn real evidence into a VPAT 2.5 draft without inventing a single rating.</p>
+        <div class="file-data">Free beta<a class="" href="https://vpat.classiccottrell.ca/" target="_blank" rel="noopener">vpat.classiccottrell.ca <span aria-hidden="true">↗</span></a></div>
+        <figure><a class="zoom" href="assets/img/work/vpat-vault-cli.webp" aria-label="Enlarge image. The WCAG CLI home screen in a terminal: a large WCAG logo, Accessibility scanner, wcag-toolkit 0.1.2, Setup ready, and a menu: 1 Check my setup (selected), 2 Sign in and save a session, 3 Scan a whole site, 4 Scan one page, 5 Scan code, 6 Make a VPAT draft from a bug sheet, 7 Open the how-to site, 0 Quit."><img loading="lazy" class="" src="assets/img/work/vpat-vault-cli.webp" alt="The WCAG CLI home screen in a terminal: a large WCAG logo, Accessibility scanner, wcag-toolkit 0.1.2, Setup ready, and a menu: 1 Check my setup (selected), 2 Sign in and save a session, 3 Scan a whole site, 4 Scan one page, 5 Scan code, 6 Make a VPAT draft from a bug sheet, 7 Open the how-to site, 0 Quit." width="1360" height="741"></a><figcaption>The WCAG CLI home screen. Type wcag, pick a number, and it walks you from setup to a VPAT draft.</figcaption></figure>
+        <div class="read">
+          <p class="stats">3 tools, one pipeline &nbsp; / &nbsp; 9 prompts &nbsp; / &nbsp; VPAT 2.5</p>
+          
+    <p>A VPAT is a promise someone else relies on. A buyer reads &quot;Supports&quot; and assumes a person checked. Most teams either pay for an audit they can't repeat, or paste scan results into a template and hope. I built VPAT Vault so the evidence and the claim never come apart.</p>
+    
+    
+    <h2>A clean scan is not a clean bill of health</h2>
+    <figure><a class="zoom" href="assets/img/work/vpat-vault-site.webp" aria-label="Enlarge image. The VPAT Vault site: the headline Evidence in, Claims checked, beside a framed terminal capture of a WCAG CLI scan."><img loading="lazy" class="" src="assets/img/work/vpat-vault-site.webp" alt="The VPAT Vault site: the headline Evidence in, Claims checked, beside a framed terminal capture of a WCAG CLI scan." width="1100" height="619"></a></figure><p>Automated checks find some accessibility problems, not all of them. So the rule the whole toolkit is built on is simple: a scan can draft &quot;Partially Supports&quot; at most. It never writes &quot;Supports&quot;. On the demo store, one crawl found 30 problems on 5 pages and drafted 5 criteria. The other 50 were left out, not rated, because no tool can see them. A reviewer still owns every row.</p>
+    
+    
+    <h2>Three tools, one pipeline</h2>
+    <p>The WCAG CLI crawls a site, a signed-in app or a codebase on your own machine and writes a bug sheet, a whole-site summary, reviewer files and a VPAT draft, with PDF, Excel and Word exports.</p><p>The Chrome extension scans the page you're on with axe-core, keeps everything local, and exports JSON. <code>wcag-scan --from-evidence</code> turns those exports into the same bug sheet and draft.</p><p>Nine prompts run inside Claude Code or Codex. They turn reviewed evidence into ITI-labelled rows, and a small renderer escapes them into fixed HTML. Every tool is free while it's in beta.</p>
+    
+    
+    <h2>Roadmap</h2><p>From working tools to a VPAT a team can publish with confidence.</p>
+    
+    
+    <p><strong>Prompt workflow</strong> <small>Shipped</small><br>Nine prompts, a validator, a report schema and a renderer that escapes everything.</p><p><strong>WCAG CLI</strong> <small>Shipped</small><br>Pages, whole sites, signed-in apps and codebases. Bug sheet, site summary, VPAT draft, PDF, Excel and Word.</p><p><strong>Chrome scanner</strong> <small>In progress</small><br>Works today as an unpacked extension. Chrome Web Store listing is next.</p><p><strong>Attach context</strong> <small>Planned</small><br>Bring manual test notes, screen reader results and screenshots in beside the scan.</p>
+    
+          <blockquote>An accessibility report nobody can find is a liability with a cover page.</blockquote>
+          <p class="stack">Python CLI · Playwright + axe-core · Chrome extension (Manifest V3) · Claude prompts</p><p>VPAT Vault is in free beta and changing week to week, so this page is a snapshot from November 2026.</p>
+          <a class="next" href="#work-linefield">Next · linefield →</a>
+        </div>
+      </article>
+    </div></section><section id="work-linefield" aria-label="linefield" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-vpat-vault" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>02 / 10</span>
+    <a href="#work-forma" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px line" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-line"/></svg><span>Generative art · 2026 · Design and build</span></div>
+        <h1>linefield</h1>
+        <p class="intro">Thirty-six generative backgrounds. Each one fits in a single HTML file.</p>
+        <div class="file-data">Live, v2<a class="" href="https://classiccottrell.github.io/linefield/" target="_blank" rel="noopener">Gallery <span aria-hidden="true">↗</span></a><a class="" href="https://github.com/Classiccottrell/linefield" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></div>
+        <figure><a class="zoom" href="assets/img/work/linefield.webp" aria-label="Enlarge image. The linefield gallery with the Wake overlay controls above monochrome line drawings on a black background."><img loading="lazy" class="" src="assets/img/work/linefield.webp" alt="The linefield gallery with the Wake overlay controls above monochrome line drawings on a black background." width="1360" height="1611"></a><figcaption>An earlier release of the gallery, in its default monochrome palette.</figcaption></figure>
+        <div class="read">
+          <p class="stats">36 pieces &nbsp; / &nbsp; 5 export options &nbsp; / &nbsp; 0 dependencies</p>
+          
+    <p>A background is the kind of thing you should own outright. It sits on your site for years, it should not phone home, and when you want it slower or bluer you should be able to open the file and change it.</p><p>Tune a piece with the controls, hit export, and you get a standalone file with your settings baked in. Paste it into any page and it runs.</p>
+    
+    
+    <h2>What it is</h2><p>The same controls work across the collection.</p>
+    
+    <p><strong>Monochrome by default.</strong> Near-white hairlines on near-black, one subject per frame, and room left for your headline. Brightness comes from lines crossing, not from colour. Colour is still one preset away. It isn’t the default any more.</p><p><strong>Framed by one slider.</strong> Scale runs every piece from a small object with room around it to edge to edge across the screen. The defaults sit wherever each piece reads best at full width, not in a thumbnail.</p><p><strong>Test the pixels.</strong> Twice I shipped a control that read its value and changed nothing on screen. A human review passed it both times. Now a script drives every control and compares the rendered frames.</p><p><strong>Five ways out.</strong> A baked HTML file with every shared module inlined, the untouched source, PNG at 2x or 4x, SVG, and a written prompt describing the current settings. The baked file is the point. It has zero external references, so it runs from any folder on any host. For decks and mockups there is also a pack of square stills of every piece, and a catalogue listing each piece’s empty zone and controls.</p><p><strong>Two new materials.</strong> Dune is a ridge of film grain under one low light. Swell is an ocean swell drawn as a halftone screen, where the size of each dot carries the light. Both step outside pure linework, and both still run in plain Canvas 2D.</p><p><strong>Two themed series.</strong> Space is five pieces: a planet’s magnetic tail pinching where it reconnects, a galaxy seen edge-on with its dust lane turning, a stream of stars torn between two galaxies, a cratered planet’s dawn line seen from low orbit, and a dust cloud cut out of a starfield. Old Roads is mythic landscape: signal fires lighting peak to peak along a range, snow streaming off a high pass, and an old road you travel along as it drops behind each rise. No glowing planets, no spirals. Each one started as a throwaway sketch and was only built once it held up at full width and in motion.</p><p><strong>A gallery that will not cook your laptop.</strong> The grid shows stills. Point at a piece or focus it with the keyboard and it runs live. Look away and the animation stops.</p>
+    
+    <h2>What it actually took</h2>
+    <p>Drawing the pieces was the easy half. The hard half was catching the things that look correct on paper. A control whose maths is right but whose effect is smaller than the line it draws. A baked export that silently produced a blank page for two pieces because a new module was never registered for inlining, which two separate reviews reported as passing.</p><p>The worst one was not a bug at all. Five pieces shipped that were each individually fine and collectively looked like one thing, because every review judged a piece against its own intent and never against the others.</p><p>So the checks are scripts now instead of opinions. The build refuses to run when the manifest, the pieces and the README disagree. The control audit fails on anything that reads a value without changing a pixel. And the last gate before shipping is looking at all of them side by side, which is the only one that would have caught the thing a person actually noticed.</p>
+    
+    
+    <h2>Version two</h2>
+    <p>Version one worked and still looked like a demo. Laid out side by side, the problem was colour. Every piece had its own saturated hue, so eighteen pieces read as eighteen different products instead of one collection.</p><p>So version two is monochrome first. Every piece was redrawn as one object: hairlines, one bright point, and a lot of empty space for whatever sits on top of it. A new gate fails the build if a default carries colour or marks too much or too little of the frame.</p><p>Then it went too far the other way. On a wide screen most pieces were an island in the middle of the dark, so Scale became the framing control and the defaults moved up until each piece uses the canvas.</p><p>Later, a galaxy I loved as a still turned out to move like a smudge. Every star faded on its own cycle, and a thousand separate fades average into a boil the eye can’t follow. So now every sketch gets a motion pass and an ink measurement before anyone picks it, because the version you fall for should be the version that can ship.</p><p>There is no target count. A new piece ships when it clears the same gates as the rest.</p>
+    
+    
+    
+          <blockquote>A design system is a mood board until a script can fail it.</blockquote>
+          <p class="stack">Canvas 2D, no dependencies</p>
+          <a class="next" href="#work-forma">Next · Forma →</a>
+        </div>
+      </article>
+    </div></section><section id="work-forma" aria-label="Forma" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-linefield" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>03 / 10</span>
+    <a href="#work-agent-bench" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px cube" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-cube"/></svg><span>3D editor · 2026 · Design and build</span></div>
+        <h1>Forma</h1>
+        <p class="intro">Pick a shape, set the light, export a transparent PNG, or run it live on your own page.</p>
+        <div class="file-data">Live, v1 in review<a class="" href="https://classiccottrell.github.io/forma/editor/" target="_blank" rel="noopener">Open the editor <span aria-hidden="true">↗</span></a><a class="" href="https://github.com/Classiccottrell/forma" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></div>
+        <figure><a class="zoom" href="assets/img/work/forma.webp" aria-label="Enlarge image. Forma editor with a copper torus knot against a dark backdrop and the complete environment picker open, with Midnight selected."><img loading="lazy" class="" src="assets/img/work/forma.webp" alt="Forma editor with a copper torus knot against a dark backdrop and the complete environment picker open, with Midnight selected." width="1360" height="900"></a><figcaption>Forma editor. Shape, material and light in one canvas.</figcaption></figure>
+        <div class="read">
+          <p class="stats">30 shapes &nbsp; / &nbsp; 21 materials &nbsp; / &nbsp; Solid, liquid or gas</p>
+          
+    <p>A 3D shape on a transparent background is a small ask, and it should not need an account.</p><p>Forma is a shape playground that runs in the browser. Pick a shape, give it a material, set the light, and export a transparent PNG. The same composition can also become a live object on any page. Nothing uploads, and nothing needs a server.</p><p>Under the editor is a typed engine that treats shape, material, environment and effect as four separate choices that compose. That is why the same composition can leave as a PNG or as a snippet you paste into a page.</p>
+    
+    
+    <h2>What it is</h2><p>One canvas, four choices, and a way out:</p>
+    
+    <p><strong>Shape, material, environment, effect.</strong> Thirty shapes, twenty-one materials, eleven environments and nine effects, plus presets to start from. A shape can also turn into matter: solid, liquid or gas, pulled apart by the pointer or by the page's scroll.</p><p><strong>Three ways out.</strong> A transparent PNG, a copyable embed that runs live on a page, or a standalone HTML file that opens from disk.</p><p><strong>Quiet controls.</strong> Search filters every picker. H hides the panel. Reset returns to the opening scene. Arrow keys move through the shape grid. On a phone the panel starts collapsed so the shape gets the screen.</p><p><strong>Free, and yours.</strong> MIT licensed, no signup, no server. Self-host it or fork it.</p>
+    
+    <h2>What it actually took</h2>
+    <p>The hard part is invisible. Every time you switch a shape or a material, the engine has to hand the old one back to the GPU. Miss one and the tab slowly eats memory. So the test suite cycles compositions at least fifty times across a stratified sample of 360 shape, material and environment combinations, and checks that nothing is left behind.</p><p>The render loop is the other quiet piece. One frame scheduler drives everything and pauses when the tab is hidden, so a tab you forgot about is not still rendering.</p>
+    
+    
+    <h2>What the rework changed</h2>
+    <p>The first version was a sphere and a dropdown. The rework started with the object: framing that leaves room for dispersed matter, shapes that were inside out or looked alike, and reflections that exist in every environment instead of two. Each phase had a review page before the next one started.</p><p>Then the object got company. Matter lets a solid melt into liquid or gas, driven by a slider, a loop, the pointer, or scroll. Around it sit a soft haze and a field of dust, and the Deep Space backdrop is generated from a seed, so it looks the same on every visit.</p><p>The last stretch was delivery and finish. The embed used to point at a bundle nobody hosted. Now the site serves it, the snippet loads only when it nears the screen, and the export menu carries the view you set. A pass for phones, keyboards and contrast followed, checked with axe-core against the live editor. The homepage and gallery are next, and they are getting their own redesign.</p>
+    
+    
+    
+          
+          <p class="stack">Three.js · runs in the browser, no server</p>
+          <a class="next" href="#work-agent-bench">Next · The Agent Bench →</a>
+        </div>
+      </article>
+    </div></section><section id="work-agent-bench" aria-label="The Agent Bench" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-forma" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>04 / 10</span>
+    <a href="#work-terry-home-lab" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px bot" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-bot"/></svg><span>AI workspace · 2026 · Design and build</span></div>
+        <h1>The Agent Bench</h1>
+        <p class="intro">Agent Workspace Template and Agentic Light: a folder that turns an AI chat tool into an operating environment, and the same bench with the night shift removed.</p>
+        <div class="file-data">Private, with a public light fork<a class="" href="https://github.com/Classiccottrell/Agentic_Light" target="_blank" rel="noopener">Agentic Light source <span aria-hidden="true">↗</span></a></div>
+        <figure><a class="zoom" href="assets/img/work/agentic-light.webp" aria-label="Enlarge image. The Agentic Light status dashboard on a dark page: a health banner reading 59 pass, 2 warn, 0 fail, category chips, and the first three preset cards."><img loading="lazy" class="" src="assets/img/work/agentic-light.webp" alt="The Agentic Light status dashboard on a dark page: a health banner reading 59 pass, 2 warn, 0 fail, category chips, and the first three preset cards." width="1360" height="822"></a><figcaption>Repository health and specialization presets.</figcaption></figure>
+        <div class="read">
+          <p class="stats">7 scoped agents &nbsp; / &nbsp; 6 presets &nbsp; / &nbsp; 4 providers</p>
+          
+    <p>Every new AI project started the same way. Copy the agents folder. Copy the skills. Re-add the MCP servers. Re-explain my whole life to a fresh chat window. The work compounded; the setup never did.</p><p>The tools get smarter every month. The workspace around them stays dumb. What I wanted was closer to a wood shop than a chat: one bench, tools on the wall, sawdust swept up by someone else overnight.</p>
+    
+    
+    <h2>What it is</h2><p>One folder holds the agents, tools and routines I use across projects:</p>
+    
+    <p><strong>An orchestrator and seven scoped agents.</strong> The root agent breaks work down and hands it to a specialist: architect, coder, engineering manager, archivist, curator, plus a creative director for brand and copy and a QA agent that gatekeeps production pull requests. The five core roles ship for all three CLIs; QA runs on Codex and Claude, creative direction on Claude only. Each one owns its lane and nothing else.</p><p><strong>Vault Brain, a second brain in plain Markdown.</strong> Clip a web page in your browser and a background job reads it overnight, files it into a wiki, and cross-links it to everything you already know. Raw notes get the same treatment. Nothing evaporates in chat history.</p><p><strong>Background jobs that keep it honest.</strong> Daily ingest, a Friday close-out that summarizes the week, a Monday job that starts the next one, a health check every four hours, and an hourly sync that keeps new skills stocked on the shelf. When something breaks, the system says so before you notice.</p>
+    
+    <p>The template runs on Codex, Claude Code, or the Gemini CLI, and picks up the GitHub CLI and Playwright when they are installed, so the agents push code and test pages as shell commands instead of burning tokens on plumbing. Built for the Mac first; the agents and the vault run anywhere the CLI does. If you want the same bench without the night shift, that is Agentic Light.</p><h2>The UX thinking</h2>
+    
+    <p><strong>One owner per layer.</strong> Delivery owns the projects, automation owns the schedule, knowledge owns the vault. Nothing falls through the cracks, because every crack has a name on it.</p><p><strong>Boring formats win.</strong> The vault is plain Markdown and the files are the store. If I walk away from every tool in this stack tomorrow, the knowledge walks with me.</p><p><strong>The system reports its own health.</strong> Trust in automation is a UX problem, and visibility is the fix. A status page tells me which job failed while I slept and what to do about it, and the docs ship with a failure-mode playbook: what breaks, why, and the exact prompt to hand a model to fix it.</p>
+    
+    <h2>The light fork: Agentic Light</h2>
+    <p>The Agent Workspace Template runs all night. Daily ingest, a Friday close-out, a health check every four hours. That is the right shape when you live in it. It is the wrong shape when you want to point an agent at one repo for an afternoon.</p><p>Agentic Light is the same bench with the night shift removed. No scheduler, no background service, no retry queue. You start it by hand, one provider runs once in the foreground, and you watch what it does.</p>
+    
+    
+    <h2>What the light fork is</h2><p>A small fork you specialize once, then run by hand:</p>
+    
+    <p><strong>Six roles, cut down to what you need.</strong> It ships as a generic fork with architect, coder, engineering manager, curator, creative director and QA. Run one script and it becomes a specific tool: you pick the roles, the gates, and the skills the router may reach for.</p><p><strong>Six presets to start from.</strong> A web app, a CLI tool, a data pipeline, a design review, a server review and a WCAG audit. Each preset decides which roles switch on, which gates run before a pull request opens, and which skills are on the shelf. The WCAG preset runs Playwright, axe and a VPAT lint.</p><p><strong>Four providers, one run.</strong> Claude, Gemini, Codex or Ollama, in the order you set. If the first choice is missing, the launcher falls back before anything starts. Once a run starts it is never retried, and Ollama will not run a workflow that writes. A fake-binary test suite covers all of it without touching a real provider.</p><p><strong>A second brain that knows the project.</strong> Plain Markdown records with offline full-text search and optional Ollama embeddings. When you ask for it, a context packet gets prepended to the coder’s prompt. The index is disposable and rebuilds from the files, so the Markdown stays the store.</p><p><strong>A dashboard that reads its own config.</strong> A static microsite shows repo health, every preset, and which roles each one switches on. The preset and roster pages are generated from the config files, and it opens straight from a folder, with no server and no build.</p>
+    
+    <h2>The UX thinking, without a night shift</h2>
+    
+    <p><strong>Nothing runs that you did not start.</strong> Every background job is a place for something to fail while you are not looking. Removing the scheduler removes that whole class of surprise.</p><p><strong>Specialize once, commit the result.</strong> Specializing writes three config files: the active roles, the gate list and the selected skills. In a fork you commit them, so the setup lives in the repo, not in anyone’s memory.</p><p><strong>One human gate, and it does not auto-approve.</strong> The gates you picked run first. Then the run stops and waits for a yes at the terminal. Only after that can anything open a pull request.</p>
+    
+    
+    <p>The future of a workspace is not a grand digital mansion you maintain forever. It is a bench that sharpens its own tools and remembers everything you put down on it. The repository is private; this case study shows how I use it.</p>
+    
+    
+    
+          <blockquote>Background automation without a status page is a haunting.</blockquote>
+          <p class="stack">Codex, Claude Code or the Gemini CLI · plain Markdown</p>
+          <a class="next" href="#work-terry-home-lab">Next · Terry: Home AI Lab →</a>
+        </div>
+      </article>
+    </div></section><section id="work-terry-home-lab" aria-label="Terry: Home AI Lab" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-agent-bench" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>05 / 10</span>
+    <a href="#work-ux-skill-repo" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px lab" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-lab"/></svg><span>Home server · 2026 · Design and build</span></div>
+        <h1>Terry: Home AI Lab</h1>
+        <p class="intro">Three retired computers, one private network, and a lab that runs my AI work at home.</p>
+        <div class="file-data">Ongoing<a class="" href="https://classiccottrell.ca/work/terry-home-lab/guide/" target="_blank" rel="noopener">Build-your-own guide <span aria-hidden="true">↗</span></a></div>
+        <figure><a class="zoom" href="assets/img/work/terry-home-lab.webp" aria-label="Enlarge image. The Terry home lab drawn two ways in ink and blue pencil. On the left, one sheet face-on: the server in the middle, a 2015 MacBook, an old iMac and my own computer around it inside a dashed private-network border, and a dashed Mac mini marked planned. On the right, seven numbered sheets taken apart and stacked, from 01 The machine at the bottom to 07 The backups on top."><img loading="lazy" class="" src="assets/img/work/terry-home-lab.webp" alt="The Terry home lab drawn two ways in ink and blue pencil. On the left, one sheet face-on: the server in the middle, a 2015 MacBook, an old iMac and my own computer around it inside a dashed private-network border, and a dashed Mac mini marked planned. On the right, seven numbered sheets taken apart and stacked, from 01 The machine at the bottom to 07 The backups on top." width="1360" height="860"></a><figcaption>The lab taken apart. One sheet face-on, and all seven stacked.</figcaption></figure>
+        <div class="read">
+          <p class="stats">3 machines &nbsp; / &nbsp; 4 services &nbsp; / &nbsp; 7-step guide</p>
+          
+    <p>I had an old Intel MacBook stuck on an operating system that modern tools had stopped supporting. The hardware was fine. The software was the problem.</p><p>Terry is what I did about it. I wiped the Mac, put Ubuntu Server on it, and it became the first node in a small lab on my home network. The other nodes are a 2015 MacBook that runs the language models and an old iMac that handles search and backups. Everything talks over a private network, and none of it is open to the internet.</p>
+    
+    
+    <h2>What it is</h2><p>Three machines, one job each:</p>
+    
+    <p><strong>The server.</strong> An Ubuntu box that hosts my git server, a chat interface for local models, a design tool and a media library. New projects get mirrored to it and launched from a desktop icon.</p><p><strong>The thinking machine.</strong> A 2015 MacBook running local language models and speech-to-text, so a lot of everyday AI work never leaves the house.</p><p><strong>The memory and the backups.</strong> An old iMac that builds document search embeddings and pulls its own dated snapshots of the server every night.</p><p><strong>A repeatable process.</strong> A short skill that mirrors any repo to the lab, decides whether it is a web app or a native app, and launches it the right way. It has run two very different projects without re-inventing a step.</p>
+    
+    <h2>What it actually took</h2>
+    <p>The install was the easy part. The useful part came after, when I wrote down how I deployed things. My second project, a desktop app, failed on its first push because I had cloned it shallow. That fix went into the process the same day.</p><p>The same habit rebuilt my backups after the server’s disk crept up to 71 percent, with 100 GB of it one folder stored three times. The new backups keep dated copies, refuse to run when space is low, and show a warning when I log in if last night failed. One firewall rule is still blocking a second offsite copy, and this page will say so until that is fixed.</p>
+    
+    
+    <h2>Roadmap</h2><p>The lab grows one node at a time. Each step has to work on its own before the next one starts.</p>
+    
+    
+    <p><strong>Server online</strong> <small>Done</small><br>An old Intel Mac running headless Ubuntu Server, with a fixed address, passwordless SSH and a private network.</p><p><strong>Local models</strong> <small>Done</small><br>A 2015 MacBook serving local language models and speech-to-text to the rest of the network.</p><p><strong>Repeatable deploys and backups</strong> <small>In progress</small><br>A mirror-and-launch process proven on two projects, and nightly dated backups. A firewall rule still blocks the second offsite copy.</p><p><strong>Mac mini node</strong> <small>Planned</small><br>Add a Mac mini as the next node, with enough memory to run a larger local model than the lab can today.</p><p><strong>A small agent on each node</strong> <small>Planned</small><br>Give every machine its own small, narrow agent setup with one job, instead of one big assistant that touches everything.</p><p><strong>A bigger local model</strong> <small>Planned</small><br>Bring a stronger model onto the network so more of the daily work stays local, with a fallback model and a self-test so the lab fails safely.</p>
+    <h2>Build your own</h2>
+    <p>I turned the whole process into a step-by-step guide with the prompts I would give an AI assistant at each stage. It works for any old computer that can run Ubuntu Server, and you do not need to be a sysadmin.</p>
+    
+    
+    <a class="" href="https://classiccottrell.ca/work/terry-home-lab/guide/" target="_blank" rel="noopener">Build your own: the step-by-step guide <span aria-hidden="true">↗</span></a>
+          
+          <p class="stack">Ubuntu Server · Docker Compose · a private network</p>
+          <a class="next" href="#work-ux-skill-repo">Next · UX Skill Repo 1.0 →</a>
+        </div>
+      </article>
+    </div></section><section id="work-ux-skill-repo" aria-label="UX Skill Repo 1.0" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-terry-home-lab" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>06 / 10</span>
+    <a href="#work-brutal-ux" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px skills" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-skills"/></svg><span>Design reviews · 2026 · Design and build</span></div>
+        <h1>UX Skill Repo 1.0</h1>
+        <p class="intro">Twelve AI agent skills held to one measurable rulebook, with a loop that keeps testing it against real work.</p>
+        <div class="file-data">Private repo</div>
+        
+        <div class="read">
+          <p class="stats">12 skills &nbsp; / &nbsp; 1 rulebook &nbsp; / &nbsp; 6 rounds</p>
+          
+    <p>Ask a general AI to review your interface and you get a pep talk: make it feel simpler, tighten the hierarchy, smooth out the flow. It sounds like feedback. It changes nothing, because the model has no floor to hold itself to and no way to prove its advice actually works.</p><p>UX Skill Repo is the fix: twelve narrowly scoped AI agent skills (strategists, critics, writers, builders), run by one orchestrator and held to a single measurable standard instead of general-purpose opinion.</p>
+    
+    
+    <h2>What it is</h2><p>One repo, twelve skills, one shared rulebook.</p>
+    
+    <p><strong>A shared vocabulary, not twelve opinions.</strong> Craft rules live once in design-rules.md, cited by ID (R-COL-1, R-BAN-6). UX heuristics live in ux_laws.json, cited by name. No skill restates “use 4.5:1 contrast” in its own words and drifts out of sync.</p><p><strong>Skills grouped by job, not origin.</strong> Plan (ux-governance, ux-strategy), review (ui-expert, ux-black-hat), make (front-end-design, implement-design, canvas-design, brand-steward, ux-writer), and meta (orchestrator, improvement-loop, find-skills) all route through one front door.</p><p><strong>A loop that finds its own bugs.</strong> improvement-loop runs audit, execute, systematize, re-audit, escalate, and won’t advance a round unless the rulebook itself learned something. Six rounds in, it’s caught its own accent color failing contrast as text, a selection state that broke in dark mode, and a fully built page nothing on the site linked to.</p>
+    
+    <p>I run the skills from .agents/skills/ in Claude Code and Cursor. The repository is private; this case study covers the rules and review loop.</p><h2>The UX thinking</h2>
+    
+    <p><strong>Feedback that can’t cite a number isn’t feedback.</strong> Every finding ties to a contrast ratio or a named law, so “improve the hierarchy” becomes a rule ID and a fix, not a vibe.</p><p><strong>The rulebook only grows from evidence.</strong> It started at nine color rules and six interaction rules. It’s grown because rounds kept finding real, unstaged bugs, not because someone guessed a rule might matter someday.</p><p><strong>A clean pass that teaches nothing doesn’t count.</strong> Advancing a round requires two things: no blocking findings left, and the rulebook learned something new. That forces harder test surfaces, like a data-dense ops console built specifically because a static landing page had run out of complexity to break.</p>
+    
+    
+    <p>The easy version of this story stops at “I hardened my own landing page.” The harder one is proving the loop generalizes to something built without the answer already in mind, which is what that harder surface is for.</p>
+    
+    
+    
+          <blockquote>A design review that can’t cite a number is an opinion with a calendar invite.</blockquote>
+          <p class="stack">Agent skills for Claude Code and Cursor</p>
+          <a class="next" href="#work-brutal-ux">Next · Brutal UX →</a>
+        </div>
+      </article>
+    </div></section><section id="work-brutal-ux" aria-label="Brutal UX" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-ux-skill-repo" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>07 / 10</span>
+    <a href="#work-design-system" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px brutal" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-brutal"/></svg><span>Interface experiment · 2026 · Design and build</span></div>
+        <h1>Brutal UX</h1>
+        <p class="intro">A design system that removes every soft-UI hierarchy cue at once, and defends the trade in writing.</p>
+        <div class="file-data">Live<a class="" href="https://classiccottrell.github.io/Brutal-UX/" target="_blank" rel="noopener">Live system <span aria-hidden="true">↗</span></a><a class="" href="https://github.com/Classiccottrell/Brutal-UX" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></div>
+        
+        <div class="read">
+          <p class="stats">0 radius &nbsp; / &nbsp; 0 shadows &nbsp; / &nbsp; 0 ms easing</p>
+          
+    <p>Most redesigns dial decoration down a little: a smaller shadow, a tighter radius, one fewer gradient. Brutal UX asks a blunter question: what’s actually load-bearing if you remove all of it at once? No rounded corners. No shadows. No gradients. No easing. No custom font.</p><p>The bet is that hierarchy doesn’t disappear when you strip the decoration. It just moves, from the channel your eye scans automatically to the one you have to read.</p>
+    
+    
+    <h2>What it is</h2><p>One enforcement layer, applied globally and irreversibly:</p>
+    
+    <p><strong>Every soft-UI cue removed at once, not dialed down.</strong> Zero border-radius, zero box-shadow, zero transition duration, system monospace only, all forced with <code>!important</code> at the root so no component can quietly opt back in.</p><p><strong>Hierarchy still exists. It just moved.</strong> A five-step type scale (48/32/24/16/13px) and 2-3px black borders carry the entire structure that shadow and rounding used to carry.</p><p><strong>Color is rationed like a budget, not a palette.</strong> Red for alerts, green for live data, blue for raw hyperlinks. Never decoration, never the only signal that a state changed.</p>
+    
+    <h2>The UX thinking</h2>
+    
+    <p><strong>Removing polish doesn’t remove hierarchy, it relocates it.</strong> From the pre-attentive visual channel to the semantic one. The system’s own validation pass names the trade directly: novices pay a visual-search penalty, experts get near-zero-friction spatial memory.</p><p><strong>Instant feedback is a decision, not a missing feature.</strong> Every transition and animation duration is zeroed globally. State changes land in the same frame instead of easing into existence: an anvil dropping, not a soft landing.</p><p><strong>A brutal system still has to pass accessibility, or it’s just ugly.</strong> The manifesto ships its own amendments: a loud, instant focus ring, uppercase capped at short labels only, and color always paired with text so it’s never the sole carrier of meaning.</p>
+    
+    
+    <p>Most design systems soften over time. This one is the control group. Building the extreme version first makes it obvious which comfort you’re actually buying when you add rounding, shadow, or motion back in.</p>
+    
+    
+    
+          <blockquote>Decoration is where hierarchy goes to hide.</blockquote>
+          <p class="stack">One CSS enforcement layer</p>
+          <a class="next" href="#work-design-system">Next · Classic Cottrell Design System →</a>
+        </div>
+      </article>
+    </div></section><section id="work-design-system" aria-label="Classic Cottrell Design System" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-brutal-ux" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>08 / 10</span>
+    <a href="#work-classiccottrell-cli" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px system" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-system"/></svg><span>UI components · 2026 · Design and build</span></div>
+        <h1>Classic Cottrell Design System</h1>
+        <p class="intro">A token-driven, multi-theme design system pairing a warm editorial canvas with reusable React primitives.</p>
+        <div class="file-data">Live<a class="" href="https://design.classiccottrell.ca/" target="_blank" rel="noopener">Live system <span aria-hidden="true">↗</span></a><a class="" href="https://github.com/Classiccottrell/ClassicCottrell_design-system" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a></div>
+        
+        <div class="read">
+          <p class="stats">1 token layer &nbsp; / &nbsp; 2 themes</p>
+          
+    <p>Every new interface started as a fresh set of decisions: which green, which radius, which type pairing, made again from scratch each time and drifting a little further from the last one. Re-theming meant hunting down hardcoded values across a dozen components.</p><p>The Classic Cottrell Design System replaces that with one set of CSS custom properties for color, type, and spacing, and a library of primitives built on top of them, so re-theming is a values-only edit instead of a rewrite.</p>
+    
+    
+    <h2>What it is</h2><p>One token layer, one component library, one showcase that proves both:</p>
+    
+    <p><strong>A warm, editorial baseline.</strong> A cream canvas, a single forest-green accent, and a Rosarivo serif paired with a Red Hat Display sans, defined once as CSS variables in globals.css and mapped to light and dark themes.</p><p><strong>Primitives, not one-off pages.</strong> Button, Card, Input, Badge, and the rest live in components/ui/, built with React 19 and Base UI primitives, so every demo page (landing, form, about, gallery) assembles entirely from the same reusable set.</p><p><strong>The showcase is the documentation.</strong> The home page renders the tokens, type, and components live, so it stays in step with the code instead of drifting the way a static style guide does.</p>
+    
+    
+          
+          <p class="stack">CSS custom properties · React 19 · Base UI</p>
+          <a class="next" href="#work-classiccottrell-cli">Next · ClassicCottrell CLI →</a>
+        </div>
+      </article>
+    </div></section><section id="work-classiccottrell-cli" aria-label="ClassicCottrell CLI" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-design-system" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>09 / 10</span>
+    <a href="#work-creative-services" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px cli" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-cli"/></svg><span>Terminal tools · 2026 · Design and build</span></div>
+        <h1>ClassicCottrell CLI</h1>
+        <p class="intro">A reusable CLI framework so every new tool starts branded, not blank.</p>
+        <div class="file-data">Private repo</div>
+        <figure><a class="zoom" href="assets/img/work/photo-curator-cli.webp" aria-label="Enlarge image. Product box for the Photo Curation Skill v1: a white box with a black spine, a green aperture logo, a large orange v1 with an AI-powered badge, and the line Photo Curation Skill, Provider-Neutral Real Estate Photo Selection."><img loading="lazy" class="" src="assets/img/work/photo-curator-cli.webp" alt="Product box for the Photo Curation Skill v1: a white box with a black spine, a green aperture logo, a large orange v1 with an AI-powered badge, and the line Photo Curation Skill, Provider-Neutral Real Estate Photo Selection." width="1600" height="872"></a><figcaption>Photo Curator CLI, the first shipped product on the framework.</figcaption></figure>
+        <div class="read">
+          <p class="stats">3 bundled apps &nbsp; / &nbsp; 1 shipped product</p>
+          
+    <p>Every new internal tool started the same way: a blank argparse script, a copy-pasted color function, a welcome message written once and never touched again. The branding lived in whichever script wrote it last.</p><p>ClassicCottrell CLI is the fix: subclass a Brand, register a few commands, and every tool that ships gets the same welcome page, the same terminal styling, and the same fallback behavior for free.</p>
+    
+    
+    <h2>What it is</h2><p>One framework, three fields to brand it:</p>
+    
+    <p><strong>Brand once, in three fields.</strong> Subclass Brand with a name, tagline, and hex accent, and every command inherits a welcome page, an ASCII-rendered logo, and a branded first-run splash. No copy-paste between projects.</p><p><strong>Terminal color that actually degrades.</strong> The success/warning/error/info helpers detect truecolor, 256-color, or 16-color terminals automatically, fall back to plain text under NO_COLOR or a pipe, and never assume a capability that isn’t there.</p><p><strong>Three bundled apps prove the framework holds up.</strong> ccasset (responsive image variants and blurhash), ccsync (frontmatter validation and content indexing), and cctokens (CSS custom-property extraction) each ship in roughly 80 to 145 lines because the framework carries the shared parts.</p>
+    
+    <h2>The UX thinking</h2>
+    
+    <p><strong>A first run should look considered, not empty.</strong> Every tool built on the framework gets the same branded welcome page and splash banner by default, so “we didn’t have time for onboarding” stops being the default outcome.</p><p><strong>Degrade honestly instead of assuming a terminal.</strong> Color support is detected, not assumed, so the same command reads correctly whether it’s a modern terminal, an old one, or a log file redirected to disk.</p><p><strong>White-labeling should never require a fork.</strong> Every brand token overrides through an env var prefix at runtime, so the same framework ships five differently branded tools without five copies of the code.</p>
+    
+    <h2>Photo Curator CLI: a real product on the framework</h2><p>The framework needed proof it could carry a shipped product as well as internal tools. Photo Curator CLI is that proof:</p>
+    
+    <p><strong>Automated shortlisting, not manual triage.</strong> Point it at a shoot folder and it scores every frame and ranks a keep/reject shortlist, so the first pass is done before you’d have finished scrubbing through the near-duplicates by eye.</p><p><strong>Thresholds you set, not a black box.</strong> Keep/reject cutoffs are configurable, so you decide how strict the pass is.</p><p><strong>Built on the same branded shell as everything else.</strong> It ships as a command-line tool on ClassicCottrell CLI, so it inherits the same welcome page, terminal styling, and fallback behavior as ccasset, ccsync, and cctokens for free.</p>
+    
+    
+    <p>The first tool built on a framework proves little; the fifth is the real test. Three internal apps and one shipped product in, the pattern’s held: brand a class, register a command, ship.</p>
+    
+    
+    
+          
+          <p class="stack">Python</p>
+          <a class="next" href="#work-creative-services">Next · Creative services →</a>
+        </div>
+      </article>
+    </div></section><section id="work-creative-services" aria-label="Creative services" tabindex="-1" class="view computer document"><div class="window">
+      <div class="filebar"><a href="#work"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>All work</a><nav class="pager" aria-label="projects">
+    <a href="#work-classiccottrell-cli" rel="prev" aria-label="Previous project" title="Previous project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>10 / 10</span>
+    <a href="#work-vpat-vault" rel="next" aria-label="Next project" title="Next project"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <article>
+        <div class="file-meta"><svg class="px camera" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-camera"/></svg><span>Campaigns · 2011–2017 · Lead design, then UI/UX lead</span></div>
+        <h1>Creative services</h1>
+        <p class="intro">From 2011 to 2017 I designed cross-channel campaigns at Tagga: for adidas with the NBA, the NCAA and MLS, for E.D. Smith, and for brands like Kicking Horse Coffee and Lindt. Then I led the UI of the customer data platform they all fed.</p>
+        <div class="file-data">Shipped</div>
+        <figure><a class="zoom" href="assets/img/work/creative-services.webp" aria-label="Enlarge image. A grid of nine campaign graphics. Top row: an adidas and UCLA stadium video board that reads Win a VIP game experience, March to March, text ucla to 47170 to enter; an NBA Store banner with three swingman jerseys and the headline How Swingman are you?; a Mississippi State graphic that reads Win Bulldogs home game gear. Middle row: three MLS graphics offering a VIP game experience, for the LA Galaxy, Seattle Sounders FC and the Philadelphia Union, each with a player. Bottom row: E.D. Smith’s #SummerFun key visual of a girl in sunglasses, a Pack a Lunch with Triple Fruits graphic offering cash prizes, and a Kicking Horse Coffee graphic offering a year of free ground coffee."><img loading="lazy" class="" src="assets/img/work/creative-services.webp" alt="A grid of nine campaign graphics. Top row: an adidas and UCLA stadium video board that reads Win a VIP game experience, March to March, text ucla to 47170 to enter; an NBA Store banner with three swingman jerseys and the headline How Swingman are you?; a Mississippi State graphic that reads Win Bulldogs home game gear. Middle row: three MLS graphics offering a VIP game experience, for the LA Galaxy, Seattle Sounders FC and the Philadelphia Union, each with a player. Bottom row: E.D. Smith’s #SummerFun key visual of a girl in sunglasses, a Pack a Lunch with Triple Fruits graphic offering cash prizes, and a Kicking Horse Coffee graphic offering a year of free ground coffee." width="1360" height="726"></a><figcaption>Campaign work for adidas with the NCAA, the NBA and MLS, for E.D. Smith and for Kicking Horse Coffee.</figcaption></figure>
+        <div class="read">
+          <p class="stats">6 years &nbsp; / &nbsp; 14 E.D. Smith campaigns &nbsp; / &nbsp; 2 MLS seasons</p>
+          
+    <p>Tagga was a small team running cross-channel campaigns for national and international brands. Past adidas and E.D. Smith, the list ran from Kicking Horse Coffee, Lindt and Sun-Maid to Gordmans, Vita Foods and Banamex.</p><p>Under the creative, every campaign had the same job: turn someone in a store, a stadium or a feed into a profile the brand could use. In my last two years I moved onto the platform that did that, as its UI/UX lead.</p>
+    
+    
+    <h2>The campaigns</h2><p>The biggest of them:</p>
+    <figure><a class="zoom" href="assets/img/work/creative-services-print.webp" aria-label="Enlarge image. Three MLS posters for stores, side by side, for Sporting Kansas City, Seattle Sounders FC and the Philadelphia Union. Each shows a player above the line Win a VIP game experience, a QR code, a keyword to text to 82442, and the prizes: weekly ticket giveaways and a grand prize of game tickets, a gift card, pre-game field access and a post-game meet and greet."><img loading="lazy" class="" src="assets/img/work/creative-services-print.webp" alt="Three MLS posters for stores, side by side, for Sporting Kansas City, Seattle Sounders FC and the Philadelphia Union. Each shows a player above the line Win a VIP game experience, a QR code, a keyword to text to 82442, and the prizes: weekly ticket giveaways and a grand prize of game tickets, a gift card, pre-game field access and a post-game meet and greet." width="1100" height="601"></a><figcaption>In store for MLS: a stanchion card, a four-way banner and an H-frame panel, each with its own keyword and QR code.</figcaption></figure>
+    <p><strong>adidas: engaged fans.</strong> adidas wanted to find the people who bought team gear and talked about it, and group them with their teams, online and off. Retailers and teams promoted photo and video contests on their own social channels, with VIP experiences, weekly ticket giveaways and signed merchandise as prizes.</p><p><strong>#NBASwingman.</strong> To find the real market for the swingman jersey, fans filmed <em>How Swingman are you?</em> videos and posted them on Instagram or Vine with the campaign hashtag. The prize was two tickets to the NBA Finals.</p><p><strong>NCAA football and basketball.</strong> Event campaigns. I designed for jumbotrons and stadium video boards that asked fans to text a keyword to a short code. The reply was a link to a mobile entry page.</p><p><strong>MLS.</strong> To help MLS compete with the bigger U.S. leagues, adidas wanted to know who its fans were. Over two seasons we ran in-store signings and displays, social posts and photo-contest sites for VIP game experiences.</p><p><strong>E.D. Smith: TasteCreator.</strong> The Canadian brand, then 133 years old, had an out-of-date website and no social presence. Over three years we built TasteCreator, an online community that became the new face of the brand, with new social channels, a new website and 14 seasonal campaigns aimed at a younger audience.</p>
+    
+    <h2>How a campaign worked</h2>
+    <figure><a class="zoom" href="assets/img/work/creative-services-flow.webp" aria-label="Enlarge image. A wireframe flow. Online channels (social media, desktop, web and email banners, Google) and in-store channels (in-store stands and in-stadium screens, with SMS and QR codes) all point to one responsive landing page with an entry form. It leads to a thank-you page with a coupon code, then to a store locator and a social takeover page, with Facebook and Twitter share links looping back to the form."><img loading="lazy" class="" src="assets/img/work/creative-services-flow.webp" alt="A wireframe flow. Online channels (social media, desktop, web and email banners, Google) and in-store channels (in-store stands and in-stadium screens, with SMS and QR codes) all point to one responsive landing page with an entry form. It leads to a thank-you page with a coupon code, then to a store locator and a social takeover page, with Facebook and Twitter share links looping back to the form." width="900" height="517"></a><figcaption>The campaign flow: every channel, online or in store, led to one entry form, then a coupon, a store locator or exclusive content.</figcaption></figure><p>Every campaign ran on one flow. Each channel had its own URL, keyword or hashtag, from a store stand or a stadium screen to a tweet or an email banner. They all led to one responsive landing page and one entry form, often with social sign-in to make entering easier.</p><p>Entering always paid something back: exclusive content, a coupon or a store locator. Then the platform mapped and grouped the people behind the entries into profiles the brand could use.</p><p>We also made the content calendars and collateral that teams, players and retailers used to keep each campaign going.</p>
+    
+    
+    <h2>The platform</h2>
+    <figure><a class="zoom" href="assets/img/work/creative-services-sketches.webp" aria-label="Enlarge image. Pencil sketches of interface layouts and a flow diagram on sheets of paper, on a desk in front of a laptop, with a purple ruler, markers and pencils."><img loading="lazy" class="" src="assets/img/work/creative-services-sketches.webp" alt="Pencil sketches of interface layouts and a flow diagram on sheets of paper, on a desk in front of a laptop, with a purple ruler, markers and pencils." width="1100" height="750"></a><figcaption>Paper first, before anything went on screen.</figcaption></figure><p>All those entries fed Tagga’s own software. When I started it was a white-label SMS and mobile-site platform. It grew into a cross-channel campaign reporting tool, then a customer data platform that turned raw data from campaigns, APIs, file uploads and point-of-sale systems into customer profiles.</p><p>As UI/UX lead I worked with the product designer and the CTO. I started on paper, sketching layouts and motion from the user stories, and took the sketches to the front-end developer before the whole team reviewed them. When we disagreed on a flow, I built each version, sometimes as a video, so everyone could see it work before we chose. The last step was a working prototype in Adobe XD for the front-end developer.</p>
+    
+    
+    <h2>The segment page</h2>
+    <figure><a class="zoom" href="assets/img/work/creative-services-segments.webp" aria-label="Enlarge image. Two versions of the My Segments page. The first is a single list of three segments with profile counts and who created them. The final one adds a sidebar of segment folders on the left and a Segment Info panel on the right with the profile count, export and edit buttons, and collapsible sections for rules, snapshots and exports."><img loading="lazy" class="" src="assets/img/work/creative-services-segments.webp" alt="Two versions of the My Segments page. The first is a single list of three segments with profile counts and who created them. The final one adds a sidebar of segment folders on the left and a Segment Info panel on the right with the profile count, export and edit buttons, and collapsible sections for rules, snapshots and exports." width="1100" height="1143"></a><figcaption>The segment page, first and final: one long list, then folders in a sidebar and a summary panel.</figcaption></figure><p>The segment page holds the groups of customers a brand cares about, like people who abandon their carts. It had to bend with the roadmap as the company grew and clients asked for more.</p><p>My first version was one long list. That broke when bigger clients had hundreds of segments. I tried two fixes: the page split between the list and segment groups, and folders in a sidebar the client could sort segments into. The sidebar won.</p><p>Later the detail panel’s tabs were hard to read, and information disappeared as you switched between them. I replaced the tabs with an accordion and kept a summary at the top that stays put, whichever section is open.</p>
+    
+    
+    <h2>What it actually took</h2>
+    <p>A small team doing everything. On most campaigns I was lead designer, front-end developer, UX and QA at once: the key visuals, the in-store print, the social posts, the responsive entry site, and the testing before it went live.</p><p>Over three years of E.D. Smith campaigns the team went from five people to two, which put the client relationship and the creative in my hands. For the Triple Fruits back-to-school campaign I worked with the recipe photography team on the key photo, directing how the items were laid out.</p><p>Before Tagga I spent ten years in print, making signs and running large-format printers and presses.</p>
+    
+    
+    
+          
+          <p class="stack">Campaign sites · Social · In-store print · SMS</p>
+          <a class="next" href="#work-vpat-vault">Next · VPAT Vault →</a>
+        </div>
+      </article>
+    </div></section>
+<section id="writing" aria-label="Writing" tabindex="-1" class="view typewriter"><div class="sheet archive">
+  <div class="folio"><svg class="px star" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-star"/></svg> Substack <a class="" href="https://classiccottrell.substack.com/subscribe" target="_blank" rel="noopener">Subscribe <span aria-hidden="true">↗</span></a></div>
+  <h1>Writing</h1>
+  <nav class="index" aria-label="Essays"><a href="#i-dont-start-with-a-blank-canvas"><img src="assets/img/writing/i-dont-start-with-a-blank-canvas.webp" loading="lazy" alt=""><span>I Don't Start with a Blank Canvas Anymore</span><time datetime="2026-11-24">24 Nov 2026</time></a><a href="#my-portfolio-has-a-boss-fight-now"><img src="assets/img/arcade-guide/hero-and-pickup.png" loading="lazy" alt=""><span>My portfolio has a boss fight now</span><time datetime="2026-11-11">11 Nov 2026</time></a><a href="#emerging-agentic-workflows-in-enterprise"><img src="assets/img/writing/emerging-agentic-workflows-in-enterprise.webp" loading="lazy" alt=""><span>Emerging Agentic Workflows in Enterprise Software</span><time datetime="2026-11-09">09 Nov 2026</time></a><a href="#self-hosting-and-homelab-field-notes"><img src="assets/img/writing/self-hosting-and-homelab-field-notes.webp" loading="lazy" alt=""><span>Self-Hosting &amp; Homelab Field Notes</span><time datetime="2026-10-11">11 Oct 2026</time></a><a href="#the-last-20"><img src="assets/img/writing/the-last-20.webp" loading="lazy" alt=""><span>The Last 20%</span><time datetime="2026-09-24">24 Sept 2026</time></a><a href="#a-final-love-letter-to-my-dying-ai"><img src="assets/img/writing/a-final-love-letter-to-my-dying-ai.webp" loading="lazy" alt=""><span>A Final Love Letter to My Dying AI</span><time datetime="2026-08-18">18 Aug 2026</time></a><a href="#built-to-break-a-lifelong-education"><img src="assets/img/writing/built-to-break-a-lifelong-education.webp" loading="lazy" alt=""><span>Built to Break: A Lifelong Education</span><time datetime="2026-07-01">01 Jul 2026</time></a><a href="#the-disposable-architecture-of-tomorrow"><img src="assets/img/writing/the-disposable-architecture-of-tomorrow.webp" loading="lazy" alt=""><span>The Disposable Architecture of Tomorrow</span><time datetime="2026-06-18">18 Jun 2026</time></a></nav>
+</div></section>
+<section id="i-dont-start-with-a-blank-canvas" aria-label="I Don't Start with a Blank Canvas Anymore" tabindex="-1" class="view typewriter"><article class="sheet letter">
+    <div class="filebar"><a href="#writing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Writing</a><nav class="pager" aria-label="essays">
+    <a href="#the-disposable-architecture-of-tomorrow" rel="prev" aria-label="Previous essay" title="Previous essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>01 / 08</span>
+    <a href="#my-portfolio-has-a-boss-fight-now" rel="next" aria-label="Next essay" title="Next essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+    <div class="copy">
+      <time datetime="2026-11-24">24 Nov 2026</time>
+      <h1>I Don't Start with a Blank Canvas Anymore</h1>
+      <img src="assets/img/writing/i-dont-start-with-a-blank-canvas.webp" alt="" loading="lazy">
+      <p>I sketch half a rectangle, take a photo with my phone and hand it to Claude. By the time I open Figma, there’s already something on the page I can disagree with.</p>
+      <a class="read-on" href="https://classiccottrell.substack.com/p/i-dont-start-with-a-blank-canvas" target="_blank" rel="noopener">Read on Substack <span aria-hidden="true">↗</span></a>
+      
+    </div>
+  </article></section><section id="my-portfolio-has-a-boss-fight-now" aria-label="My portfolio has a boss fight now" tabindex="-1" class="view typewriter"><article class="sheet letter">
+    <div class="filebar"><a href="#writing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Writing</a><nav class="pager" aria-label="essays">
+    <a href="#i-dont-start-with-a-blank-canvas" rel="prev" aria-label="Previous essay" title="Previous essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>02 / 08</span>
+    <a href="#emerging-agentic-workflows-in-enterprise" rel="next" aria-label="Next essay" title="Next essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+    <div class="copy">
+      <time datetime="2026-11-11">11 Nov 2026</time>
+      <h1>My portfolio has a boss fight now</h1>
+      <img src="assets/img/arcade-guide/hero-and-pickup.png" alt="" loading="lazy">
+      <p>“Make the logo bigger” walks onto a bridge at sunset. You’re in a yellow jacket. You can finally do something about it.</p>
+      <a class="read-on" href="https://classiccottrell.substack.com/p/my-portfolio-has-a-boss-fight-now" target="_blank" rel="noopener">Read on Substack <span aria-hidden="true">↗</span></a>
+      <a class="related" href="#arcade">The arcade →</a>
+    </div>
+  </article></section><section id="emerging-agentic-workflows-in-enterprise" aria-label="Emerging Agentic Workflows in Enterprise Software" tabindex="-1" class="view typewriter"><article class="sheet letter">
+    <div class="filebar"><a href="#writing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Writing</a><nav class="pager" aria-label="essays">
+    <a href="#my-portfolio-has-a-boss-fight-now" rel="prev" aria-label="Previous essay" title="Previous essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>03 / 08</span>
+    <a href="#self-hosting-and-homelab-field-notes" rel="next" aria-label="Next essay" title="Next essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+    <div class="copy">
+      <time datetime="2026-11-09">09 Nov 2026</time>
+      <h1>Emerging Agentic Workflows in Enterprise Software</h1>
+      <img src="assets/img/writing/emerging-agentic-workflows-in-enterprise.webp" alt="" loading="lazy">
+      <p>Who gets to change the design system? Who checks the work? I put two of my agent setups side by side, including the bits you can take home and run.</p>
+      <a class="read-on" href="https://classiccottrell.substack.com/p/emerging-agentic-workflows-in-enterprise" target="_blank" rel="noopener">Read on Substack <span aria-hidden="true">↗</span></a>
+      
+    </div>
+  </article></section><section id="self-hosting-and-homelab-field-notes" aria-label="Self-Hosting &amp; Homelab Field Notes" tabindex="-1" class="view typewriter"><article class="sheet letter">
+    <div class="filebar"><a href="#writing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Writing</a><nav class="pager" aria-label="essays">
+    <a href="#emerging-agentic-workflows-in-enterprise" rel="prev" aria-label="Previous essay" title="Previous essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>04 / 08</span>
+    <a href="#the-last-20" rel="next" aria-label="Next essay" title="Next essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+    <div class="copy">
+      <time datetime="2026-10-11">11 Oct 2026</time>
+      <h1>Self-Hosting &amp; Homelab Field Notes</h1>
+      <img src="assets/img/writing/self-hosting-and-homelab-field-notes.webp" alt="" loading="lazy">
+      <p>The MacBook in my closet was stuck on Catalina. The hardware was fine. Here’s what it took to get it running Ubuntu with the lid shut.</p>
+      <a class="read-on" href="https://classiccottrell.substack.com/p/self-hosting-and-homelab-field-notes" target="_blank" rel="noopener">Read on Substack <span aria-hidden="true">↗</span></a>
+      <a class="related" href="#work-terry-home-lab">The lab →</a>
+    </div>
+  </article></section><section id="the-last-20" aria-label="The Last 20%" tabindex="-1" class="view typewriter"><article class="sheet letter">
+    <div class="filebar"><a href="#writing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Writing</a><nav class="pager" aria-label="essays">
+    <a href="#self-hosting-and-homelab-field-notes" rel="prev" aria-label="Previous essay" title="Previous essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>05 / 08</span>
+    <a href="#a-final-love-letter-to-my-dying-ai" rel="next" aria-label="Next essay" title="Next essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+    <div class="copy">
+      <time datetime="2026-09-24">24 Sept 2026</time>
+      <h1>The Last 20%</h1>
+      <img src="assets/img/writing/the-last-20.webp" alt="" loading="lazy">
+      <p>On a press check I could circle the problem in red. Try describing that same correction to an AI in a chat box.</p>
+      <a class="read-on" href="https://classiccottrell.substack.com/p/the-last-20" target="_blank" rel="noopener">Read on Substack <span aria-hidden="true">↗</span></a>
+      
+    </div>
+  </article></section><section id="a-final-love-letter-to-my-dying-ai" aria-label="A Final Love Letter to My Dying AI" tabindex="-1" class="view typewriter"><article class="sheet letter">
+    <div class="filebar"><a href="#writing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Writing</a><nav class="pager" aria-label="essays">
+    <a href="#the-last-20" rel="prev" aria-label="Previous essay" title="Previous essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>06 / 08</span>
+    <a href="#built-to-break-a-lifelong-education" rel="next" aria-label="Next essay" title="Next essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+    <div class="copy">
+      <time datetime="2026-08-18">18 Aug 2026</time>
+      <h1>A Final Love Letter to My Dying AI</h1>
+      <img src="assets/img/writing/a-final-love-letter-to-my-dying-ai.webp" alt="" loading="lazy">
+      <p>I had less than 5% of my weekly limit left. I gave GPT a pep talk and a Mark Twain quote. It gave me a paywall.</p>
+      <a class="read-on" href="https://classiccottrell.substack.com/p/a-final-love-letter-to-my-dying-ai" target="_blank" rel="noopener">Read on Substack <span aria-hidden="true">↗</span></a>
+      
+    </div>
+  </article></section><section id="built-to-break-a-lifelong-education" aria-label="Built to Break: A Lifelong Education" tabindex="-1" class="view typewriter"><article class="sheet letter">
+    <div class="filebar"><a href="#writing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Writing</a><nav class="pager" aria-label="essays">
+    <a href="#a-final-love-letter-to-my-dying-ai" rel="prev" aria-label="Previous essay" title="Previous essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>07 / 08</span>
+    <a href="#the-disposable-architecture-of-tomorrow" rel="next" aria-label="Next essay" title="Next essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+    <div class="copy">
+      <time datetime="2026-07-01">01 Jul 2026</time>
+      <h1>Built to Break: A Lifelong Education</h1>
+      <img src="assets/img/writing/built-to-break-a-lifelong-education.webp" alt="" loading="lazy">
+      <p>Bikes, hockey gear, rollerblades. My parents thought I was hard on my stuff. I thought it should hold up. I still test interfaces that way.</p>
+      <a class="read-on" href="https://classiccottrell.substack.com/p/built-to-break-a-lifelong-education" target="_blank" rel="noopener">Read on Substack <span aria-hidden="true">↗</span></a>
+      
+    </div>
+  </article></section><section id="the-disposable-architecture-of-tomorrow" aria-label="The Disposable Architecture of Tomorrow" tabindex="-1" class="view typewriter"><article class="sheet letter">
+    <div class="filebar"><a href="#writing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg>Writing</a><nav class="pager" aria-label="essays">
+    <a href="#built-to-break-a-lifelong-education" rel="prev" aria-label="Previous essay" title="Previous essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>08 / 08</span>
+    <a href="#i-dont-start-with-a-blank-canvas" rel="next" aria-label="Next essay" title="Next essay"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+    <div class="copy">
+      <time datetime="2026-06-18">18 Jun 2026</time>
+      <h1>The Disposable Architecture of Tomorrow</h1>
+      <img src="assets/img/writing/the-disposable-architecture-of-tomorrow.webp" alt="" loading="lazy">
+      <p>I was taping up moving boxes when the roll ran out. Pop it out, drop a new one in. I wish more software worked like that.</p>
+      <a class="read-on" href="https://classiccottrell.substack.com/p/the-disposable-architecture-of-tomorrow" target="_blank" rel="noopener">Read on Substack <span aria-hidden="true">↗</span></a>
+      
+    </div>
+  </article></section>
+<section id="drawings" aria-label="Travis Bickle" tabindex="-1" class="view sketch"><article class="book">
+    <div class="leaf">
+      <div class="filebar"><b>Sketchbook</b><nav class="pager" aria-label="drawings">
+    <a href="#sketch-4" rel="prev" aria-label="Previous drawing" title="Previous drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>01 / 05</span>
+    <a href="#kurtz" rel="next" aria-label="Next drawing" title="Next drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <div class="ink-note">
+        <h1>Travis Bickle</h1>
+        <p><em>Taxi Driver</em>, 1976<br>Robert De Niro · Directed by Martin Scorsese</p><q>You talkin’ to me?</q>
+      </div>
+      <nav class="thumbs" aria-label="All drawings"><a href="#drawings" aria-current="page"><img src="assets/img/drawings/travis.webp" alt="Travis Bickle" loading="lazy"></a><a href="#kurtz"><img src="assets/img/drawings/kurtz.webp" alt="Colonel Kurtz" loading="lazy"></a><a href="#coach"><img src="assets/img/drawings/coach.webp" alt="Coach" loading="lazy"></a><a href="#sketch-3"><img src="assets/img/sketchbook/face.webp" alt="A face, mostly hair." loading="lazy"></a><a href="#sketch-4"><img src="assets/img/sketchbook/figure.webp" alt="Hunched over a laptop." loading="lazy"></a></nav>
+    </div>
+    <figure><a class="zoom" href="assets/img/drawings/travis.webp" aria-label="Enlarge image. Ink drawing of Travis Bickle from Taxi Driver in profile, with a mohawk and an army jacket, in solid black on white."><img loading="lazy" class="" src="assets/img/drawings/travis.webp" alt="Ink drawing of Travis Bickle from Taxi Driver in profile, with a mohawk and an army jacket, in solid black on white." width="1100" height="1206"></a></figure>
+  </article></section><section id="kurtz" aria-label="Colonel Kurtz" tabindex="-1" class="view sketch"><article class="book">
+    <div class="leaf">
+      <div class="filebar"><b>Sketchbook</b><nav class="pager" aria-label="drawings">
+    <a href="#drawings" rel="prev" aria-label="Previous drawing" title="Previous drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>02 / 05</span>
+    <a href="#coach" rel="next" aria-label="Next drawing" title="Next drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <div class="ink-note">
+        <h1>Colonel Kurtz</h1>
+        <p><em>Apocalypse Now</em>, 1979<br>Marlon Brando · Directed by Francis Ford Coppola</p><q>I’ve seen horrors. Horrors that you have seen. But you have no right to call me a murderer, you have a right to kill me.</q>
+      </div>
+      <nav class="thumbs" aria-label="All drawings"><a href="#drawings"><img src="assets/img/drawings/travis.webp" alt="Travis Bickle" loading="lazy"></a><a href="#kurtz" aria-current="page"><img src="assets/img/drawings/kurtz.webp" alt="Colonel Kurtz" loading="lazy"></a><a href="#coach"><img src="assets/img/drawings/coach.webp" alt="Coach" loading="lazy"></a><a href="#sketch-3"><img src="assets/img/sketchbook/face.webp" alt="A face, mostly hair." loading="lazy"></a><a href="#sketch-4"><img src="assets/img/sketchbook/figure.webp" alt="Hunched over a laptop." loading="lazy"></a></nav>
+    </div>
+    <figure><a class="zoom" href="assets/img/drawings/kurtz.webp" aria-label="Enlarge image. Ink drawing of Colonel Kurtz from Apocalypse Now, white on black: a shaved head with the eyes lost in shadow, and dog tags on a chain at his collar."><img loading="lazy" class="" src="assets/img/drawings/kurtz.webp" alt="Ink drawing of Colonel Kurtz from Apocalypse Now, white on black: a shaved head with the eyes lost in shadow, and dog tags on a chain at his collar." width="1100" height="1040"></a></figure>
+  </article></section><section id="coach" aria-label="Coach" tabindex="-1" class="view sketch"><article class="book">
+    <div class="leaf">
+      <div class="filebar"><b>Sketchbook</b><nav class="pager" aria-label="drawings">
+    <a href="#kurtz" rel="prev" aria-label="Previous drawing" title="Previous drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>03 / 05</span>
+    <a href="#sketch-3" rel="next" aria-label="Next drawing" title="Next drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <div class="ink-note">
+        <h1>Coach</h1>
+        <p><em>The Gentlemen</em>, 2019<br>Colin Farrell · Directed by Guy Ritchie</p><q>You’re embarrassing yourself here lads. Kids stab, girls shoot, boys punch. Grown-ups fight with their heads. That’s where the real battle is up here, in the gray. Now, wake up, lads. Life’s quick. You’re slow. Life’s hard on a bone top.</q>
+      </div>
+      <nav class="thumbs" aria-label="All drawings"><a href="#drawings"><img src="assets/img/drawings/travis.webp" alt="Travis Bickle" loading="lazy"></a><a href="#kurtz"><img src="assets/img/drawings/kurtz.webp" alt="Colonel Kurtz" loading="lazy"></a><a href="#coach" aria-current="page"><img src="assets/img/drawings/coach.webp" alt="Coach" loading="lazy"></a><a href="#sketch-3"><img src="assets/img/sketchbook/face.webp" alt="A face, mostly hair." loading="lazy"></a><a href="#sketch-4"><img src="assets/img/sketchbook/figure.webp" alt="Hunched over a laptop." loading="lazy"></a></nav>
+    </div>
+    <figure><a class="zoom" href="assets/img/drawings/coach.webp" aria-label="Enlarge image. Ink drawing of Coach from The Gentlemen in a flat cap and glasses, one hand raised to his face, wearing a plaid track jacket."><img loading="lazy" class="" src="assets/img/drawings/coach.webp" alt="Ink drawing of Coach from The Gentlemen in a flat cap and glasses, one hand raised to his face, wearing a plaid track jacket." width="1100" height="1161"></a></figure>
+  </article></section><section id="sketch-3" aria-label="A face, mostly hair." tabindex="-1" class="view sketch"><article class="book">
+    <div class="leaf">
+      <div class="filebar"><b>Sketchbook</b><nav class="pager" aria-label="drawings">
+    <a href="#coach" rel="prev" aria-label="Previous drawing" title="Previous drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>04 / 05</span>
+    <a href="#sketch-4" rel="next" aria-label="Next drawing" title="Next drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <div class="ink-note">
+        <h1>A face, mostly hair.</h1>
+        <p>Ink sketch</p>
+      </div>
+      <nav class="thumbs" aria-label="All drawings"><a href="#drawings"><img src="assets/img/drawings/travis.webp" alt="Travis Bickle" loading="lazy"></a><a href="#kurtz"><img src="assets/img/drawings/kurtz.webp" alt="Colonel Kurtz" loading="lazy"></a><a href="#coach"><img src="assets/img/drawings/coach.webp" alt="Coach" loading="lazy"></a><a href="#sketch-3" aria-current="page"><img src="assets/img/sketchbook/face.webp" alt="A face, mostly hair." loading="lazy"></a><a href="#sketch-4"><img src="assets/img/sketchbook/figure.webp" alt="Hunched over a laptop." loading="lazy"></a></nav>
+    </div>
+    <figure><a class="zoom" href="assets/img/sketchbook/face.webp" aria-label="Enlarge image. Ink sketch of a man's head and shoulders: tall swept-up hair, a long plain face with dot eyes, and a dark open collar."><img loading="lazy" class="" src="assets/img/sketchbook/face.webp" alt="Ink sketch of a man's head and shoulders: tall swept-up hair, a long plain face with dot eyes, and a dark open collar." width="680" height="802"></a><figcaption>A face, mostly hair.</figcaption></figure>
+  </article></section><section id="sketch-4" aria-label="Hunched over a laptop." tabindex="-1" class="view sketch"><article class="book">
+    <div class="leaf">
+      <div class="filebar"><b>Sketchbook</b><nav class="pager" aria-label="drawings">
+    <a href="#sketch-3" rel="prev" aria-label="Previous drawing" title="Previous drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+    <span>05 / 05</span>
+    <a href="#drawings" rel="next" aria-label="Next drawing" title="Next drawing"><svg class="px left" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-left"/></svg></a>
+  </nav></div>
+      <div class="ink-note">
+        <h1>Hunched over a laptop.</h1>
+        <p>Ink sketch</p>
+      </div>
+      <nav class="thumbs" aria-label="All drawings"><a href="#drawings"><img src="assets/img/drawings/travis.webp" alt="Travis Bickle" loading="lazy"></a><a href="#kurtz"><img src="assets/img/drawings/kurtz.webp" alt="Colonel Kurtz" loading="lazy"></a><a href="#coach"><img src="assets/img/drawings/coach.webp" alt="Coach" loading="lazy"></a><a href="#sketch-3"><img src="assets/img/sketchbook/face.webp" alt="A face, mostly hair." loading="lazy"></a><a href="#sketch-4" aria-current="page"><img src="assets/img/sketchbook/figure.webp" alt="Hunched over a laptop." loading="lazy"></a></nav>
+    </div>
+    <figure><a class="zoom" href="assets/img/sketchbook/figure.webp" aria-label="Enlarge image. Ink sketch of a long-haired person hunched in an office chair, typing on a laptop at a desk."><img loading="lazy" class="" src="assets/img/sketchbook/figure.webp" alt="Ink sketch of a long-haired person hunched in an office chair, typing on a laptop at a desk." width="680" height="793"></a><figcaption>Hunched over a laptop.</figcaption></figure>
+  </article></section>
+<section id="about" aria-label="About" tabindex="-1" class="view pinboard"><div class="memo">
+  <figure class="snapshot"><img loading="lazy" class="" src="assets/img/self/ink.webp" alt="A self-portrait, a stencil from a photo: Matthew in profile, in black on a colour field, with cap, sunglasses and backpack." width="900" height="1075"><figcaption>Self-portrait · stencil from a photo</figcaption></figure>
+  <article class="notecard">
+    <div class="folio">About</div>
+    <h1>Matthew A. Cottrell</h1>
+    <p>I’m a product designer. For seven years I’ve designed enterprise IT software, the kind of tool people use all day at work and only notice when it slows them down. I like the complicated parts. I take them apart until they make sense, then put them back together with fewer steps and clearer status. Before that I spent six years in <a href="#work-creative-services">creative services</a>, designing campaigns for adidas, the NBA and E.D. Smith.</p>
+    <p>Outside the day job I build the tools I wish I’d had. <a href="#work-vpat-vault">VPAT Vault</a> for accessibility reports, <a href="#work-linefield">linefield</a> for generative backgrounds and <a href="#work-forma">Forma</a> for 3D renders. <a href="#work-agent-bench">The Agent Bench</a> runs my own projects.</p>
+    <p>I <a href="#writing">write about design and AI</a> on Substack and <a href="#drawings">draw ink portraits</a> of film characters who stuck with me.</p>
+    <a class="next" href="#contact">Get in touch →</a>
+  </article>
+</div></section>
+<section id="contact" aria-label="Contact" tabindex="-1" class="view pinboard"><div class="memo phone-card">
+  <figure class="snapshot"><img loading="lazy" class="" src="assets/img/self/desk.webp" alt="A stencil from a photo of my desk from above: a phone, keys, pens, sunglasses, sticky notes and a cable." width="725" height="1020"><figcaption>My desk on a normal day.</figcaption></figure>
+  <article class="notecard">
+    <div class="folio"><span><svg class="px receiver" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-receiver"/></svg> Contact</span> <span>Open to new projects</span></div>
+    <h1>Leave a message.</h1>
+    <p>I take on a few projects at a time, and every one starts with a message.</p>
+    <a class="read-on" href="https://classiccottrell.ca/work-with-me/" target="_blank" rel="noopener">Send a project brief <span aria-hidden="true">↗</span></a>
+    <a class="linked" href="https://www.linkedin.com/in/classiccottrell/" target="_blank" rel="noopener">Message on LinkedIn <span aria-hidden="true">↗</span></a>
+    <p>I read every message myself. If it’s a fit, we book a 30-minute teardown call. I bring three questions and one sketch. You get a short written plan with scope, timeline and price.</p>
+    <nav class="social" aria-label="Elsewhere"><a class="" href="https://github.com/Classiccottrell" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a class="" href="https://classiccottrell.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a><a class="" href="https://www.instagram.com/classiccottrell" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></nav>
+  </article>
+</div></section>
+<section id="arcade" aria-label="Arcade" tabindex="-1" class="view game"><article>
+  <div class="folio"><svg class="px heart" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-heart"/></svg> Arcade</div>
+  <h1>“Make the logo bigger.”</h1>
+  <img loading="lazy" class="" src="assets/img/arcade-guide/hero-and-pickup.png" alt="The grey-haired hero in a hoodie stands beside the ink-and-gold Terry face emblem on the sunset causeway." width="960" height="360">
+  <p>I put six waves of design feedback on a bridge at sunset. Pick up the Terry badge and keep an eye out for the boss.</p>
+  <a class="read-on" href="https://classiccottrell.ca/" target="_blank" rel="noopener">Play on my homepage <span aria-hidden="true">↗</span></a>
+  <a class="" href="https://classiccottrell.ca/how-to/build-a-browser-arcade/" target="_blank" rel="noopener">Build your own <span aria-hidden="true">↗</span></a>
+  <a href="#my-portfolio-has-a-boss-fight-now">Read the story →</a>
+  <h2>Side B · Three more builds</h2>
+  <div class="tracks">
+    <div><a class="" href="https://github.com/Classiccottrell/Subterranean" target="_blank" rel="noopener">Subterranean <span aria-hidden="true">↗</span></a><span>A lo-fi album player with live synth grooves.</span></div><div><a class="" href="https://github.com/Classiccottrell/CC_Video_editor" target="_blank" rel="noopener">CC Video Editor <span aria-hidden="true">↗</span></a><span>Put images, video and audio together in an MP4.</span></div><div><a class="" href="https://github.com/Classiccottrell/LensCue" target="_blank" rel="noopener">LensCue <span aria-hidden="true">↗</span></a><span>Keep the line you’re reading near the camera.</span></div>
+  </div>
+</article></section>
+<section class="room" id="studio" aria-label="After Hours studio" tabindex="-1">
+  <div class="scene">
+    <picture>
+      <source media="(max-aspect-ratio: 7/10)" srcset="art/tall.webp">
+      <source media="(max-aspect-ratio: 4/3)" srcset="art/square.webp">
+      <img alt="" fetchpriority="high" src="art/wide.webp">
+    </picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="identity">
+      <h1><span class="sr">Matthew A. Cottrell</span>
+      <span class="full-name"><svg viewBox="-2 -1 156 17" aria-hidden="true" shape-rendering="crispEdges">
+    <defs>
+      <path id="letters" d="M0 0h3v1h-3ZM9 0h3v1h-3ZM0 1h4v1h-4ZM8 1h4v1h-4ZM0 2h5v1h-5ZM7 2h5v1h-5ZM0 3h12v1h-12ZM0 4h5v1h-5ZM7 4h5v1h-5ZM0 5h5v1h-5ZM7 5h5v1h-5ZM0 6h3v1h-3ZM5 6h2v1h-2ZM9 6h3v1h-3ZM0 7h3v1h-3ZM9 7h3v1h-3ZM0 8h3v1h-3ZM9 8h3v1h-3ZM0 9h3v1h-3ZM9 9h3v1h-3ZM0 10h3v1h-3ZM9 10h3v1h-3ZM0 11h3v1h-3ZM9 11h3v1h-3ZM14 4h5v1h-5ZM13 5h7v1h-7ZM17 6h3v1h-3ZM14 7h6v1h-6ZM13 8h3v1h-3ZM17 8h3v1h-3ZM13 9h3v1h-3ZM17 9h3v1h-3ZM13 10h8v1h-8ZM14 11h3v1h-3ZM18 11h3v1h-3ZM24 1h2v1h-2ZM23 2h3v1h-3ZM23 3h3v1h-3ZM22 4h6v1h-6ZM22 5h6v1h-6ZM23 6h3v1h-3ZM23 7h3v1h-3ZM23 8h3v1h-3ZM23 9h3v1h-3ZM23 10h5v1h-5ZM24 11h4v1h-4ZM32 1h2v1h-2ZM31 2h3v1h-3ZM31 3h3v1h-3ZM30 4h6v1h-6ZM30 5h6v1h-6ZM31 6h3v1h-3ZM31 7h3v1h-3ZM31 8h3v1h-3ZM31 9h3v1h-3ZM31 10h5v1h-5ZM32 11h4v1h-4ZM38 0h3v1h-3ZM38 1h3v1h-3ZM38 2h3v1h-3ZM38 3h3v1h-3ZM38 4h7v1h-7ZM38 5h8v1h-8ZM38 6h3v1h-3ZM43 6h3v1h-3ZM38 7h3v1h-3ZM43 7h3v1h-3ZM38 8h3v1h-3ZM43 8h3v1h-3ZM38 9h3v1h-3ZM43 9h3v1h-3ZM38 10h3v1h-3ZM43 10h3v1h-3ZM38 11h3v1h-3ZM43 11h3v1h-3ZM48 4h6v1h-6ZM47 5h8v1h-8ZM47 6h3v1h-3ZM52 6h3v1h-3ZM47 7h8v1h-8ZM47 8h3v1h-3ZM47 9h3v1h-3ZM47 10h8v1h-8ZM48 11h6v1h-6ZM56 4h3v1h-3ZM65 4h3v1h-3ZM56 5h3v1h-3ZM61 5h2v1h-2ZM65 5h3v1h-3ZM56 6h3v1h-3ZM61 6h2v1h-2ZM65 6h3v1h-3ZM56 7h3v1h-3ZM61 7h2v1h-2ZM65 7h3v1h-3ZM56 8h3v1h-3ZM61 8h2v1h-2ZM65 8h3v1h-3ZM56 9h3v1h-3ZM61 9h2v1h-2ZM65 9h3v1h-3ZM57 10h10v1h-10ZM58 11h3v1h-3ZM63 11h3v1h-3ZM76 0h4v1h-4ZM75 1h6v1h-6ZM74 2h8v1h-8ZM74 3h3v1h-3ZM79 3h3v1h-3ZM73 4h3v1h-3ZM79 4h3v1h-3ZM73 5h3v1h-3ZM80 5h3v1h-3ZM73 6h3v1h-3ZM80 6h3v1h-3ZM73 7h10v1h-10ZM73 8h10v1h-10ZM73 9h3v1h-3ZM80 9h3v1h-3ZM73 10h3v1h-3ZM80 10h3v1h-3ZM73 11h3v1h-3ZM80 11h3v1h-3ZM84 9h3v1h-3ZM84 10h3v1h-3ZM84 11h3v1h-3ZM94 0h6v1h-6ZM93 1h8v1h-8ZM92 2h4v1h-4ZM98 2h4v1h-4ZM92 3h3v1h-3ZM99 3h3v1h-3ZM92 4h3v1h-3ZM92 5h3v1h-3ZM92 6h3v1h-3ZM92 7h3v1h-3ZM92 8h3v1h-3ZM99 8h3v1h-3ZM92 9h4v1h-4ZM98 9h4v1h-4ZM93 10h8v1h-8ZM94 11h6v1h-6ZM104 4h6v1h-6ZM103 5h8v1h-8ZM103 6h3v1h-3ZM108 6h3v1h-3ZM103 7h3v1h-3ZM108 7h3v1h-3ZM103 8h3v1h-3ZM108 8h3v1h-3ZM103 9h3v1h-3ZM108 9h3v1h-3ZM103 10h8v1h-8ZM104 11h6v1h-6ZM114 1h2v1h-2ZM113 2h3v1h-3ZM113 3h3v1h-3ZM112 4h6v1h-6ZM112 5h6v1h-6ZM113 6h3v1h-3ZM113 7h3v1h-3ZM113 8h3v1h-3ZM113 9h3v1h-3ZM113 10h5v1h-5ZM114 11h4v1h-4ZM122 1h2v1h-2ZM121 2h3v1h-3ZM121 3h3v1h-3ZM120 4h6v1h-6ZM120 5h6v1h-6ZM121 6h3v1h-3ZM121 7h3v1h-3ZM121 8h3v1h-3ZM121 9h3v1h-3ZM121 10h5v1h-5ZM122 11h4v1h-4ZM128 4h3v1h-3ZM132 4h3v1h-3ZM128 5h7v1h-7ZM128 6h4v1h-4ZM128 7h3v1h-3ZM128 8h3v1h-3ZM128 9h3v1h-3ZM128 10h3v1h-3ZM128 11h3v1h-3ZM137 4h6v1h-6ZM136 5h8v1h-8ZM136 6h3v1h-3ZM141 6h3v1h-3ZM136 7h8v1h-8ZM136 8h3v1h-3ZM136 9h3v1h-3ZM136 10h8v1h-8ZM137 11h6v1h-6ZM145 0h3v1h-3ZM145 1h3v1h-3ZM145 2h3v1h-3ZM145 3h3v1h-3ZM145 4h3v1h-3ZM145 5h3v1h-3ZM145 6h3v1h-3ZM145 7h3v1h-3ZM145 8h3v1h-3ZM145 9h3v1h-3ZM145 10h3v1h-3ZM145 11h3v1h-3ZM149 0h3v1h-3ZM149 1h3v1h-3ZM149 2h3v1h-3ZM149 3h3v1h-3ZM149 4h3v1h-3ZM149 5h3v1h-3ZM149 6h3v1h-3ZM149 7h3v1h-3ZM149 8h3v1h-3ZM149 9h3v1h-3ZM149 10h3v1h-3ZM149 11h3v1h-3Z"/>
+      <linearGradient id="sunset" x2="0" y2="100%">
+        <stop offset="0" stop-color="#fffceb"/><stop offset=".58" stop-color="#fff2c1"/>
+        <stop offset=".59" stop-color="#ffe3a5"/><stop offset="1" stop-color="#ffd798"/>
+      </linearGradient>
+    </defs>
+    <use href="#letters" y="2" x=".5" stroke="#1a103b" stroke-width="2" fill="#1a103b"/>
+    <use href="#letters" stroke="#1a103b" stroke-width="2" fill="#1a103b"/>
+    <use href="#letters" y="2" fill="#ae3b56"/>
+    <use href="#letters" y="1" fill="#f47759"/>
+    <use href="#letters" fill="url(#sunset)"/>
+  </svg></span>
+      <span class="short-name"><svg viewBox="-2 -1 91 17" aria-hidden="true" shape-rendering="crispEdges">
+    <defs>
+      <path id="first" d="M0 0h3v1h-3ZM9 0h3v1h-3ZM0 1h4v1h-4ZM8 1h4v1h-4ZM0 2h5v1h-5ZM7 2h5v1h-5ZM0 3h12v1h-12ZM0 4h5v1h-5ZM7 4h5v1h-5ZM0 5h5v1h-5ZM7 5h5v1h-5ZM0 6h3v1h-3ZM5 6h2v1h-2ZM9 6h3v1h-3ZM0 7h3v1h-3ZM9 7h3v1h-3ZM0 8h3v1h-3ZM9 8h3v1h-3ZM0 9h3v1h-3ZM9 9h3v1h-3ZM0 10h3v1h-3ZM9 10h3v1h-3ZM0 11h3v1h-3ZM9 11h3v1h-3ZM14 4h5v1h-5ZM13 5h7v1h-7ZM17 6h3v1h-3ZM14 7h6v1h-6ZM13 8h3v1h-3ZM17 8h3v1h-3ZM13 9h3v1h-3ZM17 9h3v1h-3ZM13 10h8v1h-8ZM14 11h3v1h-3ZM18 11h3v1h-3ZM24 1h2v1h-2ZM23 2h3v1h-3ZM23 3h3v1h-3ZM22 4h6v1h-6ZM22 5h6v1h-6ZM23 6h3v1h-3ZM23 7h3v1h-3ZM23 8h3v1h-3ZM23 9h3v1h-3ZM23 10h5v1h-5ZM24 11h4v1h-4ZM32 1h2v1h-2ZM31 2h3v1h-3ZM31 3h3v1h-3ZM30 4h6v1h-6ZM30 5h6v1h-6ZM31 6h3v1h-3ZM31 7h3v1h-3ZM31 8h3v1h-3ZM31 9h3v1h-3ZM31 10h5v1h-5ZM32 11h4v1h-4ZM38 0h3v1h-3ZM38 1h3v1h-3ZM38 2h3v1h-3ZM38 3h3v1h-3ZM38 4h7v1h-7ZM38 5h8v1h-8ZM38 6h3v1h-3ZM43 6h3v1h-3ZM38 7h3v1h-3ZM43 7h3v1h-3ZM38 8h3v1h-3ZM43 8h3v1h-3ZM38 9h3v1h-3ZM43 9h3v1h-3ZM38 10h3v1h-3ZM43 10h3v1h-3ZM38 11h3v1h-3ZM43 11h3v1h-3ZM48 4h6v1h-6ZM47 5h8v1h-8ZM47 6h3v1h-3ZM52 6h3v1h-3ZM47 7h8v1h-8ZM47 8h3v1h-3ZM47 9h3v1h-3ZM47 10h8v1h-8ZM48 11h6v1h-6ZM56 4h3v1h-3ZM65 4h3v1h-3ZM56 5h3v1h-3ZM61 5h2v1h-2ZM65 5h3v1h-3ZM56 6h3v1h-3ZM61 6h2v1h-2ZM65 6h3v1h-3ZM56 7h3v1h-3ZM61 7h2v1h-2ZM65 7h3v1h-3ZM56 8h3v1h-3ZM61 8h2v1h-2ZM65 8h3v1h-3ZM56 9h3v1h-3ZM61 9h2v1h-2ZM65 9h3v1h-3ZM57 10h10v1h-10ZM58 11h3v1h-3ZM63 11h3v1h-3ZM76 0h4v1h-4ZM75 1h6v1h-6ZM74 2h8v1h-8ZM74 3h3v1h-3ZM79 3h3v1h-3ZM73 4h3v1h-3ZM79 4h3v1h-3ZM73 5h3v1h-3ZM80 5h3v1h-3ZM73 6h3v1h-3ZM80 6h3v1h-3ZM73 7h10v1h-10ZM73 8h10v1h-10ZM73 9h3v1h-3ZM80 9h3v1h-3ZM73 10h3v1h-3ZM80 10h3v1h-3ZM73 11h3v1h-3ZM80 11h3v1h-3ZM84 9h3v1h-3ZM84 10h3v1h-3ZM84 11h3v1h-3Z"/>
+      <linearGradient id="firstFill" x2="0" y2="100%">
+        <stop offset="0" stop-color="#fffceb"/><stop offset=".58" stop-color="#fff2c1"/>
+        <stop offset=".59" stop-color="#ffe3a5"/><stop offset="1" stop-color="#ffd798"/>
+      </linearGradient>
+    </defs>
+    <use href="#first" y="2" x=".5" stroke="#1a103b" stroke-width="2" fill="#1a103b"/>
+    <use href="#first" stroke="#1a103b" stroke-width="2" fill="#1a103b"/>
+    <use href="#first" y="2" fill="#ae3b56"/>
+    <use href="#first" y="1" fill="#f47759"/>
+    <use href="#first" fill="url(#firstFill)"/>
+  </svg><svg viewBox="-2 -1 64 17" aria-hidden="true" shape-rendering="crispEdges">
+    <defs>
+      <path id="last" d="M2 0h6v1h-6ZM1 1h8v1h-8ZM0 2h4v1h-4ZM6 2h4v1h-4ZM0 3h3v1h-3ZM7 3h3v1h-3ZM0 4h3v1h-3ZM0 5h3v1h-3ZM0 6h3v1h-3ZM0 7h3v1h-3ZM0 8h3v1h-3ZM7 8h3v1h-3ZM0 9h4v1h-4ZM6 9h4v1h-4ZM1 10h8v1h-8ZM2 11h6v1h-6ZM12 4h6v1h-6ZM11 5h8v1h-8ZM11 6h3v1h-3ZM16 6h3v1h-3ZM11 7h3v1h-3ZM16 7h3v1h-3ZM11 8h3v1h-3ZM16 8h3v1h-3ZM11 9h3v1h-3ZM16 9h3v1h-3ZM11 10h8v1h-8ZM12 11h6v1h-6ZM22 1h2v1h-2ZM21 2h3v1h-3ZM21 3h3v1h-3ZM20 4h6v1h-6ZM20 5h6v1h-6ZM21 6h3v1h-3ZM21 7h3v1h-3ZM21 8h3v1h-3ZM21 9h3v1h-3ZM21 10h5v1h-5ZM22 11h4v1h-4ZM30 1h2v1h-2ZM29 2h3v1h-3ZM29 3h3v1h-3ZM28 4h6v1h-6ZM28 5h6v1h-6ZM29 6h3v1h-3ZM29 7h3v1h-3ZM29 8h3v1h-3ZM29 9h3v1h-3ZM29 10h5v1h-5ZM30 11h4v1h-4ZM36 4h3v1h-3ZM40 4h3v1h-3ZM36 5h7v1h-7ZM36 6h4v1h-4ZM36 7h3v1h-3ZM36 8h3v1h-3ZM36 9h3v1h-3ZM36 10h3v1h-3ZM36 11h3v1h-3ZM45 4h6v1h-6ZM44 5h8v1h-8ZM44 6h3v1h-3ZM49 6h3v1h-3ZM44 7h8v1h-8ZM44 8h3v1h-3ZM44 9h3v1h-3ZM44 10h8v1h-8ZM45 11h6v1h-6ZM53 0h3v1h-3ZM53 1h3v1h-3ZM53 2h3v1h-3ZM53 3h3v1h-3ZM53 4h3v1h-3ZM53 5h3v1h-3ZM53 6h3v1h-3ZM53 7h3v1h-3ZM53 8h3v1h-3ZM53 9h3v1h-3ZM53 10h3v1h-3ZM53 11h3v1h-3ZM57 0h3v1h-3ZM57 1h3v1h-3ZM57 2h3v1h-3ZM57 3h3v1h-3ZM57 4h3v1h-3ZM57 5h3v1h-3ZM57 6h3v1h-3ZM57 7h3v1h-3ZM57 8h3v1h-3ZM57 9h3v1h-3ZM57 10h3v1h-3ZM57 11h3v1h-3Z"/>
+      <linearGradient id="lastFill" x2="0" y2="100%">
+        <stop offset="0" stop-color="#fffceb"/><stop offset=".58" stop-color="#fff2c1"/>
+        <stop offset=".59" stop-color="#ffe3a5"/><stop offset="1" stop-color="#ffd798"/>
+      </linearGradient>
+    </defs>
+    <use href="#last" y="2" x=".5" stroke="#1a103b" stroke-width="2" fill="#1a103b"/>
+    <use href="#last" stroke="#1a103b" stroke-width="2" fill="#1a103b"/>
+    <use href="#last" y="2" fill="#ae3b56"/>
+    <use href="#last" y="1" fill="#f47759"/>
+    <use href="#last" fill="url(#lastFill)"/>
+  </svg></span></h1>
+      <p><svg class="px star" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-star"/></svg>Product designer<svg class="px star" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-star"/></svg></p>
+    </div>
+    <nav aria-label="Studio objects">
+      <a class="spot work" href="#work" aria-keyshortcuts="1"><span class="marker">Work</span></a><a class="spot writing" href="#writing" aria-keyshortcuts="2"><span class="marker">Writing</span></a><a class="spot drawings" href="#drawings" aria-keyshortcuts="3"><span class="marker">Drawings</span></a><a class="spot about" href="#about" aria-keyshortcuts="4"><span class="marker">About</span><svg class="px heart" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-heart"/></svg></a><a class="spot contact" href="#contact" aria-keyshortcuts="5"><span class="marker">Contact</span></a>
+      <a class="spot cartridge" href="#arcade" aria-label="Arcade" aria-keyshortcuts="6"><svg class="px star" aria-hidden="true" shape-rendering="crispEdges"><use href="#i-star"/></svg><span class="marker">Arcade</span></a>
+    </nav>
+  </div>
+</section>
+    </div>
+</main>
+
+<footer class="site"><div class="wrap"><span>© 2026 Matthew A. Cottrell</span><a href="../index.html">Site studies</a></div></footer>
+<dialog aria-label="Image detail"><button type="button" aria-label="Close image">×</button><img alt=""></dialog>
+<script>(() => {
+  const find = sel => document.querySelector(sel)
+  const room = find('.room')
+  const menu = find('details.menu')
+  const keys = find('.keys')
+  const pause = find('.pause')
+  const zoom = find('dialog')
+  const photo = zoom.querySelector('img')
+  const title = document.title
+  const links = [...menu.querySelectorAll('a')]
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)')
+  const canvas = room.querySelector('canvas')
+  const ctx = canvas.getContext('2d')
+  let current, lastSpot, frame = 0
+  let paused = reduced.matches
+
+  function route(focus) {
+    current = find('.view:target') || room
+    menu.open = false
+    if (zoom.open) zoom.close()
+    const area = current.matches('.computer') ? 'work' : current.matches('.typewriter') ? 'writing' : current.matches('.sketch') ? 'drawings' : current.id
+    for (const a of links) {
+      if (a.hash === '#' + area) a.setAttribute('aria-current', 'page')
+      else a.removeAttribute('aria-current')
+    }
+    document.title = current === room ? title : current.getAttribute('aria-label') + ' · ' + title
+    if (focus) {
+      window.scrollTo(0,0)
+      const target = current === room && lastSpot ? lastSpot : current
+      target.focus({preventScroll:true})
+    }
+    if (current !== room) lastSpot = room.querySelector(area === "arcade" ? ".cartridge" : "."+area)
+    animate()
+  }
+
+  addEventListener('hashchange', () => route(true))
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a')
+    if (!menu.contains(e.target) || a) menu.open = false
+    if (a && a.hash && a.hash === location.hash && a.getAttribute('href').startsWith('#')) route(true)
+    if (!a?.matches('.zoom') || !zoom.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    photo.src = a.href
+    photo.alt = a.querySelector('img').alt
+    zoom.showModal()
+    zoom.scrollTo(0,0)
+  })
+  zoom.addEventListener('click', () => zoom.close())
+  document.addEventListener('focusin', e => {
+    if (!menu.contains(e.target)) menu.open = false
+  })
+  keys.hidden = false
+  keys.addEventListener('click', () => {
+    const enabled = keys.getAttribute('aria-pressed') !== 'true'
+    keys.setAttribute('aria-pressed', String(enabled))
+    keys.textContent = enabled ? 'Number keys on' : 'Number keys off'
+    for (const [index,a] of room.querySelectorAll('.spot').entries()) {
+      if (enabled) a.setAttribute('aria-keyshortcuts', String(index+1))
+      else a.removeAttribute('aria-keyshortcuts')
+      links[index+1].querySelector('kbd').hidden = !enabled
+    }
+  })
+  document.addEventListener('keydown', e => {
+    if (zoom.open || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return
+    if (e.key === 'Escape') {
+      if (menu.open) {
+        menu.open = false
+        menu.querySelector('summary').focus()
+      } else if (find('.view:target')) location.hash = 'studio'
+      return
+    }
+    if (e.repeat) return
+    if (/^[1-6]$/.test(e.key) && keys.getAttribute('aria-pressed') === 'true') {
+      links[Number(e.key)].click()
+    } else if (!menu.open && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      const a = find('.view:target')?.querySelector(e.key === 'ArrowLeft' ? '[rel=prev]' : '[rel=next]')
+      if (a) {
+        e.preventDefault()
+        a.click()
+      }
+    }
+  })
+
+  // A narrow band of noise fades in and out like surf. No audio until requested.
+  const sound = find('.sound')
+  const Audio = window.AudioContext || window.webkitAudioContext
+  let ocean
+  function shore() {
+    const audio = new Audio()
+    const buffer = audio.createBuffer(2, 8*audio.sampleRate, audio.sampleRate)
+    for (let channel=0;channel<2;channel++) {
+      const data = buffer.getChannelData(channel)
+      for (let i=0;i<data.length;i++) data[i] = Math.random()*2-1
+    }
+    const spray = audio.createBufferSource()
+    spray.buffer = buffer
+    spray.loop = true
+    const filter = audio.createBiquadFilter()
+    filter.type = 'lowpass'
+    filter.frequency.value = 1020
+    const volume = audio.createGain()
+    volume.gain.value = .072
+    const tide = audio.createOscillator()
+    tide.frequency.value = .128
+    const depth = audio.createGain()
+    depth.gain.value = .037
+    tide.connect(depth).connect(volume.gain)
+    spray.connect(filter).connect(volume).connect(audio.destination)
+    spray.start()
+    tide.start()
+    return audio
+  }
+  sound.hidden = !Audio
+  sound.addEventListener('click', async () => {
+    const on = sound.getAttribute('aria-pressed') !== 'true'
+    try {
+      ocean ||= shore()
+      if (on) await ocean.resume()
+      else await ocean.suspend()
+      sound.title = on ? 'Turn ocean sound off' : 'Turn ocean sound on'
+      sound.setAttribute('aria-pressed', String(on))
+    } catch {
+      sound.hidden = true
+    }
+  })
+
+  // Native composition coordinates keep the light on the water, not the ship.
+  const wide = {
+    size:[1672,941], sky:[460,40,1160,260], flight:[480,254,1000,314],
+    water:[[614,477,20,60],[687,485,218,25],[1089,472,77,28]],
+    lights:[[612,443],[759,432],[1208,429],[1279,413],[1086,454]],
+    glass:[[250,471],[433,465],[438,606],[253,619]],
+    mug:[548,657,130], paper:[689,539], cat:[1234,511], lamp:[1354,426]
+  }
+  const square = {
+    size:[1254,1254], sky:[383,36,865,306], flight:[315,387,908,396],
+    water:[[452,563,14,62],[522,553,110,51],[798,565,71,31]],
+    lights:[[452,536],[579,522],[892,539],[919,515],[854,535]],
+    glass:[[174,655],[323,645],[329,768],[182,781]],
+    mug:[414,834,122],paper:[533,713],cat:[862,661],lamp:[994,596]
+  }
+  const tall = {
+    size:[941,1672], sky:[232,66,683,402], flight:[178,460,658,465],
+    water:[[310,638,18,38],[383,626,123,36],[596,641,46,34]],
+    lights:[[314,611],[418,602],[697,616],[777,610],[752,593]],
+    glass:[[201,771],[359,762],[370,894],[205,903]],
+    mug:[452,912,119],paper:[207,1095],cat:[594,841],lamp:[750,750]
+  }
+  let art, then = 0
+  const pixel = n => Math.round(n/2)
+  function block(x,y,w,h,color,alpha=1) {
+    ctx.fillStyle = color
+    ctx.globalAlpha = alpha
+    ctx.fillRect(pixel(x),pixel(y),pixel(w),pixel(h))
+  }
+  function star(x,y,size,alpha) {
+    block(x-size,y,2*size+2,2,'#fff4d0',alpha)
+    block(x,y-size,2,2*size+2,'#fff4d0',alpha)
+  }
+  // Project a torus on the CRT and paint its far faces first.
+  function torus(glass,t) {
+    const [[left,top],[right],,[,bottom]] = glass
+    const pitch = 1 + .42 * Math.sin(t*1.5)
+    const radius = (right-left)*.21
+    const points = Array.from({length:20}, (_,i) => {
+      const u = (i+t)*2*Math.PI/20
+      return Array.from({length:10}, (_,j) => {
+        const v = j*2*Math.PI/10
+        const r = .74+.26*Math.cos(v)
+        const x = r*Math.cos(u)
+        const y = r*Math.sin(u)
+        const z = .26*Math.sin(v)
+        return [x, y*Math.cos(pitch)-z*Math.sin(pitch), y*Math.sin(pitch)+z*Math.cos(pitch)]
+      })
+    })
+    const faces = []
+    points.forEach((ring,i)=>{
+      const next = points[(i+1)%points.length]
+      ring.forEach((p,j)=>{
+        const k = (j+1)%ring.length
+        const corners = [p,next[j],next[k],ring[k]]
+        faces.push({corners,depth:(p[2]+next[k][2])/2})
+      })
+    })
+    ctx.save()
+    ctx.translate((left+right)/4+1,(top+bottom)/4-1)
+    ctx.rotate(-.18+.11*Math.sin(t))
+    const screen = ctx.createRadialGradient(0,0,0,0,0,radius*1.6)
+    screen.addColorStop(0,'#03424a')
+    screen.addColorStop(1,'#001317')
+    ctx.globalAlpha = 1
+    ctx.fillStyle = screen
+    ctx.fillRect(-90,-80,180,160)
+    ctx.lineWidth = .78
+    for (const {corners,depth} of faces.sort((a,b)=>a.depth-b.depth)) {
+      ctx.beginPath()
+      for(const [x,y] of corners) ctx.lineTo(x*radius,y*radius)
+      ctx.closePath()
+      ctx.fillStyle = '#023038'
+      ctx.strokeStyle = depth<-.2 ? '#06afc1' : '#26fff4'
+      ctx.fill()
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+  function draw(t) {
+    const {sky,water,lights,flight,glass,mug,paper,cat,lamp} = art
+    ctx.clearRect(0,0,canvas.width,canvas.height)
+    for (let i=0;i<17;i++) {
+      const x = sky[0] + (i*137)%(sky[2]-sky[0])
+      const y = sky[1] + (i*67)%(sky[3]-sky[1])
+      star(x,y,i%5?0:3,.46+.37*Math.sin(i*7+t*(2+i%2)))
+    }
+    for (const [x,y,w,h] of water) {
+      for (let i=0;i<25;i++) {
+        const shimmer = Math.max(0, Math.cos(t*(1.6+i%3)+i*5.1))
+        block(x+(i*33.7)%w+4*Math.sin(i+t),y+(i*29.7)%h,4+(i%5)*3*shimmer,2,'#ffce81',.7*shimmer)
+      }
+    }
+    lights.forEach(([x,y],i)=>star(x,y,2,.45+.4*Math.cos(t*2+i*7)))
+    const pass = (t%26)/16
+    if (pass<1) {
+      for (let bird=0;bird<3;bird++) {
+        const x = flight[0]+(flight[2]-flight[0])*pass-bird*23
+        const y = flight[1]+(flight[3]-flight[1])*pass+5*Math.sin(t+bird)+Math.abs(bird-1)*11
+        const rise = Math.round(1.6*Math.sin(t*3+bird))*2
+        const alpha = Math.min(1,pass*12,(1-pass)*12)
+        for (let z=-2;z<=2;z++) block(x+z*4,y+rise*Math.abs(z),4,3,'#151332',alpha)
+      }
+    }
+    ctx.save()
+    ctx.beginPath()
+    for (const [x,y] of glass) ctx.lineTo(pixel(x),pixel(y))
+    ctx.clip()
+    const top = Math.min(glass[0][1], glass[1][1])
+    const height = glass[3][1] - top
+    const on = find('.work').matches(':hover,:focus-visible')
+    if (on) torus(glass,t)
+    else block(glass[0][0],top,200,height,'#3fffd7',.025+.02*Math.sin(t))
+    for (let y=top;y<top+height;y+=6) block(glass[0][0],y,200,2,'#001333',.2)
+    const line = top + (t*34)%(height+36) - 36
+    block(glass[0][0],line,200,24,'#53fff0',.06)
+    block(glass[0][0],line+24,200,3,'#beffff',.11)
+    ctx.restore()
+    for (let i=0;i<29;i++) {
+      const u = (i/29+t*.27)%1
+      const x = mug[0]+10*Math.sin(14*u-t*2)+7*Math.cos(5*u+t)
+      block(x,mug[1]-mug[2]*u,8,6,'#f8d4c6',.15*(1-u))
+    }
+    const glow = ctx.createRadialGradient(pixel(lamp[0]),pixel(lamp[1]),0,pixel(lamp[0]),pixel(lamp[1]),70)
+    glow.addColorStop(0,'#ffcb7a')
+    glow.addColorStop(1,'#ffcb7a00')
+    block(lamp[0]-140,lamp[1]-140,280,280,glow,.13+.025*Math.sin(t*2))
+    if (find('.writing').matches(':hover,:focus-visible')) {
+      for (let row=0;row<3;row++) block(paper[0],paper[1]+row*10,Math.max(0,Math.min(108,(t*82)%432-row*108)),3,'#4e2a37',.8)
+    }
+    if (!find('.about').matches(':hover,:focus-visible')) {
+      const z = t%6
+      if (z<3.5) {
+        const x = cat[0]+z*4
+        const y = cat[1]-z*12
+        const alpha = Math.sin(Math.PI*z/3.5)
+        for (const [dx,dy,w] of [[0,0,12],[8,4,4],[4,8,4],[0,12,12]]) block(x+dx,y+dy,w,3,'#fff0c0',alpha)
+      }
+    }
+    ctx.globalAlpha = 1
+  }
+
+  function loop(now) {
+    if (now - then >= 80) {
+      draw(now/1000)
+      then = now
+    }
+    frame = requestAnimationFrame(loop)
+  }
+  function animate() {
+    cancelAnimationFrame(frame)
+    if (!ctx || current !== room || document.hidden) return
+    const next = matchMedia('(max-aspect-ratio: 7/10)').matches ? tall : matchMedia('(max-aspect-ratio: 4/3)').matches ? square : wide
+    if (art !== next) {
+      art = next
+      canvas.width = art.size[0]
+      canvas.height = art.size[1]
+      ctx.scale(2,2)
+    }
+    if (!paused) frame = requestAnimationFrame(loop)
+    else ctx.clearRect(0,0,canvas.width,canvas.height)
+  }
+  function motion(value) {
+    paused = value
+    document.body.toggleAttribute('data-paused', paused)
+    pause.hidden = reduced.matches
+    pause.setAttribute('aria-pressed',String(paused))
+    pause.textContent = paused ? 'Resume motion' : 'Pause motion'
+    animate()
+  }
+  pause.addEventListener('click', () => motion(!paused))
+  reduced.addEventListener('change', e => motion(e.matches))
+  addEventListener('resize',animate)
+  document.addEventListener('visibilitychange', () => {
+    animate()
+    if (ocean && sound.getAttribute('aria-pressed') === 'true') {
+      if (document.hidden) ocean.suspend()
+      else ocean.resume()
+    }
+  })
+  route(false)
+  motion(paused)
+})()
+</script>
+
+</body>
+</html>
