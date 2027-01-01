@@ -120,6 +120,7 @@ p { margin: .65rem 0 0; max-width: 34ch; color: var(--quiet); font-size: clamp(1
 .portfolios { border-top: 0; }
 .portfolios .image { height: auto; aspect-ratio: 1.6; }
 @media (width > 48rem) {
-  .portfolios .press-art { aspect-ratio: 1.92; }
+  .portfolios .featured .image { aspect-ratio: 1.92; }
   .press-art img { object-position: center 68%; }
+  .wall-art img { object-position: top; }
 }

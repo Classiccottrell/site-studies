@@ -1,0 +1,1864 @@
+<!doctype html>
+<html lang="en"><head>
+<script>
+// Added for the Subtitles film: it holds this drawing still when nothing is playing. The loop below limits its time step, so it carries on from the same place.
+{ const next = requestAnimationFrame.bind(window); let held;
+  window.requestAnimationFrame = (f) => held ? (held.add(f), 0) : next(f);
+  addEventListener('message', (e) => {
+    if (e.data === 'hold') held ||= new Set();
+    if (e.data === 'go' && held) { const all = held; held = null; all.forEach((f) => next(f)); }
+  }); }
+</script>
+<meta charset="utf-8">
+<!-- Without this a phone uses a ~980px layout viewport, so the panel's
+     max-width:640px sheet rule never matches and the page renders zoomed
+     out — the controls become an unusable corner card. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>linefield — dark-nebula</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0a0d; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .lf-export-row { position: fixed; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 9999; }
+  .lf-export-row button { background: #222; color: #eee; border: 1px solid #444; border-radius: 4px;
+    padding: 4px 8px; font: 11px -apple-system, sans-serif; cursor: pointer; }
+</style>
+<style id="lf-panel-css">
+/* Fix round 1: the panel is a flex column so the scrollable middle
+   (.lf-body) can't push the footer (.lf-reset) off screen, and section
+   headers are now toggle buttons so the panel fits at rest. */
+.lf-panel { position: fixed; bottom: 12px; right: 12px; width: 300px;
+  background: #0b0b0f; color: #e8e8e8; font: 12px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 16px;
+  z-index: 9999; max-height: 80vh; overflow: hidden; box-sizing: border-box;
+  display: flex; flex-direction: column; }
+.lf-panel.collapsed .lf-body, .lf-panel.collapsed .lf-reset { display: none; }
+.lf-panel h3 { margin: 0; padding: 14px 18px 12px; font: 700 11px/1 ui-monospace,Menlo,monospace;
+  text-transform: uppercase; letter-spacing: .12em; color: #5fa07c; flex: none;
+  display: flex; align-items: center; justify-content: space-between; cursor: grab;
+  user-select: none; touch-action: none; }
+.lf-panel h3:active { cursor: grabbing; }
+.lf-panel h3 .lf-status { display: flex; align-items: center; gap: 5px; font: 500 10px/1 ui-monospace,Menlo,monospace;
+  letter-spacing: .05em; color: #8a8a9a; text-transform: none; }
+.lf-panel h3 .lf-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e;
+  box-shadow: 0 0 6px rgba(34,197,94,0.8); flex: none; }
+/* .lf-body is the ONLY scrolling region — header, footer and the mobile
+   handle sit outside it so they never scroll out of view. min-height: 0 is
+   load-bearing: without it a flex child won't shrink below its content size
+   and this scroller simply never activates. */
+.lf-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 18px 14px; }
+.lf-section-head { all: revert; appearance: none; background: none; border: none; padding: 0;
+  margin: 0 0 10px; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer;
+  font: 700 10px/1 ui-monospace,Menlo,monospace; text-transform: uppercase; letter-spacing: .12em;
+  color: #5fa07c; display: flex; align-items: center; justify-content: space-between; }
+.lf-section-head:focus-visible { outline: 2px solid #6fb4c9; outline-offset: 2px; }
+.lf-chevron { display: inline-block; font: 10px/1 ui-monospace,Menlo,monospace;
+  transition: transform .15s ease; }
+.lf-chevron::before { content: '\25be'; }
+.lf-section.lf-section-collapsed .lf-chevron { transform: rotate(-90deg); }
+.lf-section.lf-section-collapsed .lf-section-body { display: none; }
+.lf-section + .lf-section { margin-top: 14px; }
+.lf-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 16px 0; }
+.lf-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.lf-row:last-child { margin-bottom: 0; }
+.lf-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.lf-row label { font: 10px/1 ui-monospace,Menlo,monospace; letter-spacing: .08em; text-transform: uppercase; color: #8a8a9a; }
+.lf-readout { font: 600 11px/1 ui-monospace,Menlo,monospace; color: #79af91; }
+.lf-row-checkbox { flex-direction: row; align-items: center; justify-content: space-between; }
+.lf-row-checkbox label { order: -1; }
+
+.lf-row select { width: 100%; box-sizing: border-box; appearance: none; -webkit-appearance: none;
+  background: #141419 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"><path d="M0 0l5 6 5-6z" fill="%238a8a9a"/></svg>') no-repeat right 10px center;
+  color: #e8e8e8; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  padding: 7px 28px 7px 10px; font: 12px -apple-system,sans-serif; }
+
+/* Ruler-style slider (own design, ROADMAP 3.3): a thin band of tick marks
+   — a repeating-gradient track, minor ticks every 6.25% and a brighter
+   major tick every 25% — with the FILLED portion washed in the accent via
+   a second gradient layer sized by --lf-pct (same custom property
+   setRangeFill already writes on every value change, human-dragged or
+   gate-driven). The thumb is a hairline: a slim bar, not a dot, so it
+   reads as a position marker on the ruler rather than a ball riding a
+   pill. Hit area stays a generous 20px tall — only the drawn band is
+   thin — so touch/pointer accuracy doesn't suffer for the thinner look. */
+.lf-row input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 20px;
+  background: transparent; cursor: pointer; }
+.lf-row input[type=range]::-webkit-slider-runnable-track {
+  height: 3px; margin-top: 8px; border-radius: 0;
+  background-color: #24242b;
+  background-image:
+    linear-gradient(90deg, #7fa88c 0 var(--lf-pct, 0%), transparent 0),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 1px, transparent 1px 8.3333%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.75) 0 1px, transparent 1px 25%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.lf-row input[type=range]::-moz-range-track { height: 3px; margin-top: 8px; border-radius: 0;
+  background-color: #24242b;
+  background-image:
+    linear-gradient(90deg, #7fa88c 0 var(--lf-pct, 0%), transparent 0),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 1px, transparent 1px 8.3333%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.75) 0 1px, transparent 1px 25%);
+}
+.lf-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none;
+  width: 2px; height: 18px; margin-top: -8.5px; border-radius: 0;
+  background: #fff; box-shadow: 0 0 0 1px rgba(10,10,13,.9), 0 0 6px rgba(255,255,255,.7);
+  cursor: pointer; }
+.lf-row input[type=range]::-moz-range-thumb { width: 2px; height: 18px; border: none; border-radius: 0;
+  background: #fff; box-shadow: 0 0 0 1px rgba(10,10,13,.9), 0 0 6px rgba(255,255,255,.7); cursor: pointer; }
+.lf-row input[type=range]:focus-visible { outline: none; }
+.lf-row input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px rgba(10,10,13,.9), 0 0 0 4px rgba(111,180,201,.55); }
+.lf-row input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px rgba(10,10,13,.9), 0 0 0 4px rgba(111,180,201,.55); }
+
+.lf-color-row { display: flex; align-items: center; gap: 8px; }
+.lf-color-row input[type=color] { width: 30px; height: 26px; padding: 0; border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px; background: none; cursor: pointer; flex: none; }
+.lf-hex { font: 12px ui-monospace,Menlo,monospace; color: #c9c9d4; text-transform: uppercase; }
+
+.lf-segmented { display: flex; gap: 6px; margin-bottom: 8px; }
+.lf-seg-btn { flex: 1; background: #141419; color: #8a8a9a; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; padding: 7px 8px; font: 11px -apple-system,sans-serif; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; justify-content: center; }
+.lf-seg-btn::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1px solid #55556a; flex: none; }
+.lf-seg-btn.lf-seg-btn-active { color: #e8e8e8; border-color: #437057; }
+.lf-seg-btn.lf-seg-btn-active::before { border-color: #437057; background: #437057; }
+.lf-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Sticky footer (fix round 1, finding 1): a flex sibling of .lf-body, not a
+   child of it, so it never scrolls with the sections above it. Its own
+   background covers content scrolling underneath; its top border is the
+   hairline that reads it as a footer rather than a floating button. */
+.lf-reset { flex: none; width: 100%; box-sizing: border-box; margin: 0; background: #0b0b0f;
+  color: #e8e8e8; border: none; border-top: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0 0 16px 16px; padding: 12px 18px; cursor: pointer;
+  font: 11px -apple-system,sans-serif; }
+.lf-reset:hover { background: #141419; }
+.lf-presets { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; }
+.lf-chip { flex: 1 1 auto; background: #141419; color: #c9c9d4; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; padding: 5px 6px; font: 500 10px/1 ui-monospace,Menlo,monospace;
+  letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+.lf-chip:hover { color: #fff; border-color: #55556a; }
+.lf-chip[aria-pressed="true"] { background: #437057; color: #e8e8e8; border-color: #437057; }
+.lf-chip:focus-visible { outline: 2px solid #6fb4c9; outline-offset: 1px; }
+
+/* Below ~640px: full-width sheet docked to the bottom edge, collapsed to a
+   handle by default so the artwork stays unobstructed. This is scoped
+   entirely to the media query and a separate in-memory flag — never the
+   persisted desktop 'collapsed' state — so it can't leak into desktop. */
+.lf-handle { display: none; }
+@media (max-width: 640px) {
+  .lf-panel { left: 0; right: 0; bottom: 0; width: 100%; max-height: 70vh;
+    border-radius: 16px 16px 0 0; border-bottom: none; }
+  .lf-handle { display: flex; flex: none; justify-content: center; padding: 8px 0; cursor: pointer; }
+  .lf-handle::before { content: ''; width: 36px; height: 4px; border-radius: 999px; background: #3a3a46; }
+  .lf-reset { border-radius: 0; }
+  .lf-panel.mobile-collapsed .lf-body,
+  .lf-panel.mobile-collapsed .lf-reset { display: none; }
+}
+</style></head>
+<body>
+<canvas id="canvas" width="1280" height="800"></canvas>
+
+<!--
+  dark-nebula — one billowed dust cloud coming in from the left edge, carved
+  out of a stippled starfield as pure negative space, its upper-right face
+  lit by a hidden star as stipple and fine hairline wisps.
+
+  Text-safe zone: the dark body of the cloud, left. Nothing is drawn there
+  but a few dimmed stars where the cloud thins.
+  Anchor: one young star just inside the brightest stretch of the rim, left
+  of centre, lighting its own pocket of dust. It holds still; the three star
+  layers drift behind the cloud on 4, 7 and 13 px parallax ellipses, the
+  veils in the cloud's fringe thicken and thin, and the lit face ripples, all
+  on one seamless 32 s loop at Speed 1.
+
+  Technique: the cloud is a column-density field on a 2 px grid (an opaque
+  billowed core, ridged-noise fibres and a soft veil). Light from the hidden
+  star is marched through the core, and the lit gas is sampled as stipple
+  dots. Wisps are short hairlines traced along the density's iso-lines where
+  the light is strongest. Every star is dimmed by exp(-density), so the cloud
+  exists only as missing and dimmed stars. All of it is built once per
+  framing (canvas size, Scale, Angle) in screen space with Angle applied, so
+  nothing is rotated with ctx.rotate.
+
+  Controls: Scale sizes the cloud about its anchor (contained at 0, bleeding
+  off three edges at 2). Density takes a prefix of every dot list (stars,
+  haze, stipple), Stroke sets dot size and wisp width, Rim sets the hidden
+  star's light on the lit face and wisps, Motion scales every drift and
+  shimmer, Glow adds a halo round the anchor and a soft underlay to the
+  wisps. In gradient mode the lit gas takes Color A and the starfield Color B.
+
+  SVG export: the wisps as polylines, plus an evenly thinned sample of the
+  stipple and star dots as circles (capped at 12,000, faint ones dropped),
+  with the anchor.
+  The full field of a hundred thousand dots stays raster: use PNG for it.
+-->
+
+
+
+
+
+
+<script>window.__LF_BAKED_VALUES__ = {"scale":1,"speed":1,"stroke":1,"opacity":1,"saturation":0,"colorMode":"gradient","colorA":"#ffa04d","colorB":"#4d97ff","hue":28,"hueB":215,"invert":false,"glow":0,"angle":0,"motion":1,"phase":0,"density":1,"rim":1};
+// --- inlined: ../../shared/color.js ---
+// shared/color.js
+
+function hslToRgb(h, s, l) {
+  h = ((h % 360) + 360) % 360 / 360;
+  s = Math.min(1, Math.max(0, s));
+  l = Math.min(1, Math.max(0, l));
+
+  if (s === 0) {
+    const v = Math.round(l * 255);
+    return [v, v, v];
+  }
+
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+
+  const hue2rgb = (p, q, t) => {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+
+  const r = hue2rgb(p, q, h + 1 / 3);
+  const g = hue2rgb(p, q, h);
+  const b = hue2rgb(p, q, h - 1 / 3);
+
+  return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+}
+
+function hueShift(h, degrees) {
+  return ((h + degrees) % 360 + 360) % 360;
+}
+
+function invertRgb(r, g, b) {
+  return [255 - r, 255 - g, 255 - b];
+}
+
+// Extracts ONLY hue from a hex colour — the picker's own saturation/lightness
+// are discarded, because rendering always sources chroma from the piece's
+// shared `saturation` slider, never from the swatch a user happened to pick.
+// This is a one-way, lossy read (8-bit RGB quantizes hue), used exactly once
+// per user pick — never in a render loop, and never applied to a piece's own
+// seeded defaults, which keep their exact authored degree value untouched.
+// A grey/white/black pick (max === min) has no hue at all; callers must keep
+// the previous hue rather than let this return a meaningless 0 (red).
+function hexToHue(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = ((n >> 16) & 255) / 255;
+  const g = ((n >> 8) & 255) / 255;
+  const b = (n & 255) / 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  if (max === min) return null; // achromatic — caller must preserve prior hue
+  const d = max - min;
+  let h;
+  if (max === r) h = ((g - b) / d) % 6;
+  else if (max === g) h = (b - r) / d + 2;
+  else h = (r - g) / d + 4;
+  h *= 60;
+  return h < 0 ? h + 360 : h;
+}
+
+// The shared 0-1 ramp position -> {h, s} for a piece's two-stop palette.
+// Solid mode ignores `f` and always returns stop A; gradient mode lerps hue
+// between the two stops exactly as every piece's own per-element interpolation
+// did before this control existed (`hue + (hueB - hue) * f`). `s` is always
+// the piece's single shared saturation control — colour stops never carry
+// their own saturation. `hue`/`hueB` are the exact, hidden numeric palette
+// values (see shared/controls.js); `colorA`/`colorB` are their hex *view*
+// only and are never read here.
+function paletteHsl(values, f) {
+  const s = values.saturation;
+  if (values.colorMode === 'solid') return { h: values.hue, s };
+  return { h: values.hue + (values.hueB - values.hue) * f, s };
+}
+
+
+// --- inlined: ../../shared/controls.js ---
+// shared/controls.js
+
+// `category` routes a control to one of the panel's tiers — 'interaction',
+// 'color', or the default 'visual' — and is presentation-only: it changes
+// which DOM section a row renders in, never __LF_SPECS__'s declaration
+// order, which every gate that isn't the panel itself still reads flat.
+const SHARED_CONTROLS = [
+  { name: 'scale', label: 'Scale', type: 'range', min: 0, max: 2, step: 0.01, default: 1 },
+  { name: 'speed', label: 'Speed', type: 'range', min: 0, max: 2, step: 0.01, default: 1 },
+  { name: 'stroke', label: 'Stroke', type: 'range', min: 0, max: 2, step: 0.01, default: 1 },
+  { name: 'opacity', label: 'Opacity', type: 'range', min: 0, max: 1, step: 0.01, default: 1, category: 'color' },
+  // House look default is 0 (docs/house-look.md #1 — monochrome first); a
+  // piece pins its own saturation in its `defaults` block regardless.
+  { name: 'saturation', label: 'Saturation', type: 'range', min: 0, max: 1, step: 0.01, default: 0, category: 'color' },
+  // Solid/gradient palette. `colorA`/`colorB` are the authored controls a
+  // user actually sees and drags; `hue`/`hueB` are hidden (no panel row) —
+  // the exact numeric degrees every piece's render math still reads. Picking
+  // a colour writes the hidden field via `linkedHue` (see setValue below);
+  // the reverse never happens, so a piece's own seeded default hue is never
+  // round-tripped through 8-bit hex and stays exactly what the piece declares.
+  { name: 'colorMode', label: 'Color Mode', type: 'select', options: ['solid', 'gradient'], default: 'gradient', category: 'color' },
+  { name: 'colorA', label: 'Color A', type: 'color', default: '#00aaff', linkedHue: 'hue', category: 'color' },
+  { name: 'colorB', label: 'Color B', type: 'color', default: '#aa00ff', linkedHue: 'hueB', category: 'color' },
+  { name: 'hue', label: 'Hue', type: 'hidden', default: 200 },
+  { name: 'hueB', label: 'Hue B', type: 'hidden', default: 280 },
+  { name: 'invert', label: 'Invert', type: 'checkbox', default: false, category: 'color' },
+  { name: 'glow', label: 'Glow', type: 'range', min: 0, max: 2, step: 0.01, default: 0 },
+  { name: 'angle', label: 'Angle', type: 'range', min: 0, max: 360, step: 1, default: 0 },
+  { name: 'motion', label: 'Motion', type: 'range', min: 0, max: 2, step: 0.01, default: 1 },
+  { name: 'phase', label: 'Phase', type: 'range', min: 0, max: 2, step: 0.01, default: 0 },
+  { name: 'density', label: 'Density', type: 'range', min: 0.1, max: 2, step: 0.01, default: 1 },
+];
+
+// The shared preset vocabulary. Every piece declares all five; the names mean
+// the same intent everywhere, the values differ per piece. Exported so a
+// future verifier (e.g. tools/build.mjs) can check a piece's presets against
+// this set instead of hardcoding it a second time.
+const PRESET_NAMES = ['whisper', 'ink', 'neon', 'drift', 'dense'];
+
+// Stage C: sectioned, styled panel. Structure is from mock 1 (Interactions /
+// divider / Color+Visual / divider / Reset); appearance is from mock 2 (dark
+// rounded card, mono accent headers, gradient-fill sliders). The
+// PREVIEW_PLANE + VISUAL telemetry boxes in mock 2 are deferred — no data
+// feed for them yet — everything else about its styling is applied.
+const PANEL_CSS = `
+/* Fix round 1: the panel is a flex column so the scrollable middle
+   (.lf-body) can't push the footer (.lf-reset) off screen, and section
+   headers are now toggle buttons so the panel fits at rest. */
+.lf-panel { position: fixed; bottom: 12px; right: 12px; width: 300px;
+  background: #0b0b0f; color: #e8e8e8; font: 12px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 16px;
+  z-index: 9999; max-height: 80vh; overflow: hidden; box-sizing: border-box;
+  display: flex; flex-direction: column; }
+.lf-panel.collapsed .lf-body, .lf-panel.collapsed .lf-reset { display: none; }
+.lf-panel h3 { margin: 0; padding: 14px 18px 12px; font: 700 11px/1 ui-monospace,Menlo,monospace;
+  text-transform: uppercase; letter-spacing: .12em; color: #5fa07c; flex: none;
+  display: flex; align-items: center; justify-content: space-between; cursor: grab;
+  user-select: none; touch-action: none; }
+.lf-panel h3:active { cursor: grabbing; }
+.lf-panel h3 .lf-status { display: flex; align-items: center; gap: 5px; font: 500 10px/1 ui-monospace,Menlo,monospace;
+  letter-spacing: .05em; color: #8a8a9a; text-transform: none; }
+.lf-panel h3 .lf-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e;
+  box-shadow: 0 0 6px rgba(34,197,94,0.8); flex: none; }
+/* .lf-body is the ONLY scrolling region — header, footer and the mobile
+   handle sit outside it so they never scroll out of view. min-height: 0 is
+   load-bearing: without it a flex child won't shrink below its content size
+   and this scroller simply never activates. */
+.lf-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 18px 14px; }
+.lf-section-head { all: revert; appearance: none; background: none; border: none; padding: 0;
+  margin: 0 0 10px; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer;
+  font: 700 10px/1 ui-monospace,Menlo,monospace; text-transform: uppercase; letter-spacing: .12em;
+  color: #5fa07c; display: flex; align-items: center; justify-content: space-between; }
+.lf-section-head:focus-visible { outline: 2px solid #6fb4c9; outline-offset: 2px; }
+.lf-chevron { display: inline-block; font: 10px/1 ui-monospace,Menlo,monospace;
+  transition: transform .15s ease; }
+.lf-chevron::before { content: '\\25be'; }
+.lf-section.lf-section-collapsed .lf-chevron { transform: rotate(-90deg); }
+.lf-section.lf-section-collapsed .lf-section-body { display: none; }
+.lf-section + .lf-section { margin-top: 14px; }
+.lf-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 16px 0; }
+.lf-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.lf-row:last-child { margin-bottom: 0; }
+.lf-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.lf-row label { font: 10px/1 ui-monospace,Menlo,monospace; letter-spacing: .08em; text-transform: uppercase; color: #8a8a9a; }
+.lf-readout { font: 600 11px/1 ui-monospace,Menlo,monospace; color: #79af91; }
+.lf-row-checkbox { flex-direction: row; align-items: center; justify-content: space-between; }
+.lf-row-checkbox label { order: -1; }
+
+.lf-row select { width: 100%; box-sizing: border-box; appearance: none; -webkit-appearance: none;
+  background: #141419 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6"><path d="M0 0l5 6 5-6z" fill="%238a8a9a"/></svg>') no-repeat right 10px center;
+  color: #e8e8e8; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px;
+  padding: 7px 28px 7px 10px; font: 12px -apple-system,sans-serif; }
+
+/* Ruler-style slider (own design, ROADMAP 3.3): a thin band of tick marks
+   — a repeating-gradient track, minor ticks every 6.25% and a brighter
+   major tick every 25% — with the FILLED portion washed in the accent via
+   a second gradient layer sized by --lf-pct (same custom property
+   setRangeFill already writes on every value change, human-dragged or
+   gate-driven). The thumb is a hairline: a slim bar, not a dot, so it
+   reads as a position marker on the ruler rather than a ball riding a
+   pill. Hit area stays a generous 20px tall — only the drawn band is
+   thin — so touch/pointer accuracy doesn't suffer for the thinner look. */
+.lf-row input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 20px;
+  background: transparent; cursor: pointer; }
+.lf-row input[type=range]::-webkit-slider-runnable-track {
+  height: 3px; margin-top: 8px; border-radius: 0;
+  background-color: #24242b;
+  background-image:
+    linear-gradient(90deg, #7fa88c 0 var(--lf-pct, 0%), transparent 0),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 1px, transparent 1px 8.3333%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.75) 0 1px, transparent 1px 25%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.lf-row input[type=range]::-moz-range-track { height: 3px; margin-top: 8px; border-radius: 0;
+  background-color: #24242b;
+  background-image:
+    linear-gradient(90deg, #7fa88c 0 var(--lf-pct, 0%), transparent 0),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.4) 0 1px, transparent 1px 8.3333%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.75) 0 1px, transparent 1px 25%);
+}
+.lf-row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none;
+  width: 2px; height: 18px; margin-top: -8.5px; border-radius: 0;
+  background: #fff; box-shadow: 0 0 0 1px rgba(10,10,13,.9), 0 0 6px rgba(255,255,255,.7);
+  cursor: pointer; }
+.lf-row input[type=range]::-moz-range-thumb { width: 2px; height: 18px; border: none; border-radius: 0;
+  background: #fff; box-shadow: 0 0 0 1px rgba(10,10,13,.9), 0 0 6px rgba(255,255,255,.7); cursor: pointer; }
+.lf-row input[type=range]:focus-visible { outline: none; }
+.lf-row input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px rgba(10,10,13,.9), 0 0 0 4px rgba(111,180,201,.55); }
+.lf-row input[type=range]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px rgba(10,10,13,.9), 0 0 0 4px rgba(111,180,201,.55); }
+
+.lf-color-row { display: flex; align-items: center; gap: 8px; }
+.lf-color-row input[type=color] { width: 30px; height: 26px; padding: 0; border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px; background: none; cursor: pointer; flex: none; }
+.lf-hex { font: 12px ui-monospace,Menlo,monospace; color: #c9c9d4; text-transform: uppercase; }
+
+.lf-segmented { display: flex; gap: 6px; margin-bottom: 8px; }
+.lf-seg-btn { flex: 1; background: #141419; color: #8a8a9a; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; padding: 7px 8px; font: 11px -apple-system,sans-serif; cursor: pointer;
+  display: flex; align-items: center; gap: 6px; justify-content: center; }
+.lf-seg-btn::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1px solid #55556a; flex: none; }
+.lf-seg-btn.lf-seg-btn-active { color: #e8e8e8; border-color: #437057; }
+.lf-seg-btn.lf-seg-btn-active::before { border-color: #437057; background: #437057; }
+.lf-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Sticky footer (fix round 1, finding 1): a flex sibling of .lf-body, not a
+   child of it, so it never scrolls with the sections above it. Its own
+   background covers content scrolling underneath; its top border is the
+   hairline that reads it as a footer rather than a floating button. */
+.lf-reset { flex: none; width: 100%; box-sizing: border-box; margin: 0; background: #0b0b0f;
+  color: #e8e8e8; border: none; border-top: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0 0 16px 16px; padding: 12px 18px; cursor: pointer;
+  font: 11px -apple-system,sans-serif; }
+.lf-reset:hover { background: #141419; }
+.lf-presets { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; }
+.lf-chip { flex: 1 1 auto; background: #141419; color: #c9c9d4; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; padding: 5px 6px; font: 500 10px/1 ui-monospace,Menlo,monospace;
+  letter-spacing: .05em; text-transform: uppercase; cursor: pointer; }
+.lf-chip:hover { color: #fff; border-color: #55556a; }
+.lf-chip[aria-pressed="true"] { background: #437057; color: #e8e8e8; border-color: #437057; }
+.lf-chip:focus-visible { outline: 2px solid #6fb4c9; outline-offset: 1px; }
+
+/* Below ~640px: full-width sheet docked to the bottom edge, collapsed to a
+   handle by default so the artwork stays unobstructed. This is scoped
+   entirely to the media query and a separate in-memory flag — never the
+   persisted desktop 'collapsed' state — so it can't leak into desktop. */
+.lf-handle { display: none; }
+@media (max-width: 640px) {
+  .lf-panel { left: 0; right: 0; bottom: 0; width: 100%; max-height: 70vh;
+    border-radius: 16px 16px 0 0; border-bottom: none; }
+  .lf-handle { display: flex; flex: none; justify-content: center; padding: 8px 0; cursor: pointer; }
+  .lf-handle::before { content: ''; width: 36px; height: 4px; border-radius: 999px; background: #3a3a46; }
+  .lf-reset { border-radius: 0; }
+  .lf-panel.mobile-collapsed .lf-body,
+  .lf-panel.mobile-collapsed .lf-reset { display: none; }
+}
+`;
+
+function kindOf(spec) {
+  if (spec.type === 'checkbox') return 'boolean';
+  if (spec.type === 'color') return 'color';
+  if (spec.type === 'select') return 'enum';
+  if (spec.type === 'hidden') return 'hidden';
+  return 'number';
+}
+
+function injectCss() {
+  if (document.getElementById('lf-panel-css')) return;
+  const style = document.createElement('style');
+  style.id = 'lf-panel-css';
+  style.textContent = PANEL_CSS;
+  document.head.appendChild(style);
+}
+
+function createControlPanel({ pieceId, onChange, extraControls = [], defaults: defaultOverrides = {}, presets = {} }) {
+  injectCss();
+
+  // Gallery preview iframes load pieces with ?preview=1: same-origin means
+  // they'd otherwise read (and, on interaction, overwrite) the viewer's own
+  // localStorage:<pieceId> — showing a hovered card's saved tuning instead
+  // of its defaults. Under this flag we neither read nor write it. A piece
+  // opened directly, with no query string, is completely unaffected.
+  const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+
+  const storageKey = `linefield:${pieceId}`;
+  const allSpecs = [...SHARED_CONTROLS, ...extraControls];
+  const specByName = {};
+  // kind is the discriminant every gate must branch on, never `type`: a gate
+  // that switches on the type-name string would silently fall a new type
+  // into whichever branch it doesn't match. 'hidden' (hue/hueB) has no panel
+  // row at all and is excluded from control gates entirely — it is not a
+  // user-facing control, just the exact numeric value colorA/colorB drive.
+  for (const spec of allSpecs) {
+    spec.kind = kindOf(spec);
+    specByName[spec.name] = spec;
+  }
+  const defaults = {};
+  for (const spec of allSpecs) {
+    defaults[spec.name] = spec.name in defaultOverrides ? defaultOverrides[spec.name] : spec.default;
+  }
+
+  let saved = {};
+  if (!isPreview) {
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    } catch {
+      saved = {};
+    }
+  }
+
+  const values = { ...defaults, ...saved.values };
+  // Saved values bypass setValue(), so validate enum membership on load.
+  // An option removed or renamed since the save falls back to the control's
+  // resolved default, keeping the rendered select and values in sync.
+  for (const spec of allSpecs) {
+    if (spec.kind === 'enum' && !spec.options.includes(values[spec.name])) {
+      values[spec.name] = defaults[spec.name];
+    }
+  }
+  let collapsed = saved.collapsed || false;
+  let panelPosition = saved.position && Number.isFinite(saved.position.left) && Number.isFinite(saved.position.top)
+    ? saved.position
+    : null;
+  // Mobile-sheet collapse is a separate, unpersisted flag: it starts
+  // collapsed every load (handle-only, per the brief) and is scoped to the
+  // <=640px media query in CSS, so toggling it can never affect (or be
+  // affected by) the desktop `collapsed` state above.
+  let mobileCollapsed = true;
+  // Fix round 1, finding 2: sections collapse independently, persisted
+  // alongside `collapsed`/`values`. Interactions starts open (the thing the
+  // separation was for); Color and Visual start closed, so the panel fits
+  // on screen at rest. `saved.sections ?? {}` is deliberately defensive — a
+  // blob written before this change has no `sections` key at all, and
+  // reading it without the fallback would throw on spread below.
+  const DEFAULT_SECTION_OPEN = { interaction: true, color: false, visual: false };
+  const sectionOpen = { ...DEFAULT_SECTION_OPEN, ...(saved.sections ?? {}) };
+
+  const panel = document.createElement('div');
+  panel.className = 'lf-panel mobile-collapsed' + (collapsed ? ' collapsed' : '');
+  panel.setAttribute('data-lf-panel', '');
+
+  // Mobile-only drag handle (CSS hides it above the breakpoint). Tapping it
+  // expands/collapses the bottom sheet without touching desktop's own
+  // click-to-collapse heading below.
+  const handle = document.createElement('div');
+  handle.className = 'lf-handle';
+  handle.addEventListener('click', () => {
+    mobileCollapsed = !mobileCollapsed;
+    panel.classList.toggle('mobile-collapsed', mobileCollapsed);
+  });
+  panel.appendChild(handle);
+
+  const heading = document.createElement('h3');
+  const headingLabel = document.createElement('span');
+  headingLabel.textContent = 'Controls';
+  const status = document.createElement('span');
+  status.className = 'lf-status';
+  status.innerHTML = '<span class="lf-dot"></span>live';
+  heading.append(headingLabel, status);
+  heading.title = 'Drag to move · click to collapse';
+  let dragState = null;
+  let suppressHeadingClick = false;
+  heading.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || window.innerWidth <= 640) return;
+    const rect = panel.getBoundingClientRect();
+    dragState = { id: event.pointerId, startX: event.clientX, startY: event.clientY, left: rect.left, top: rect.top, moved: false };
+    heading.setPointerCapture(event.pointerId);
+  });
+  heading.addEventListener('pointermove', (event) => {
+    if (!dragState || event.pointerId !== dragState.id) return;
+    const dx = event.clientX - dragState.startX;
+    const dy = event.clientY - dragState.startY;
+    if (!dragState.moved && Math.hypot(dx, dy) < 4) return;
+    dragState.moved = true;
+    const maxLeft = Math.max(0, window.innerWidth - panel.offsetWidth);
+    const maxTop = Math.max(0, window.innerHeight - panel.offsetHeight);
+    panel.style.left = `${Math.min(maxLeft, Math.max(0, dragState.left + dx))}px`;
+    panel.style.top = `${Math.min(maxTop, Math.max(0, dragState.top + dy))}px`;
+    panel.style.right = 'auto';
+    panel.style.bottom = 'auto';
+  });
+  function finishPanelDrag(event) {
+    if (!dragState || event.pointerId !== dragState.id) return;
+    if (heading.hasPointerCapture(event.pointerId)) heading.releasePointerCapture(event.pointerId);
+    if (dragState.moved) {
+      panelPosition = { left: parseFloat(panel.style.left), top: parseFloat(panel.style.top) };
+      suppressHeadingClick = true;
+      persist();
+    }
+    dragState = null;
+  }
+  heading.addEventListener('pointerup', finishPanelDrag);
+  heading.addEventListener('pointercancel', finishPanelDrag);
+  heading.addEventListener('click', () => {
+    if (suppressHeadingClick) {
+      suppressHeadingClick = false;
+      return;
+    }
+    collapsed = !collapsed;
+    panel.classList.toggle('collapsed', collapsed);
+    persist();
+  });
+  panel.appendChild(heading);
+
+  const body = document.createElement('div');
+  body.className = 'lf-body';
+  panel.appendChild(body);
+
+  // The panel configures artwork visuals: camera angles in Interactions,
+  // palette in Color, and the remaining rendering parameters in Visual.
+  // Each section is a toggle-button header plus a body a category routes
+  // rows into — `sectionOf` below is the single place that mapping lives.
+  // Collapsing hides `.lf-section-body` via CSS only: rows stay in the DOM
+  // (never removed), so a gate that drives a control by name or by
+  // `row.querySelector` still finds it whether its section is open or not.
+  function makeSection(key, title) {
+    const section = document.createElement('div');
+    section.className = 'lf-section';
+
+    const headBtn = document.createElement('button');
+    headBtn.type = 'button';
+    headBtn.className = 'lf-section-head';
+    const headLabel = document.createElement('span');
+    headLabel.textContent = title;
+    const chevron = document.createElement('span');
+    chevron.className = 'lf-chevron';
+    headBtn.append(headLabel, chevron);
+
+    const sectionBody = document.createElement('div');
+    sectionBody.className = 'lf-section-body';
+    section.append(headBtn, sectionBody);
+
+    function applyOpenState() {
+      const open = sectionOpen[key];
+      headBtn.setAttribute('aria-expanded', String(open));
+      section.classList.toggle('lf-section-collapsed', !open);
+    }
+    applyOpenState();
+    headBtn.addEventListener('click', () => {
+      sectionOpen[key] = !sectionOpen[key];
+      applyOpenState();
+      persist();
+    });
+
+    return { el: section, body: sectionBody };
+  }
+  const secInteraction = makeSection('interaction', 'Interactions');
+  const secColor = makeSection('color', 'Color');
+  const secVisual = makeSection('visual', 'Visual');
+  body.appendChild(secInteraction.el);
+  body.appendChild(document.createElement('hr')).className = 'lf-divider';
+  body.appendChild(secColor.el);
+  body.appendChild(secVisual.el);
+
+  // category is optional and defaults to 'visual'. Only 'interaction' and
+  // 'color' route a control out of Visual — 'motion'/'form'/'ink' (the
+  // piece-extra sub-tags called out in the brief) are metadata for a future
+  // stage and land in Visual today, same as an uncategorised control.
+  function sectionOf(spec) {
+    if (spec.category === 'interaction') return secInteraction.body;
+    if (spec.category === 'color') return secColor.body;
+    return secVisual.body;
+  }
+
+  // Per-control render hook. Covers <input type=range|checkbox|color> and
+  // <select> uniformly; a future widget that isn't a bare input/select would
+  // register its own render(v) instead, so setValue below stays agnostic to
+  // what is actually on screen.
+  const controllers = {};
+
+  // Clamp to the spec's declared range where numeric, then snap to its step
+  // the same way <input type=range> snaps on a programmatic .value set. That
+  // browser-side snap is exactly what the old DOM round-trip captured (set
+  // .value, then read it back post-sanitization); setValue writes values[]
+  // directly and never reads the DOM back, so without this step a control's
+  // displayed slider position and its rendered value can disagree — the
+  // Pitch/Yaw divergence this stage exists to remove, reintroduced. Not
+  // applied to booleans (kind === 'boolean') or to a name with no known spec.
+  function clampValue(spec, v) {
+    // Enum membership is not optional: a value outside spec.options must be
+    // rejected rather than written, or __LF_VALUES__ and the rendered <select>
+    // diverge (the <select> silently ignores an out-of-range .value while
+    // the state object keeps whatever was passed in). Falls back to the
+    // control's current value, the same "previous value stands" rule a
+    // number's clamp already applies at its min/max.
+    if (spec?.kind === 'enum') {
+      return spec.options.includes(v) ? v : values[spec.name];
+    }
+    if (!spec || spec.kind !== 'number' || typeof spec.min !== 'number' || typeof spec.max !== 'number') {
+      return v;
+    }
+    const clamped = Math.min(spec.max, Math.max(spec.min, v));
+    const step = Number(spec.step);
+    if (!(step > 0)) return clamped;
+    const snapped = spec.min + Math.round((clamped - spec.min) / step) * step;
+    const decimals = (String(step).split('.')[1] || '').length;
+    return decimals ? Number(snapped.toFixed(decimals)) : snapped;
+  }
+
+  // THE write path. Every value change — a drag, a preset, Reset, or a gate
+  // script driving the panel with no DOM at all — goes through this and only
+  // this, so a value set by an audit renders identically to the same value
+  // set by a human: clamp -> write -> render -> clear active chip -> fire
+  // onChange exactly once -> persist if asked.
+  function setValue(name, value, { persist: shouldPersist = true } = {}) {
+    const spec = specByName[name];
+    const v = clampValue(spec, value);
+    values[name] = v;
+    // A colour control's spec names the hidden numeric field it drives
+    // (colorA -> hue, colorB -> hueB). This is the ONLY place that hex gets
+    // decoded — once per pick, never in a render loop — and it never runs
+    // for a programmatic write to the hidden field itself (see applyValues,
+    // which reasserts hue/hueB after this fires so a preset/reset always
+    // lands on the exact declared number, not a lossy decode of colorA/
+    // colorB). An achromatic pick (grey/white/black) has no hue to extract;
+    // hexToHue returns null and the previous hue is left untouched.
+    if (spec?.linkedHue) {
+      const decoded = hexToHue(v);
+      if (decoded !== null) values[spec.linkedHue] = decoded;
+    }
+    controllers[name]?.render(v);
+    if (name === 'colorMode') controllers.colorB?.setRowVisible?.(v === 'gradient');
+    setActiveChip(null);
+    onChange(name, v, values);
+    if (shouldPersist) persist();
+  }
+
+  // Same decimals rule clampValue's step-snap uses, so a slider's readout
+  // never shows more precision than the control itself actually holds.
+  function formatNumber(spec, v) {
+    const decimals = (String(spec.step).split('.')[1] || '').length;
+    return decimals ? Number(v).toFixed(decimals) : String(v);
+  }
+
+  // Mock 2's slider fill is a gradient over the FILLED portion only, unfilled
+  // remainder flat grey — not achievable in pure CSS for a native <input
+  // type=range> (no fill-percentage selector exists), so render() also
+  // writes this custom property every time a value changes, human-dragged or
+  // gate-driven, and the two-stop `background-size` trick in PANEL_CSS reads it.
+  function setRangeFill(input, spec, v) {
+    const pct = spec.max > spec.min ? ((v - spec.min) / (spec.max - spec.min)) * 100 : 0;
+    input.style.setProperty('--lf-pct', `${pct}%`);
+  }
+
+  // Mock 2's "(•) Solid ( ) Gradient" radio pair, without a second real
+  // <input> in colorMode's row: the row's one real control stays the
+  // <select> buildRow already built (kept in the DOM, driven exactly the way
+  // test-interactions.mjs dispatches a real DOM `input` event), visually
+  // hidden, with a composite pair of buttons layered in front of it that
+  // call setValue the same way any other control does. This is the
+  // registration hook, not a second write path: the buttons never touch
+  // `values` themselves.
+  function enhanceColorModeToggle(row, select, spec) {
+    select.classList.add('lf-visually-hidden');
+    const seg = document.createElement('div');
+    seg.className = 'lf-segmented';
+    const buttons = {};
+    for (const opt of spec.options) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lf-seg-btn';
+      btn.textContent = opt.charAt(0).toUpperCase() + opt.slice(1);
+      btn.addEventListener('click', () => setValue(spec.name, opt));
+      buttons[opt] = btn;
+      seg.appendChild(btn);
+    }
+    row.insertBefore(seg, select);
+    const baseRender = controllers[spec.name].render;
+    controllers[spec.name].render = (v) => {
+      baseRender(v);
+      for (const [opt, btn] of Object.entries(buttons)) btn.classList.toggle('lf-seg-btn-active', opt === v);
+    };
+    controllers[spec.name].render(values[spec.name]);
+  }
+
+  function buildRow(spec) {
+    // 'hidden' (hue/hueB) is not a control — no row, no input, no DOM at all.
+    // It stays in allSpecs/defaults/values so the rest of the machinery
+    // (defaults composition, presets, persistence) treats it like any other
+    // value; it is simply never rendered or driven directly.
+    if (spec.type === 'hidden') return;
+
+    const row = document.createElement('div');
+    row.className = 'lf-row';
+    let input;
+    let readoutEl = null;
+    let hexEl = null;
+
+    if (spec.type === 'checkbox') {
+      // Compact single line — label and box side by side, matching mock 2's
+      // "Invert [ ]" — rather than the label-above-control layout every
+      // other control below uses.
+      row.classList.add('lf-row-checkbox');
+      const label = document.createElement('label');
+      label.textContent = spec.label;
+      input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = !!values[spec.name];
+      row.append(label, input);
+    } else {
+      const head = document.createElement('div');
+      head.className = 'lf-row-head';
+      const label = document.createElement('label');
+      label.textContent = spec.label;
+      head.appendChild(label);
+
+      if (spec.type === 'color') {
+        input = document.createElement('input');
+        input.type = 'color';
+        input.value = values[spec.name];
+        row.appendChild(head);
+        const colorRow = document.createElement('div');
+        colorRow.className = 'lf-color-row';
+        hexEl = document.createElement('span');
+        hexEl.className = 'lf-hex';
+        hexEl.textContent = values[spec.name];
+        colorRow.append(input, hexEl);
+        row.appendChild(colorRow);
+      } else if (spec.type === 'select') {
+        input = document.createElement('select');
+        for (const opt of spec.options) {
+          const o = document.createElement('option');
+          o.value = opt;
+          o.textContent = opt;
+          input.appendChild(o);
+        }
+        input.value = values[spec.name];
+        row.append(head, input);
+      } else {
+        readoutEl = document.createElement('span');
+        readoutEl.className = 'lf-readout';
+        readoutEl.textContent = formatNumber(spec, values[spec.name]);
+        head.appendChild(readoutEl);
+        input = document.createElement('input');
+        input.type = 'range';
+        input.min = spec.min;
+        input.max = spec.max;
+        input.step = spec.step;
+        input.value = values[spec.name];
+        row.append(head, input);
+        setRangeFill(input, spec, values[spec.name]);
+      }
+    }
+
+    // Thin adapter: read the raw DOM value and hand it to setValue. It must
+    // not touch values/onChange/persistence itself — setValue is the only
+    // write path (see above).
+    input.addEventListener('input', () => {
+      const v = spec.type === 'checkbox' ? input.checked
+        : (spec.type === 'color' || spec.type === 'select') ? input.value
+        : parseFloat(input.value);
+      setValue(spec.name, v);
+    });
+
+    controllers[spec.name] = {
+      render(v) {
+        if (spec.type === 'checkbox') { input.checked = v; return; }
+        input.value = v;
+        if (readoutEl) readoutEl.textContent = formatNumber(spec, v);
+        if (hexEl) hexEl.textContent = v;
+        if (spec.type !== 'color' && spec.type !== 'select') setRangeFill(input, spec, v);
+      },
+      setRowVisible(visible) {
+        row.style.display = visible ? '' : 'none';
+      },
+    };
+
+    if (spec.name === 'colorMode') enhanceColorModeToggle(row, input, spec);
+
+    sectionOf(spec).appendChild(row);
+  }
+
+  // Presets are the same operation the reset button already performed: write
+  // every control, update its input, fire onChange, persist. The only
+  // difference is which map is written. Composing over `defaults` is what
+  // makes a partial preset safe — a control the preset omits lands on the
+  // piece's own default rather than keeping the previous preset's value.
+  function applyValues(map) {
+    const next = { ...defaults, ...map };
+    for (const spec of allSpecs) setValue(spec.name, next[spec.name], { persist: false });
+    // setValue(colorA/colorB, ...) above may have just overwritten hue/hueB
+    // with a lossy hex decode — order-dependent otherwise, since 'hidden'
+    // specs are plain entries in the same allSpecs array. The exact value
+    // `next` already carries always wins on a programmatic write (preset,
+    // Reset, ?preset= on load): reassert it directly, no side effects, so
+    // these paths render at exactly the declared number, never an
+    // approximation of it.
+    for (const spec of allSpecs) {
+      if (spec.kind === 'hidden') values[spec.name] = next[spec.name];
+    }
+    persist();
+  }
+
+  const presetNames = Object.keys(presets);
+  let chipRow = null;
+  const chips = {};
+
+  function setActiveChip(name) {
+    for (const [n, el] of Object.entries(chips)) {
+      el.setAttribute('aria-pressed', String(n === name));
+    }
+  }
+
+  if (presetNames.length) {
+    chipRow = document.createElement('div');
+    chipRow.className = 'lf-presets';
+    for (const name of presetNames) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'lf-chip';
+      chip.dataset.preset = name;
+      chip.textContent = name;
+      chip.setAttribute('aria-pressed', 'false');
+      chip.addEventListener('click', () => {
+        applyValues(presets[name]);
+        setActiveChip(name);
+      });
+      chips[name] = chip;
+      chipRow.appendChild(chip);
+    }
+    // Presets sit above every section, ahead of the two tiers built earlier
+    // in this function — insertBefore rather than appendChild, since the
+    // section containers are already in `body` by this point.
+    body.insertBefore(chipRow, secInteraction.el);
+  }
+
+  for (const spec of allSpecs) buildRow(spec);
+  // colorB's row only makes sense in gradient mode; setValue toggles it on
+  // every subsequent change, this sets the correct initial state.
+  controllers.colorB?.setRowVisible?.(values.colorMode === 'gradient');
+
+  // Reset is a sticky footer (fix round 1, finding 1): a sibling of `body`,
+  // not a child of it, so the flex layout in PANEL_CSS keeps it pinned to
+  // the panel's bottom edge regardless of how far `body` is scrolled. Still
+  // inside `panel`, which carries `data-lf-panel` — the hard constraint is
+  // about that attribute, not about which direct child holds a row.
+  const resetBtn = document.createElement('button');
+  resetBtn.className = 'lf-reset';
+  resetBtn.textContent = 'Reset to defaults';
+  resetBtn.addEventListener('click', () => {
+    applyValues(defaults);
+    setActiveChip(null);
+  });
+  panel.appendChild(resetBtn);
+
+  document.body.appendChild(panel);
+
+  function applyPanelPosition() {
+    if (window.innerWidth <= 640 || !panelPosition) {
+      panel.style.removeProperty('left');
+      panel.style.removeProperty('top');
+      panel.style.removeProperty('right');
+      panel.style.removeProperty('bottom');
+      return;
+    }
+    const maxLeft = Math.max(0, window.innerWidth - panel.offsetWidth);
+    const maxTop = Math.max(0, window.innerHeight - panel.offsetHeight);
+    panelPosition.left = Math.min(maxLeft, Math.max(0, panelPosition.left));
+    panelPosition.top = Math.min(maxTop, Math.max(0, panelPosition.top));
+    panel.style.left = `${panelPosition.left}px`;
+    panel.style.top = `${panelPosition.top}px`;
+    panel.style.right = 'auto';
+    panel.style.bottom = 'auto';
+  }
+  applyPanelPosition();
+  window.addEventListener('resize', applyPanelPosition);
+
+  function persist() {
+    if (isPreview) return;
+    localStorage.setItem(storageKey, JSON.stringify({ collapsed, values, sections: sectionOpen, position: panelPosition }));
+  }
+
+  // Declared, uncomposed. tools/build.mjs reads this off the loaded page
+  // instead of regex-parsing the HTML, so there is no second copy of the
+  // preset data to drift out of sync.
+  window.__LF_PRESETS__ = presets;
+  // The resolved control specs (name/type/min/max/step), for gate scripts that
+  // need to validate preset values against declared ranges without parsing HTML.
+  window.__LF_SPECS__ = allSpecs;
+  // The live value object, for gate scripts. Same reference the panel mutates.
+  window.__LF_VALUES__ = values;
+  // The write path itself, for gate scripts that need to drive controls with
+  // no DOM query at all — e.g. tools/audit-controls.mjs, which otherwise
+  // depends on positional row indices no future widget need honour.
+  window.__LF_PANEL__ = { setValue };
+
+  // Highest precedence on load: an explicit ?preset= beats saved localStorage,
+  // which beats the piece's defaults. Applied after every row exists so the
+  // inputs are there to update. An unknown name is ignored deliberately — a
+  // stale shared link should open the piece, not break it.
+  const requested = new URLSearchParams(location.search).get('preset');
+  if (requested && requested in presets) {
+    applyValues(presets[requested]);
+    setActiveChip(requested);
+  }
+
+  return {
+    values,
+    el: panel,
+    setValue,
+    addControl(spec) {
+      spec.kind = kindOf(spec);
+      specByName[spec.name] = spec;
+      allSpecs.push(spec);
+      defaults[spec.name] = spec.default;
+      // Route through setValue — THE write path (see above) — rather than
+      // writing `values` directly. setValue's own render() optional-chains
+      // through `controllers[name]` (undefined until buildRow below runs),
+      // so calling it first is a harmless no-op render and leaves `values`
+      // holding the exact number buildRow then reads for the row's initial
+      // DOM state. Same precedence `{ ...defaults, ...saved.values }` uses
+      // at panel construction: a value already in `values` (e.g. restored
+      // from localStorage before this control existed) wins over the spec's
+      // own default, never silently overwritten.
+      setValue(spec.name, spec.name in values ? values[spec.name] : spec.default);
+      buildRow(spec);
+    },
+  };
+}
+
+
+// --- inlined: ../../shared/anim.js ---
+// shared/anim.js
+
+// Max per-frame dt (seconds) after a tab-switch/GC stall, so a single huge
+// frame doesn't fling particles across the canvas. Ported from
+// cc-webgl/src/core/FrameScheduler.ts's DT_CLAMP_SECONDS.
+const ANIM_DT_CLAMP_SECONDS = 0.1;
+
+function createLoop({ onFrame, speed = 1 }) {
+  let running = false;
+  let paused = false;
+  let lastTime = 0;
+  let elapsed = 0;
+  let rafId = null;
+  let currentSpeed = speed;
+
+  function tick(now) {
+    if (!running || paused) return;
+    const rawDt = lastTime ? (now - lastTime) / 1000 : 0;
+    const clampedDt = Math.min(Math.max(rawDt, 0), ANIM_DT_CLAMP_SECONDS);
+    lastTime = now;
+    const scaledDt = clampedDt * currentSpeed;
+    elapsed += scaledDt;
+    onFrame(scaledDt, elapsed);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function handleVisibilityChange() {
+    if (typeof document === 'undefined') return;
+    if (document.hidden) {
+      paused = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else if (running && paused) {
+      paused = false;
+      // Reset the sentinel instead of computing a real dt, so resume doesn't
+      // produce a giant catch-up frame — same reasoning as start()'s reset.
+      lastTime = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  return {
+    start() {
+      if (running) return;
+      running = true;
+      paused = false;
+      lastTime = 0;
+      if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+      }
+      rafId = requestAnimationFrame(tick);
+    },
+    stop() {
+      running = false;
+      paused = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+      }
+    },
+    setSpeed(n) {
+      currentSpeed = n;
+    },
+    get isRunning() {
+      return running;
+    },
+  };
+}
+
+
+// --- inlined: ../../shared/export.js ---
+// shared/export.js
+
+function download(filename, blobOrUrl, mime) {
+  const url = blobOrUrl instanceof Blob ? URL.createObjectURL(blobOrUrl) : blobOrUrl;
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  if (blobOrUrl instanceof Blob) URL.revokeObjectURL(url);
+}
+
+function exportPng(canvas, { multiplier = 1 } = {}) {
+  if (multiplier === 1) {
+    canvas.toBlob((blob) => download('linefield.png', blob), 'image/png');
+    return;
+  }
+  const scaled = document.createElement('canvas');
+  scaled.width = canvas.width * multiplier;
+  scaled.height = canvas.height * multiplier;
+  const ctx = scaled.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(canvas, 0, 0, scaled.width, scaled.height);
+  scaled.toBlob((blob) => download('linefield.png', blob), 'image/png');
+}
+
+// `texts` is optional and additive — glyph-mark pieces (matrix-code) pass
+// SVG native <text> elements instead of polylines, since a glyph has no
+// meaningful line-segment geometry to export. Stroke-path pieces never pass
+// it, so their output is byte-identical to before this option existed.
+function exportSvg(paths, { width = 800, height = 600, texts = [], polygons = [], circles = [] } = {}) {
+  const polylines = paths
+    .map((pts) => {
+      const pointsAttr = pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
+      return `<polyline points="${pointsAttr}" fill="none" stroke="black" stroke-width="1" />`;
+    })
+    .join('\n');
+
+  const textEls = texts
+    .map(({ x, y, ch, size, fontFamily, anchor, baseline, rotation, strokeWidth }) => {
+      const safeCh = String(ch).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeFont = String(fontFamily || 'monospace').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const placement = `${['start', 'middle', 'end'].includes(anchor) ? ` text-anchor="${anchor}"` : ''}${['central', 'middle', 'alphabetic', 'hanging'].includes(baseline) ? ` dominant-baseline="${baseline}"` : ''}${Number.isFinite(rotation) ? ` transform="rotate(${rotation} ${x} ${y})"` : ''}`;
+      const stroke = Number.isFinite(strokeWidth) && strokeWidth > 0 ? ` stroke="black" stroke-width="${strokeWidth}"` : '';
+      return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-family="${safeFont}" font-size="${size.toFixed(2)}" fill="black"${placement}${stroke}>${safeCh}</text>`;
+    })
+    .join('\n');
+
+  // Filled-mark pieces supply already-transformed corners; existing path
+  // and text callers retain their exact serialization when this is empty.
+  const polygonEls = polygons.map(({ points, fill = 'black', opacity = 1 }) => {
+    const pointsAttr = points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
+    const safeFill = String(fill).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const alpha = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity)) : 1;
+    return `<polygon points="${pointsAttr}" fill="${safeFill}" opacity="${alpha.toFixed(4)}" />`;
+  }).join('\n');
+  // Halftone pieces pass filled dots as circles. Every other caller leaves
+  // this empty, so its serialization is byte-identical to before.
+  const circleEls = circles.map(({ cx, cy, r, fill = 'black', opacity = 1 }) => {
+    const safeFill = String(fill).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const alpha = Number.isFinite(opacity) ? Math.max(0, Math.min(1, opacity)) : 1;
+    return `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${r.toFixed(2)}" fill="${safeFill}" opacity="${alpha.toFixed(4)}" />`;
+  }).join('\n');
+  const marks = [polylines, textEls, polygonEls, circleEls].filter(Boolean).join('\n');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n${marks}\n</svg>`;
+  const blob = new Blob([svg], { type: 'image/svg+xml' });
+  download('linefield.svg', blob);
+}
+
+async function exportSource({ filename = 'linefield-source.html' } = {}) {
+  const url = location.href.split(/[?#]/)[0];
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`exportSource: could not fetch source (${res.status})`);
+  const blob = await res.blob();
+  download(filename, blob);
+  return blob;
+}
+
+// The piece's own import statements are the registration. A hand-maintained
+// list is a silent-failure surface: omit an entry and the baked file is
+// valid, loads without error, and renders nothing. That shipped once.
+const SHARED_IMPORT_RE =
+  /^\s*import\s*\{[^}]*\}\s*from\s*['"](\.\.\/\.\.\/shared\/[^'"]+\.js)['"];?\s*$/gm;
+
+// A shared module importing ANOTHER shared module (e.g. controls.js reading
+// hexToHue from color.js) addresses it as './color.js' — same directory,
+// different relative base than the piece's '../../shared/color.js'. Matched
+// separately and normalised back to the piece-style path below so the same
+// `seen` dedupe applies to both forms of the same file.
+const INNER_SHARED_IMPORT_RE =
+  /^\s*import\s*\{[^}]*\}\s*from\s*['"]\.\/([^'"]+\.js)['"];?\s*$/gm;
+
+function stripExports(src) {
+  // `export function foo` / `export const foo` -> drop the `export ` keyword.
+  return src.replace(/^export\s+/gm, '');
+}
+
+function stripInnerImports(src) {
+  return src.replace(INNER_SHARED_IMPORT_RE, '');
+}
+
+// Topological sort (post-order DFS) over the shared-module import graph, not
+// just the piece's own top-level imports, and NOT discovery (BFS) order.
+// Scanning only the piece script is exactly the hand-maintained-list failure
+// this function's own comment already warns about, one level removed: a
+// shared module's OWN imports were invisible to it, so a new cross-shared-
+// module import survived verbatim into a classic (non-module) inline script.
+//
+// BFS discovery order is not enough once a shared module reads another
+// shared module's binding at TOP LEVEL (module-evaluation time), not just
+// inside a function body called later. controls.js is always a piece's
+// first import, so BFS always placed it first in the concatenated output —
+// fine for `hexToHue` (from color.js), which is only called inside
+// `setValue`, deferred to call time. A shared module that reads an imported
+// binding at top level instead must have that dependency emitted first.
+//
+// A post-order DFS guarantees every module's dependencies appear before it
+// in the emitted output, independent of whether the consumer reads the
+// dependency's binding at top level or lazily inside a function — the
+// general fix, not a per-call-site workaround. See
+// skills/building-generative-backgrounds/SKILL.md, "Inlining and bundling".
+async function inlineSharedModules(pieceScriptSrc) {
+  const strippedPieceSrc = pieceScriptSrc.replace(SHARED_IMPORT_RE, '');
+  const initial = [...pieceScriptSrc.matchAll(SHARED_IMPORT_RE)].map((m) => m[1]);
+  if (!initial.length) {
+    throw new Error('bakeHtml: the piece imports no shared modules — refusing to bake a file that would render blank');
+  }
+
+  const srcByPath = new Map();
+  const order = []; // post-order: a module's dependencies land before it
+  const done = new Set();
+  const visiting = new Set(); // cycle guard — a real cycle would recurse forever otherwise
+
+  async function visit(path) {
+    if (done.has(path)) return;
+    if (visiting.has(path)) {
+      throw new Error(`bakeHtml: circular shared-module import detected at ${path}`);
+    }
+    visiting.add(path);
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(`bakeHtml: could not fetch ${path} (${res.status})`);
+    const src = await res.text();
+    srcByPath.set(path, src);
+    // Normalise './foo.js' found INSIDE a shared module to the same
+    // '../../shared/foo.js' form the piece-level regex produces, so a module
+    // reached both ways (e.g. color.js: directly by the piece, and via
+    // controls.js) is only ever inlined once.
+    const inner = [...src.matchAll(INNER_SHARED_IMPORT_RE)].map((m) => `../../shared/${m[1]}`);
+    for (const p of inner) await visit(p);
+    visiting.delete(path);
+    done.add(path);
+    order.push(path);
+  }
+
+  for (const path of initial) await visit(path);
+
+  const bodies = order.map((path) => {
+    const src = srcByPath.get(path);
+    return `// --- inlined: ${path} ---\n${stripInnerImports(stripExports(src))}`;
+  });
+
+  return `${bodies.join('\n\n')}\n\n// --- piece script ---\n${strippedPieceSrc}`;
+}
+
+async function bakeHtml({ sourceHtml, values }) {
+  const doc = new DOMParser().parseFromString(sourceHtml, 'text/html');
+  doc.querySelectorAll('[data-lf-panel]').forEach((el) => el.remove());
+
+  const pieceScript = doc.querySelector('script[type="module"]');
+  const pieceScriptSrc = pieceScript ? pieceScript.textContent : '';
+  if (pieceScript) pieceScript.remove();
+
+  const inlinedSrc = await inlineSharedModules(pieceScriptSrc);
+
+  const safeJson = JSON.stringify(values).replace(/</g, '\\u003c');
+  const inject = doc.createElement('script');
+  inject.textContent = `window.__LF_BAKED_VALUES__ = ${safeJson};\n${inlinedSrc}`;
+  doc.body.appendChild(inject);
+
+  const baked = `<!doctype html>\n${doc.documentElement.outerHTML}`;
+  const blob = new Blob([baked], { type: 'text/html' });
+  download('linefield-baked.html', blob);
+  return baked;
+}
+
+function describeForAI({ pieceName, values }) {
+  const parts = Object.entries(values)
+    .map(([k, v]) => `${k}=${typeof v === 'number' ? v.toFixed(2) : v}`)
+    .join(', ');
+  const text = `A generative line-art background piece called "${pieceName}", rendered on an HTML canvas with parameters: ${parts}.`;
+  if (navigator.clipboard) navigator.clipboard.writeText(text);
+  return text;
+}
+
+
+// --- piece script ---
+
+
+
+
+  const PIECE_ID = 'dark-nebula';
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // The composition is authored in a 1280x800 design frame and fitted to
+  // the canvas by cover. Scale and Angle act about PIVOT, which sits at the
+  // anchor, so the young star stays put while the cloud grows or turns.
+  const REF_W = 1280, REF_H = 800;
+  const PIVOT = [0.49 * REF_W, 0.48 * REF_H];
+  const PERIOD = 32;      // seconds per loop at Speed 1; every term is an integer harmonic
+  const SEED = 15838;
+  const G = 2;            // field grid step, screen px
+  const STAR_MARGIN = 32; // the 13 px near layer at Motion 2 never uncovers an edge
+  const HUE_STEPS = 8, LEVELS = 1024;
+
+  const PRESETS = {
+    whisper: { opacity: 0.9, stroke: 0.8, density: 0.7, rim: 0.75, scale: 0.75, glow: 0 },
+    ink:     { opacity: 1, stroke: 1.5, density: 0.85, rim: 1.5, saturation: 0, glow: 0, angle: 12 },
+    neon:    { opacity: 1, stroke: 1.1, density: 1, rim: 1.3, saturation: 0.85, glow: 1.2 },
+    drift:   { opacity: 0.9, stroke: 0.9, density: 0.8, speed: 0.4, motion: 1.9, phase: 0.6, scale: 1.3 },
+    dense:   { opacity: 1, stroke: 1.2, density: 1.9, rim: 1.25, scale: 1.6, angle: 348 },
+  };
+
+  const baked = window.__LF_BAKED_VALUES__;
+  const panel = baked ? null : createControlPanel({
+    pieceId: PIECE_ID,
+    presets: PRESETS,
+    onChange: () => {},
+    extraControls: [
+      // The hidden star's light on the cloud's lit face and its wisps. The
+      // young star's own pocket of lit dust is not part of it.
+      { name: 'rim', label: 'Rim', type: 'range', min: 0, max: 2, step: 0.01, default: 1, category: 'ink' },
+    ],
+    defaults: { hue: 28, hueB: 215, saturation: 0, scale: 1, colorMode: 'gradient', colorA: '#ffa04d', colorB: '#4d97ff' },
+  });
+  const currentValues = baked || panel.values;
+
+  // ---------- seeded noise ------------------------------------------------
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const gauss = (d, s) => Math.exp(-(d * d) / (2 * s * s));
+  const clamp01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+  const sstep = (a, b, v) => { const t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Seeded 2D gradient noise, roughly [-1, 1].
+  function gnoise(r) {
+    const P = new Uint16Array(512), GX = new Float32Array(256), GY = new Float32Array(256);
+    for (let i = 0; i < 256; i++) { P[i] = i; const a = r() * 6.2832; GX[i] = Math.cos(a); GY[i] = Math.sin(a); }
+    for (let i = 255; i > 0; i--) { const j = (r() * (i + 1)) | 0; const t = P[i]; P[i] = P[j]; P[j] = t; }
+    for (let i = 0; i < 256; i++) P[i + 256] = P[i];
+    const f = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+    return (x, y) => {
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const X = xi & 255, Y = yi & 255;
+      const a = P[P[X] + Y], b = P[P[X + 1] + Y], c = P[P[X] + Y + 1], d = P[P[X + 1] + Y + 1];
+      const na = GX[a] * xf + GY[a] * yf, nb = GX[b] * (xf - 1) + GY[b] * yf;
+      const nc = GX[c] * xf + GY[c] * (yf - 1), nd = GX[d] * (xf - 1) + GY[d] * (yf - 1);
+      const u = f(xf), v = f(yf);
+      return 1.6 * (na + (nb - na) * u + (nc - na) * v + (na - nb - nc + nd) * u * v);
+    };
+  }
+  // fBm with per-octave rotation; mode 0 plain, 1 ridged (1-|n|), 2 billow (|n|).
+  function fbm(r, oct = 5, mode = 0, gain = 0.5) {
+    const n = gnoise(r);
+    const offs = []; for (let i = 0; i < oct; i++) offs.push([r() * 100, r() * 100]);
+    const c = 0.8, s = 0.6;
+    let norm = 0; for (let i = 0, a = 1; i < oct; i++, a *= gain) norm += a;
+    return (x, y) => {
+      let sum = 0, amp = 1;
+      for (let i = 0; i < oct; i++) {
+        let v = n(x + offs[i][0], y + offs[i][1]);
+        if (mode === 1) v = 1 - Math.abs(v); else if (mode === 2) v = Math.abs(v) * 2 - 1;
+        sum += amp * v; amp *= gain;
+        const nx = (c * x - s * y) * 2.03, ny = (s * x + c * y) * 2.03; x = nx; y = ny;
+      }
+      return sum / norm;
+    };
+  }
+  // A cumulus-like mass: gaussian lobes scattered along a polyline path.
+  function billows(r, path, n, rmin, rmax, spread) {
+    const L = []; let tot = 0;
+    for (let i = 0; i < path.length - 1; i++) { const l = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]); L.push(l); tot += l; }
+    const blobs = [];
+    for (let k = 0; k < n; k++) {
+      let d = r() * tot, i = 0; while (i < L.length - 1 && d > L[i]) { d -= L[i]; i++; }
+      const t = Math.min(1, d / L[i]), a = path[i], b = path[i + 1];
+      const rr = rmin + (rmax - rmin) * Math.pow(r(), 1.6);
+      const ang = r() * 6.2832, off = Math.sqrt(r()) * spread * rr;
+      blobs.push([a[0] + (b[0] - a[0]) * t + Math.cos(ang) * off, a[1] + (b[1] - a[1]) * t + Math.sin(ang) * off, rr]);
+    }
+    return (x, y) => {
+      let m = 0;
+      for (const [bx, by, br] of blobs) { const dx = x - bx, dy = y - by, q = (dx * dx + dy * dy) / (br * br); if (q < 9) m += Math.exp(-q); }
+      return m;
+    };
+  }
+  function bil(f, GW, GH, fx, fy) {
+    if (fx < 0) fx = 0; if (fy < 0) fy = 0; if (fx > GW - 1.001) fx = GW - 1.001; if (fy > GH - 1.001) fy = GH - 1.001;
+    const x0 = fx | 0, y0 = fy | 0, tx = fx - x0, ty = fy - y0, i = y0 * GW + x0;
+    return (f[i] * (1 - tx) + f[i + 1] * tx) * (1 - ty) + (f[i + GW] * (1 - tx) + f[i + GW + 1] * tx) * ty;
+  }
+  function splat(buf, W, H, x, y, a) {
+    const x0 = Math.floor(x - 0.5), y0 = Math.floor(y - 0.5), tx = x - 0.5 - x0, ty = y - 0.5 - y0;
+    if (x0 < 0 || y0 < 0 || x0 >= W - 1 || y0 >= H - 1) return;
+    const i = y0 * W + x0;
+    buf[i] += a * (1 - tx) * (1 - ty); buf[i + 1] += a * tx * (1 - ty);
+    buf[i + W] += a * (1 - tx) * ty; buf[i + W + 1] += a * tx * ty;
+  }
+
+  // ---------- the cloud, in design px ----------------------------------
+  const Z = REF_W / 1040;
+  const OPT = {
+    // A billowed mass entering from the left edge; the hidden star sits off the upper right.
+    mass: billows(rng(21), [[-0.15, 0.55], [0.2, 0.5], [0.44, 0.58]].map(([x, y]) => [x * REF_W, y * REF_H]), 60, 0.05 * REF_H, 0.17 * REF_H, 1.3),
+    S: [1.25 * REF_W, -0.45 * REF_H],
+    warp: 60 * Z, ws: 300 * Z, ns: 260 * Z, nAmp: 0.28, nHi: 0.14, ngain: 0.6, nBil: 0.45, bScale: 70 * Z, sharp: 0.035, soft: 0.35, coreTau: 4.5,
+    veil: 2.0, haze2: 1.2, envW: 0.4, faceClear: 0.9, fibAng: 0.2, fibLong: 150 * Z, fibShort: 50 * Z, faceStep: 0.1 * REF_H,
+    kappa: 0.012 / Z, eCap: 3.2, emitGain: 1.3, Sfall: 3000 * Z, stip: 0.22, rimShimmer: 0.35,
+    // The anchor: target, pocket strength, pocket radius, search radius, inward step.
+    embed: [0.5 * REF_W, 0.42 * REF_H, 2.3, 190, 200, 16], anchorFocus: [0.4, 280],
+    wisps: 800, wispSeed: 0.5, wispLen: 26, wispA: 0.45, wispMax: 0.32, wispW: 0.5, wispGrad: 0.2, veilAnim: 2.0, veilS: 110 * Z,
+    // Starfield: a band behind the cloud's dissolving underside, three drifting depth layers plus pixel-snapped haze.
+    // Counts are held to the house ink ceiling: every visible dot marks the
+    // half-size thumbnail, so the band is kept tight and low, and the dots a
+    // little brighter, rather than spreading a thin snow over the frame.
+    nStars: 21000, nHaze: 9000, bandSg: 0.17, bandFloor: 0.01, bandCy: 0.67, hazeA: 0.1, laneLo: 0.84, laneW: 0.035, laneS: [240, 110],
+    layers: [[0.7, 0.18, 0.48, 4], [0.25, 0.3, 0.62, 7], [0.05, 0.55, 0.95, 13]],
+  };
+  const bandNoise = fbm(rng(3), 4);
+  // Star density: a band lying behind the cloud's underside, rising to the right.
+  function band(x, y, widen) {
+    const cx = 0.42 * REF_W, cy = OPT.bandCy * REF_H, c = Math.cos(-0.3), s = Math.sin(-0.3), sg = OPT.bandSg * REF_H * widen, floor = OPT.bandFloor;
+    const d = -(x - cx) * s + (y - cy) * c;
+    return floor + (1 - floor) * gauss(d, sg) * clamp01(0.55 + 1.0 * bandNoise(x / (240 * Z), y / (240 * Z)));
+  }
+
+  // ---------- scene build: once per framing ------------------------------
+  function buildScene(W, H, scaleV, angleDeg) {
+    const o = OPT, r = rng(SEED);
+    const g = G, GW = Math.ceil(W / g) + 2, GH = Math.ceil(H / g) + 2, N = GW * GH;
+    const fit = Math.max(W / REF_W, H / REF_H);
+    const s = fit * (0.4 + 0.6 * scaleV);   // screen px per design px for the cloud
+    const s2 = fit * (0.7 + 0.3 * (0.4 + 0.6 * scaleV)); // the starfield's structure scales less
+    const th = angleDeg * Math.PI / 180, ca = Math.cos(th), sa = Math.sin(th);
+    const px = W / 2 + (PIVOT[0] - REF_W / 2) * fit, py = H / 2 + (PIVOT[1] - REF_H / 2) * fit;
+    const refX = (x, y, k) => PIVOT[0] + (ca * (x - px) + sa * (y - py)) / k;
+    const refY = (x, y, k) => PIVOT[1] + (-sa * (x - px) + ca * (y - py)) / k;
+    const scrX = (u, v) => px + s * (ca * (u - PIVOT[0]) - sa * (v - PIVOT[1]));
+    const scrY = (u, v) => py + s * (sa * (u - PIVOT[0]) + ca * (v - PIVOT[1]));
+
+    const wn1 = fbm(r, 4), wn2 = fbm(r, 4), dn = fbm(r, 3, 0, 0.5), dnH = fbm(r, 5, 0, o.ngain), dn2 = fbm(r, 4), fib = fbm(r, 5, 1), vA = fbm(r, 4), vB = fbm(r, 4), bn = fbm(r, 3, 2, 0.45), vn = fbm(r, 5, 0, 0.55);
+    // Empirical CDF of the ridged fibre noise, so fibre thresholds are quantiles.
+    const smp = []; for (let i = 0; i < 4000; i++) smp.push(fib(r() * 80, r() * 80)); smp.sort((a, b) => a - b);
+    const rank = (v) => { let lo = 0, hi = smp.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (smp[m] < v) lo = m + 1; else hi = m; } return lo / smp.length; };
+    const rho = new Float32Array(N), rhoC = new Float32Array(N), veilA = new Float32Array(N), veilB = new Float32Array(N), env = new Float32Array(N);
+    const fc = Math.cos(o.fibAng), fs = Math.sin(o.fibAng), fw = fbm(r, 3), fh = o.faceStep;
+    for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+      const sx0 = gx * g, sy0 = gy * g, i = gy * GW + gx;
+      const x = refX(sx0, sy0, s), y = refY(sx0, sy0, s);
+      const wx = x + o.warp * wn1(x / o.ws, y / o.ws) * 2, wy = y + o.warp * wn2(x / o.ws + 5.2, y / o.ws + 1.3) * 2;
+      const m = o.mass(wx, wy);
+      // Facing from a wide finite difference, so it doesn't flip between neighbouring lobes.
+      const mgx = o.mass(wx + fh, wy) - o.mass(wx - fh, wy), mgy = o.mass(wx, wy + fh) - o.mass(wx, wy - fh);
+      let lx = o.S[0] - x, ly = o.S[1] - y; const ll = Math.hypot(lx, ly); lx /= ll; ly /= ll;
+      const gl = Math.hypot(mgx, mgy) + 1e-6;
+      const facing = sstep(0.1, 0.7, (-mgx * lx - mgy * ly) / gl);
+      const n = dn(wx / o.ns, wy / o.ns) * 2.2, nh = dnH(wx / (o.ns * 0.25), wy / (o.ns * 0.25)) * 2.2;
+      const bil0 = bn(wx / o.bScale, wy / o.bScale);
+      const d = m - 0.5 + o.nAmp * n + o.nHi * nh * (1 - 0.85 * facing) + o.nBil * bil0 * facing;
+      const w = lerp(o.soft, o.sharp, facing);
+      const core = sstep(-w, w, d);
+      // Fibres: quantile-thresholded ridged noise in a narrow envelope, off the starward face.
+      const fx2 = wx + 40 * fw(wx / 120, wy / 120), fy2 = wy + 40 * fw(wx / 120 + 9, wy / 120 + 4);
+      const u = (fx2 * fc + fy2 * fs) / o.fibLong, v = (-fx2 * fs + fy2 * fc) / o.fibShort;
+      const e = sstep(-o.envW, 0.02, d), off = 1 - o.faceClear * facing;
+      const q = rank(fib(u, v));
+      const ten = sstep(1 - e, 1 - e + 0.14, q) * off;
+      env[i] = e * off;
+      const vf = sstep(-0.35, 0.55, vn(wx / 160, wy / 160) * 2.2);
+      const c = core * o.coreTau * (0.7 + 0.6 * dn2(wx / 90, wy / 90));
+      rhoC[i] = c;
+      rho[i] = c + o.veil * ten * (0.35 + 0.65 * e) + o.haze2 * Math.pow(e, 1.5) * vf * off;
+      veilA[i] = off * vA(wx / o.veilS, wy / o.veilS) * 2; veilB[i] = off * vB(wx / o.veilS, wy / o.veilS) * 2;
+    }
+    // Veils evolve in the outer envelope and the translucent fringe, not in the opaque core.
+    for (let i = 0; i < N; i++) { const w = o.veilAnim * clamp01(env[i] * 1.6) * (1 - sstep(1.0, 2.0, rho[i])); veilA[i] *= w; veilB[i] *= w; }
+    // Light is shadowed by the core plus a little of the veil.
+    const rhoL = new Float32Array(N); for (let i = 0; i < N; i++) rhoL[i] = rhoC[i] + 0.15 * (rho[i] - rhoC[i]) * env[i] * env[i];
+
+    // Shadow march toward a light (screen px) -> emission of lit gas.
+    const kStep = o.kappa * g / s;
+    let emit = new Float32Array(N);
+    const march = (lxp, lyp, gain, maxR, fall) => {
+      for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+        const i = gy * GW + gx, p = rhoL[i]; if (p < 0.02) continue;
+        const x = gx * g, y = gy * g;
+        let dx = lxp - x, dy = lyp - y; const dist = Math.hypot(dx, dy); if (dist > maxR) continue;
+        dx /= dist; dy /= dist;
+        let tau = 0, cx = gx, cy = gy, run = 0;
+        while (tau < 7) {
+          cx += dx; cy += dy; run += g;
+          if (run > dist) break;
+          const ix = Math.round(cx), iy = Math.round(cy);
+          if (ix < 0 || iy < 0 || ix >= GW || iy >= GH) break;
+          tau += rhoL[iy * GW + ix] * kStep;
+        }
+        emit[i] += gain * Math.min(p, 2.5) * Math.exp(-tau) * fall(dist / s);
+      }
+    };
+    const Sx = scrX(o.S[0], o.S[1]), Sy = scrY(o.S[0], o.S[1]);
+    const hidden = () => march(Sx, Sy, o.emitGain, 1e9, (d) => 1 / (1 + Math.pow(d / o.Sfall, 2)));
+    // Auto-place the anchor: the brightest rim cell near the target, stepped inward.
+    hidden();
+    const [tx, ty, es, er, searchR, inward] = o.embed;
+    const tsx = scrX(tx, ty), tsy = scrY(tx, ty);
+    let best = -1, bx = tsx, by = tsy;
+    for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+      const x = gx * g, y = gy * g; if (Math.hypot(x - tsx, y - tsy) > searchR * s) continue;
+      const v = emit[gy * GW + gx]; if (v > best) { best = v; bx = x; by = y; }
+    }
+    { const dx = Sx - bx, dy = Sy - by, dl = Math.hypot(dx, dy);
+      bx = Math.round(bx - (dx / dl) * inward * s) + 0.5; by = Math.round(by - (dy / dl) * inward * s) + 0.5; }
+    const anchor = [bx, by];
+    emit = new Float32Array(N);
+    hidden();
+    // Grade the rim toward the anchor, so the eye lands there.
+    { const [f, R] = o.anchorFocus;
+      for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) emit[gy * GW + gx] *= 1 - f + f * gauss(Math.hypot(gx * g - bx, gy * g - by) / s, R); }
+    const emitS = emit.slice();
+    march(bx, by, es, er * 2.2 * s, (d) => 1 / (1 + Math.pow(d / (er * 0.35), 2)));
+
+    // Blurred density, for the wisps' direction.
+    let bl = rho.slice();
+    for (let it = 0; it < 3; it++) {
+      const nb = new Float32Array(N);
+      for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+        const i = gy * GW + gx;
+        nb[i] = (bl[i] * 4 + bl[i - 1] + bl[i + 1] + bl[i - GW] + bl[i + GW]) / 8;
+      }
+      // Replicate the border, so the edge of the frame never reads as a density edge.
+      for (let gx = 0; gx < GW; gx++) { nb[gx] = nb[GW + gx]; nb[(GH - 1) * GW + gx] = nb[(GH - 2) * GW + gx]; }
+      for (let gy = 0; gy < GH; gy++) { nb[gy * GW] = nb[gy * GW + 1]; nb[gy * GW + GW - 1] = nb[gy * GW + GW - 2]; }
+      bl = nb;
+    }
+
+    // Lit-gas stipple, generated at Density 2 and shuffled, so any prefix is
+    // an even thinning. Each dot: x, y, alpha, cos/sin of its shimmer phase,
+    // and 1 if the hidden star lit it (Rim) or 0 if the young star did.
+    const rs = rng(SEED + 1), phn = fbm(rs, 3);
+    const dots = [];
+    for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+      const i = gy * GW + gx, E = emit[i]; if (E < 0.002) continue;
+      const fromRim = Math.min(1, emitS[i] / E);
+      let lam = Math.min(E, o.eCap) * o.stip * g * g * 2;
+      while (lam > 0) {
+        if (rs() < Math.min(1, lam)) {
+          const x = gx * g + (rs() - 0.5) * g, y = gy * g + (rs() - 0.5) * g;
+          const ph = phn(refX(x, y, s) / 70, refY(x, y, s) / 70) * 9;
+          dots.push(x, y, 0.1 + 0.2 * rs(), Math.cos(ph), Math.sin(ph), rs() < fromRim ? 1 : 0);
+        }
+        lam -= 1;
+      }
+    }
+    const nDots = dots.length / 6, stip = new Float32Array(dots.length);
+    { const idx = new Uint32Array(nDots); for (let i = 0; i < nDots; i++) idx[i] = i;
+      for (let i = nDots - 1; i > 0; i--) { const j = (rs() * (i + 1)) | 0; const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+      for (let i = 0; i < nDots; i++) for (let k = 0; k < 6; k++) stip[i * 6 + k] = dots[idx[i] * 6 + k]; }
+
+    // Rim wisps: short hairlines along iso-density of the blurred field, seeded by the hidden star's light.
+    const rw = rng(SEED + 2);
+    const sampleE = (x, y) => bil(emitS, GW, GH, x / g, y / g);
+    const wisps = [];
+    const nW = Math.round(o.wisps * s * Math.min(W, H) / (fit * REF_H));
+    const wLen = o.wispLen * s, wGrad = o.wispGrad / s;
+    let tries = 0;
+    while (wisps.length < nW && tries < nW * 400) {
+      tries++;
+      const x = rw() * W, y = rw() * H, E = sampleE(x, y);
+      if (rw() > E * o.wispSeed) continue;
+      { const fx = x / g, fy = y / g;
+        const gm0 = Math.hypot(bil(bl, GW, GH, fx + 1, fy) - bil(bl, GW, GH, fx - 1, fy), bil(bl, GW, GH, fx, fy + 1) - bil(bl, GW, GH, fx, fy - 1));
+        if (gm0 < wGrad) continue; }
+      const pts = [[x, y]];
+      const L = wLen * (0.3 + rw());
+      for (const dir of [1, -1]) {
+        let qx = x, qy = y, len = 0, pdx = 0, pdy = 0, turn = 0;
+        // Turning is capped, so a wisp never curls into a closed loop.
+        while (len < L * 0.5 && turn < 1.1) {
+          const fx = qx / g, fy = qy / g;
+          const gxv = bil(bl, GW, GH, fx + 1, fy) - bil(bl, GW, GH, fx - 1, fy);
+          const gyv = bil(bl, GW, GH, fx, fy + 1) - bil(bl, GW, GH, fx, fy - 1);
+          const gm = Math.hypot(gxv, gyv); if (gm < 1e-5) break;
+          let tdx = -gyv / gm * dir, tdy = gxv / gm * dir;
+          if (pdx * tdx + pdy * tdy < 0) { tdx = -tdx; tdy = -tdy; }
+          if (len > 0) turn += Math.acos(Math.max(-1, Math.min(1, pdx * tdx + pdy * tdy)));
+          qx += tdx * 1.2; qy += tdy * 1.2; len += 1.2; pdx = tdx; pdy = tdy;
+          if (sampleE(qx, qy) < E * 0.2) break;
+          if (dir > 0) pts.push([qx, qy]); else pts.unshift([qx, qy]);
+        }
+      }
+      if (pts.length < 5) continue;
+      wisps.push({ pts, a: Math.min(1, E * o.wispA), ph: rw() * 6.2832, k: 1 + ((rw() * 3) | 0) });
+    }
+
+    // Starfield in screen space, generated at Density 2 (a prefix thins it):
+    // three depth layers of x, y, alpha, big, then pixel-snapped haze.
+    const rst = rng(SEED + 3), lane = fbm(rst, 5, 1);
+    const M = STAR_MARGIN, area = (W * H) / (REF_W * REF_H);
+    // The band stays behind the cloud's underside at every Scale, but its
+    // width and the lanes change less than the cloud does.
+    const inBand = (x, y) => band(refX(x, y, s), refY(x, y, s), s2 / s);
+    const laneAt = (x, y) => sstep(o.laneLo, o.laneLo + o.laneW, lane(refX(x, y, s2) / o.laneS[0], refY(x, y, s2) / o.laneS[1]));
+    const stars = o.layers.map(([frac, a0, a1, amp], L) => {
+      const want = Math.round(o.nStars * frac * area * 2), out = new Float32Array(want * 4);
+      let got = 0, guard = 0;
+      while (got < want && guard++ < want * 60) {
+        const x = -M + rst() * (W + 2 * M), y = -M + rst() * (H + 2 * M);
+        if (rst() > inBand(x, y)) continue;
+        let a = a0 + (a1 - a0) * Math.pow(rst(), 2.2);
+        if (L < 2) a *= 1 - (L === 0 ? 0.95 : 0.7) * laneAt(x, y);
+        out.set([x, y, a, L === 2 && rst() < 0.25 ? 1 : 0], got * 4);
+        got++;
+      }
+      return { list: out.subarray(0, got * 4), amp };
+    });
+    const hazeWant = Math.round(o.nHaze * area * 2), hz = new Float32Array(hazeWant * 3);
+    let hg = 0, hguard = 0;
+    while (hg < hazeWant && hguard++ < hazeWant * 80) {
+      const x = -M + rst() * (W + 2 * M), y = -M + rst() * (H + 2 * M);
+      const b = inBand(x, y); if (rst() > b * b) continue;
+      const a = o.hazeA * (0.5 + rst()) * (1 - 0.95 * laneAt(x, y));
+      hz.set([x, y, a], hg * 3); hg++;
+    }
+
+    return { W, H, GW, GH, s, rho, veilA, veilB, stip, wisps, stars, haze: hz.subarray(0, hg * 3), anchor,
+      tauF: new Float32Array(N), accC: new Float32Array(W * H), accS: new Float32Array(W * H), img: null, u32: null };
+  }
+
+  // ---------- palette ------------------------------------------------------
+  // Neutral ink added to the ground, so a faint dot never inherits a tint:
+  // with saturation 0 every pixel keeps the ground's own chroma of 3.
+  const lut = new Uint32Array(HUE_STEPS * LEVELS);
+  let lutKey = '', groundPx = 0, inkA = [0, 0, 0];
+  function buildLut(values) {
+    const key = [values.hue, values.hueB, values.saturation, values.colorMode, values.invert].join();
+    if (key === lutKey) return;
+    lutKey = key;
+    const ground = values.invert ? [242, 242, 244] : [10, 10, 13];
+    for (let h = 0; h < HUE_STEPS; h++) {
+      const stop = paletteHsl(values, h / (HUE_STEPS - 1));
+      const ink = hslToRgb(stop.h, stop.s, values.invert ? 0.12 : 0.9);
+      for (let l = 0; l < LEVELS; l++) {
+        const a = l / (LEVELS - 1);
+        const c = values.invert
+          ? ground.map((gv, k) => gv + (ink[k] - gv) * a)
+          : ground.map((gv, k) => Math.min(255, gv + ink[k] * a));
+        lut[h * LEVELS + l] = (255 << 24) | (Math.round(c[2]) << 16) | (Math.round(c[1]) << 8) | Math.round(c[0]);
+      }
+    }
+    groundPx = lut[0];
+    const a = paletteHsl(values, 0);
+    inkA = hslToRgb(a.h, a.s, values.invert ? 0.12 : 0.9);
+  }
+
+  let scene = null, sceneKey = '', sceneSize = '', pendingKey = '', pendingSince = 0;
+  let clock = 0;
+
+  // Per-frame dot kernel from Stroke: below 1 a dot shrinks (dims) toward a
+  // speck; above 1 it spreads into a 2x2 block.
+  function dot(buf, W, H, x, y, a, spread, big) {
+    splat(buf, W, H, x, y, a);
+    const e = big ? Math.max(spread, 1) : spread;
+    if (e > 0) {
+      splat(buf, W, H, x + 0.8, y, a * 0.5 * e); splat(buf, W, H, x, y + 0.8, a * 0.5 * e);
+      splat(buf, W, H, x + 0.8, y + 0.8, a * 0.35 * e);
+    }
+  }
+
+  function frameState(values) {
+    const th = (clock / PERIOD) * Math.PI * 2 + values.phase * Math.PI;
+    const mo = values.motion;
+    return {
+      th, mo, c1: Math.cos(th), s1: Math.sin(th),
+      dotA: Math.min(1, 0.25 + 0.75 * values.stroke), spread: Math.min(1, Math.max(0, values.stroke - 1)),
+      rim: values.rim, density: values.density,
+    };
+  }
+
+  // Each visible mark at the current frame, in screen px. visit(kind, x, y, a)
+  // with kind 'gas' or 'star'; shared by the renderer and SVG export.
+  function eachDot(sc, f, visit, stride = 1) {
+    const { GW, GH, tauF, stip } = sc;
+    const shA = OPT.rimShimmer * f.mo * Math.sin(2 * f.th), shB = OPT.rimShimmer * f.mo * Math.cos(2 * f.th);
+    const nStip = Math.round((stip.length / 6) * f.density / 2);
+    for (let i = 0; i < nStip; i += stride) {
+      const j = i * 6;
+      const a = stip[j + 2] * (1 + shA * stip[j + 3] + shB * stip[j + 4]) * (stip[j + 5] ? f.rim : 1) * f.dotA;
+      if (a > 0.002) visit('gas', stip[j], stip[j + 1], a, 0);
+    }
+    for (const { list, amp } of sc.stars) {
+      const n = Math.round((list.length / 4) * f.density / 2);
+      const ox = amp * f.mo * f.c1, oy = amp * f.mo * 0.55 * f.s1;
+      for (let i = 0; i < n; i += stride) {
+        const j = i * 4, x = list[j] + ox, y = list[j + 1] + oy;
+        const a = list[j + 2] * Math.exp(-bil(tauF, GW, GH, x / G, y / G)) * f.dotA;
+        if (a >= 0.004) visit('star', x, y, a, list[j + 3]);
+      }
+    }
+    const hz = sc.haze, nh = Math.round((hz.length / 3) * f.density / 2);
+    const ox = sc.stars[0].amp * f.mo * f.c1, oy = sc.stars[0].amp * f.mo * 0.55 * f.s1;
+    for (let i = 0; i < nh; i += stride) {
+      const j = i * 3, x = Math.round(hz[j] + ox), y = Math.round(hz[j + 1] + oy);
+      const a = hz[j + 2] * Math.exp(-bil(tauF, GW, GH, x / G, y / G)) * f.dotA;
+      if (a >= 0.004) visit('haze', x, y, a, 0);
+    }
+  }
+
+  function updateTau(sc, f) {
+    const { rho, veilA, veilB, tauF } = sc, k = f.mo;
+    for (let i = 0; i < tauF.length; i++) {
+      const v = rho[i] + k * (f.c1 * veilA[i] + f.s1 * veilB[i]);
+      tauF[i] = v > 0 ? v * 1.15 : 0;
+    }
+  }
+
+  function drawFrame(dt, elapsed, values) {
+    const W = canvas.width, H = canvas.height;
+    const key = [W, H, values.scale, values.angle].join();
+    const size = W + 'x' + H;
+    // A rebuild costs ~0.7 s, so a Scale or Angle drag keeps the current scene
+    // and rebuilds once the value has held for 150 ms. A new canvas size can't
+    // wait: the buffers are sized to it.
+    let rebuild = !scene || sceneSize !== size;
+    if (!rebuild && sceneKey !== key) {
+      const now = performance.now();
+      if (pendingKey !== key) { pendingKey = key; pendingSince = now; }
+      else rebuild = now - pendingSince >= 150;
+    }
+    if (rebuild) { scene = buildScene(W, H, values.scale, values.angle); sceneKey = key; sceneSize = size; }
+    const sc = scene;
+    clock += dt * values.speed;
+    buildLut(values);
+    const f = frameState(values);
+    updateTau(sc, f);
+
+    const { accC, accS } = sc;
+    accC.fill(0); accS.fill(0);
+    eachDot(sc, f, (kind, x, y, a, big) => {
+      if (kind === 'haze') { if (x >= 0 && y >= 0 && x < W && y < H) accS[y * W + x] += a; }
+      else dot(kind === 'gas' ? accC : accS, W, H, x, y, a, f.spread, big);
+    });
+    // The anchor: a pixel-centred point with a tight falloff.
+    const [ax, ay] = sc.anchor;
+    for (let oy = -2; oy <= 2; oy++) for (let ox = -2; ox <= 2; ox++) {
+      const d2 = ox * ox + oy * oy, w = d2 === 0 ? 1 : d2 <= 2 ? 0.42 : d2 <= 5 ? 0.12 : 0.04;
+      splat(accC, W, H, ax + ox, ay + oy, w);
+    }
+
+    if (!sc.img) { sc.img = ctx.createImageData(W, H); sc.u32 = new Uint32Array(sc.img.data.buffer); }
+    const u32 = sc.u32, op = values.opacity, mono = values.saturation === 0 || values.colorMode === 'solid';
+    for (let i = 0, n = W * H; i < n; i++) {
+      const c = accC[i], t = c + accS[i];
+      let v = t * op;
+      if (v < 0.0005) { u32[i] = groundPx; continue; }
+      if (v > 1) v = 1;
+      const h = mono ? 0 : (((t - c) / t) * (HUE_STEPS - 1) + 0.5) | 0;
+      u32[i] = lut[h * LEVELS + ((v * (LEVELS - 1)) | 0)];
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.putImageData(sc.img, 0, 0);
+
+    // Wisps, bucketed by alpha; additive on the dark ground.
+    const [ir, ig, ib] = inkA;
+    ctx.globalCompositeOperation = values.invert ? 'source-over' : 'lighter';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const NB = 24, amax = OPT.wispMax * 2, paths = [];
+    for (let b = 0; b < NB; b++) paths.push(new Path2D());
+    for (const w of sc.wisps) {
+      const sh = 1 - 0.28 * f.mo * (1 - Math.sin(f.th * w.k + w.ph));
+      const a = Math.min(1, w.a * Math.max(0, sh)) * OPT.wispMax * f.rim * op;
+      if (a < 0.006) continue;
+      const p = paths[Math.min(NB - 1, (a / amax * NB) | 0)];
+      p.moveTo(w.pts[0][0], w.pts[0][1]);
+      for (let i = 1; i < w.pts.length; i++) p.lineTo(w.pts[i][0], w.pts[i][1]);
+    }
+    const lw = OPT.wispW * (0.3 + 0.7 * values.stroke);
+    for (let b = 0; b < NB; b++) {
+      const a = ((b + 0.5) / NB) * amax;
+      if (values.glow > 0) {
+        ctx.lineWidth = lw + 3 * values.glow;
+        ctx.strokeStyle = `rgba(${ir},${ig},${ib},${a * 0.12 * values.glow})`;
+        ctx.stroke(paths[b]);
+      }
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = `rgba(${ir},${ig},${ib},${a})`;
+      ctx.stroke(paths[b]);
+    }
+    if (values.glow > 0) {
+      const R = (18 + 46 * values.glow) * sc.s;
+      const grad = ctx.createRadialGradient(ax, ay, 0, ax, ay, R);
+      grad.addColorStop(0, `rgba(${ir},${ig},${ib},${Math.min(1, 0.32 * values.glow * op)})`);
+      grad.addColorStop(0.25, `rgba(${ir},${ig},${ib},${Math.min(1, 0.08 * values.glow * op)})`);
+      grad.addColorStop(1, `rgba(${ir},${ig},${ib},0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(ax - R, ay - R, 2 * R, 2 * R);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // SVG: the wisps as polylines, and an evenly thinned sample of the dots.
+  const SVG_DOT_CAP = 12000;
+  function exportVector() {
+    const values = currentValues;
+    if (!scene) return;
+    const sc = scene, f = frameState(values);
+    updateTau(sc, f);
+    let total = 0; eachDot(sc, f, () => { total++; });
+    const stride = Math.max(1, Math.ceil(total / SVG_DOT_CAP));
+    const stop = (t) => { const p = paletteHsl(values, t); const [r, g, b] = hslToRgb(p.h, p.s, values.invert ? 0.12 : 0.9); return `rgb(${r},${g},${b})`; };
+    const fillGas = stop(0), fillStar = stop(1), rDot = 0.35 + 0.35 * values.stroke;
+    const circles = [];
+    eachDot(sc, f, (kind, x, y, a, big) => {
+      const o = Math.min(1, a * values.opacity);
+      if (o < 0.03 || x < 0 || y < 0 || x > sc.W || y > sc.H) return;
+      circles.push({ cx: x, cy: y, r: big ? rDot * 1.6 : rDot, fill: kind === 'gas' ? fillGas : fillStar, opacity: o });
+    }, stride);
+    circles.push({ cx: sc.anchor[0], cy: sc.anchor[1], r: 1.6, fill: fillGas, opacity: Math.min(1, values.opacity) });
+    const paths = sc.wisps.filter((w) => w.a * values.rim > 0.02).map((w) => w.pts);
+    exportSvg(paths, { width: canvas.width, height: canvas.height, circles });
+  }
+
+  const loop = createLoop({
+    onFrame(dt, elapsed) {
+      drawFrame(dt, elapsed, currentValues);
+    },
+  });
+  loop.start();
+
+  document.getElementById('btn-png-2x')?.addEventListener('click', () => exportPng(canvas, { multiplier: 2 }));
+  document.getElementById('btn-png-4x')?.addEventListener('click', () => exportPng(canvas, { multiplier: 4 }));
+  document.getElementById('btn-svg')?.addEventListener('click', exportVector);
+  document.getElementById('btn-baked')?.addEventListener('click', () => {
+    bakeHtml({ sourceHtml: document.documentElement.outerHTML, values: panel.values }).catch((err) => console.error('bakeHtml failed', err));
+  });
+  document.getElementById('btn-source')?.addEventListener('click', () => {
+    exportSource().catch((err) => console.error('exportSource failed', err));
+  });
+  document.getElementById('btn-prompt')?.addEventListener('click', () => {
+    describeForAI({ pieceName: PIECE_ID, values: panel.values });
+  });
+</script></body></html>

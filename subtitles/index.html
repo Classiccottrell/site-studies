@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" data-ground="white">
+<head>
+<meta charset="utf-8">
+<title>Subtitles, Matthew A. Cottrell</title>
+<meta name="claude:search" content="The portfolio of product designer Matthew A. Cottrell, cut as a short black and white film. Scroll or press Play and the words appear as subtitles under each picture, with the room flipping between white and black. A transcript holds every case study, opinion and drawing in full, and links to the essays.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,300..700&display=swap">
+<style>
+:root{--bg:#fff;--fg:#000;--dim:#595959;--line:#8c8c8c;color-scheme:light;
+  --top:64px;--band:clamp(104px,17vh,160px);--range:28px;--names:32px;--bar:calc(48px + var(--range) + var(--names));
+  --side:clamp(16px,2.4vw,32px);--thumb:4px}
+@supports (height:1dvh){:root{--band:clamp(104px,17dvh,160px)}}
+:root[data-ground="black"]{--bg:#000;--fg:#fff;--dim:#a6a6a6;color-scheme:dark}
+:root[data-ground="piece"]{--bg:#0a0a0d;--fg:#fff;--dim:#a6a6a6;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding:var(--top) 0 var(--bar);scrollbar-width:none} /* the timeline is the scrollbar */
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 16px/1.3 Jost,Futura,"Century Gothic",sans-serif}
+h1,h2,h3,h4,h5,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;z-index:20;left:var(--side);top:-80px;padding:12px 16px;background:var(--fg);color:var(--bg)}
+.skip:focus{top:8px}
+.sig{display:block;fill:none;stroke:currentColor;stroke-width:60;stroke-linecap:round}
+
+/* Fixed controls */
+header{position:fixed;z-index:10;inset:0 0 auto;height:var(--top);padding:0 var(--side);display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg)}
+.wordmark{font-size:20px;line-height:44px;text-decoration:none;white-space:nowrap}
+nav.menu{display:flex;gap:28px}
+.menu>*{min-width:44px;line-height:44px;text-decoration:none;white-space:nowrap}
+.menu>*:hover,.wordmark:hover,.back:hover,.names button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.bar{position:fixed;z-index:10;inset:auto 0 0;height:var(--bar);padding:0 var(--side);background:var(--bg)}
+.row{display:flex;align-items:center;gap:20px;height:48px}
+#play{flex:none;display:flex;align-items:center;gap:10px;min-width:76px;height:44px}
+#play svg{width:16px;height:16px;fill:currentColor}
+#title{min-width:0;font-weight:600;line-height:1.2}
+#more{flex:none;line-height:44px;white-space:nowrap}
+#time{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+.line{position:relative;height:var(--range)}
+#pos{-webkit-appearance:none;appearance:none;display:block;position:relative;width:100%;height:100%;margin:0;background:linear-gradient(to right,var(--fg) var(--p,0%),var(--line) var(--p,0%)) 50% 50%/100% 2px no-repeat;cursor:pointer;touch-action:pan-y}
+#pos::-webkit-slider-runnable-track{height:20px;background:none}
+#pos::-moz-range-track{height:20px;background:none}
+#pos::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:var(--thumb);height:20px;border:0;border-radius:0;background:var(--fg)}
+#pos::-moz-range-thumb{width:var(--thumb);height:20px;border:0;border-radius:0;background:var(--fg)}
+#pos:focus-visible{outline-offset:0}
+.tick{position:absolute;top:50%;width:1px;height:10px;margin-top:-5px;background:var(--fg);pointer-events:none}
+.names{position:relative;height:var(--names)}
+.names button{position:absolute;top:0;height:100%;min-width:44px;padding-bottom:6px;color:var(--dim);text-align:left;white-space:nowrap}
+.names [aria-current]{color:var(--fg);font-weight:600}
+
+/* The film */
+#film{height:calc(var(--len,0px) + 100vh);height:calc(var(--len,0px) + 100dvh)}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--top) minmax(0,1fr) var(--band) var(--bar);background:var(--bg)}
+.pic,.cell{position:relative;overflow:hidden;container-type:size}
+.pic{grid-row:2;isolation:isolate;background:var(--bg)}
+.band{grid-row:3;display:flex;align-items:center;justify-content:center;padding:0 var(--side);background:var(--bg)}
+#sub{width:100%;text-align:center;text-wrap:balance;font-size:clamp(23px,2.7vw,44px);line-height:1.22}
+#sub.big{max-width:19em;font-size:clamp(36px,4.6vw,75px);line-height:1.1}
+#sub span{display:block}
+.frame{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.frame img{display:block;flex:none;max-width:none;height:calc(var(--z)*1cqh);width:auto;transform-origin:50% 100%}
+.frame.top{justify-content:flex-start}
+.frame.top img{margin-top:auto} /* sits on the band when it is short, keeps the head when it is tall */
+.frame.mid{justify-content:center}
+.frame.mid img{width:min(86cqw,92cqh*var(--r));height:auto;image-rendering:pixelated}
+.frame.cover img{width:100%;height:100%;object-fit:cover;object-position:var(--at);transform-origin:50% 50%}
+.frame.fade img{mask:linear-gradient(to right,#0000,#000 16%,#000 84%,#0000),linear-gradient(#0000,#000 10%,#000 90%,#0000);mask-composite:intersect}
+.frame.grey img{filter:grayscale(1)}
+.frame.grey.white img{filter:grayscale(1) brightness(1.06)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0}
+.frame iframe.on{opacity:1}
+.mark{position:absolute;top:22px;right:var(--side);width:56px;color:#fff;mix-blend-mode:difference}
+@media (orientation:portrait){
+  .frame:not(.cover,.mid) img{width:min(var(--zp)*1cqw,var(--z)*1cqh*var(--r));height:auto}
+  .pic .frame img{translate:var(--shift) 0;object-position:var(--atp)}
+}
+
+/* Credits */
+.roll{background:#000;color:#fff;--fg:#fff;--bg:#000;--dim:#a6a6a6;padding:0 var(--side);font-weight:400;font-size:20px;line-height:1.5}
+#credits{padding-top:24vh}
+.part{max-width:1080px;margin:0 auto;padding-bottom:26vh;scroll-margin-top:8vh}
+.part .sig{width:104px;margin:0 auto 40px}
+.part h2{margin-bottom:48px;text-align:center;text-wrap:balance;font-weight:600;font-size:clamp(26px,2.6vw,38px);line-height:1.2}
+.part .mid{max-width:36em;margin:0 auto;text-align:center;text-wrap:pretty}
+.mid+.mid{margin-top:1.2em}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;padding:14px 0;scroll-margin-top:24px}
+.pair dt{text-align:right;color:var(--dim)}
+.pair dt a{display:inline-block;padding:8px 0;margin:-8px 0}
+.pair dd{max-width:24em;text-wrap:pretty}
+.pair small{display:block;font-size:17px;color:var(--dim)}
+.extras{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;margin-top:72px}
+.extras figure{width:240px;text-align:center}
+.extras img{display:block;width:100%;height:auto;padding:16px 16px 0;background:#fff}
+.extras figcaption{margin-top:12px}
+.part h3{margin-top:88px;font-weight:600;font-size:20px;text-align:center}
+.part h3+.extras{margin-top:28px}
+#work-with-me h2{margin-bottom:24px;font-size:clamp(44px,6vw,88px);line-height:1.05}
+.help,.steps{max-width:32em;margin:56px auto 0;text-align:left}
+.help{list-style:none}
+.help li+li,.steps li+li{margin-top:14px}
+.steps{padding-left:1.4em}
+.steps li{padding-left:.4em}
+.ask{margin-top:64px;text-align:center;font-weight:500;font-size:clamp(25px,3.2vw,46px);line-height:1.25}
+.ask a{display:inline-block;padding:8px 0}
+.after{margin-top:40px}
+footer.roll{padding-bottom:calc(var(--bar) + 16vh);text-align:center}
+.away{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px;margin-bottom:40px}
+.away a,footer p a{display:inline-block;line-height:44px}
+
+/* Dialogs */
+dialog{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;color:#000;color-scheme:light;--fg:#000;--bg:#fff;--dim:#595959}
+dialog::backdrop{background:none}
+.head{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:0 32px;padding:10px var(--side);background:inherit}
+.head h2{font-weight:600;font-size:22px;line-height:44px}
+.head .back{margin-left:auto;line-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.head ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 22px}
+.head li a{display:block;min-width:44px;line-height:44px;text-decoration:none}
+.head li a:hover{text-decoration:underline}
+#scenes{background:#d9d9d9}
+.groups{padding:16px var(--side) 80px}
+.groups h3{margin:40px 0 16px;font-weight:600;font-size:22px}
+.groups h3:first-child{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:28px 20px}
+.grid button{display:block;width:100%;text-align:left;align-self:start}
+.cell{display:block;aspect-ratio:16/10;margin-bottom:10px}
+.cell.white{background:#fff}.cell.black{background:#000}.cell.piece{background:#0a0a0d}
+.grid button:hover .name{text-decoration:underline;text-underline-offset:.22em}
+.more{display:flex;flex-wrap:wrap;gap:0 28px}
+.more a{line-height:44px}
+
+/* Transcript */
+#transcript{scroll-padding-top:72px;background:#fff;font-weight:400;font-size:clamp(19px,1.4vw,20px);line-height:1.55}
+.head,.at{font-weight:500;font-size:16px;line-height:1.3}
+.text{max-width:1180px;margin:0 auto;padding:32px var(--side) 20vh}
+.text h3{margin:112px 0 0;padding-left:112px;font-weight:600;font-size:22px;line-height:1.3;scroll-margin-top:16px}
+.text h3:first-child{margin-top:24px}
+.lead{padding-left:112px;margin-top:8px}
+.entry{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 24px;padding-top:56px;scroll-margin-top:-24px;align-items:baseline}
+.at{justify-self:start;line-height:44px;min-width:44px;font-variant-numeric:tabular-nums}
+.txt>*+*{margin-top:20px}
+.txt p,.txt li,.txt dl{max-width:64ch;overflow-wrap:break-word;text-wrap:pretty}
+.txt h4{font-weight:600;font-size:clamp(24px,2.2vw,30px);line-height:1.2;text-wrap:balance}
+.txt.case>h4{font-size:clamp(36px,5vw,68px);line-height:1.05;letter-spacing:-.01em}
+.txt h5{font-weight:600;font-size:22px;line-height:1.3}
+.seen{font-style:italic;color:var(--dim)}
+.said{font-weight:500}
+.txt .stand{margin-top:40px;max-width:32em;font-size:clamp(23px,2vw,28px);line-height:1.35}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px}
+.facts dt{color:var(--dim)}
+.facts a{display:inline-block;padding:9px 0;margin:-9px 0}
+.facts a+a{margin-left:20px}
+.nums{list-style:none;display:flex;flex-wrap:wrap;gap:4px 36px;font-weight:600}
+.txt figure{margin-top:36px}
+.txt figure img{display:block;max-width:100%;height:auto}
+.shot{position:relative;width:fit-content;max-width:100%}
+.pin{position:absolute;translate:-50% -50%;width:28px;height:28px;background:#000;color:#fff;outline:2px solid #fff;font-weight:600;font-size:16px;line-height:28px;text-align:center}
+.txt figcaption{margin-top:10px;max-width:60ch;font-size:16px;line-height:1.45;color:var(--dim)}
+.txt ul:not(.nums),.txt ol{padding-left:1.1em}
+.txt li+li{margin-top:12px}
+.nums li+li{margin-top:0!important}
+.txt section{margin-top:44px}
+.txt section>*+*{margin-top:16px}
+.state{color:var(--dim)}
+.txt .pull{margin-top:56px;max-width:24em;font-weight:500;font-size:clamp(28px,3vw,42px);line-height:1.22;text-wrap:balance}
+.take{padding-top:28px}
+.take>*+*{margin-top:12px}
+.txt code{font:inherit;font-weight:500;font-variant-ligatures:none} /* Jost joins -- into a dash */
+.src{display:flex;flex-wrap:wrap;gap:0 24px}
+.src a{line-height:44px}
+.rules{list-style:none}
+.txt .rules{padding-left:0}
+.rules li{scroll-margin-top:16px}
+
+@media (pointer:coarse){:root{--range:44px;--names:44px;--thumb:6px}}
+@media (max-width:899px){
+  #transcript{scroll-padding-top:116px}
+  .head ul{order:3;width:100%;flex-wrap:nowrap;gap:0 18px;overflow-x:auto;scrollbar-width:none}
+  .head li{flex:none}
+}
+@media (max-width:699px){
+  :root{--range:44px;--names:0px;--thumb:6px}
+  .wordmark{font-size:18px}
+  nav.menu{gap:16px}
+  .menu .wide,.names{display:none}
+  .row{gap:14px}
+  .linked #title{display:none}
+  .pair{grid-template-columns:minmax(0,1fr);padding:12px 0;text-align:center}
+  .pair dt{text-align:center}
+  .pair dd{max-width:26em;margin:0 auto}
+  .part{padding-bottom:20vh}
+  .extras{gap:32px 20px}
+  .extras figure{width:calc(50% - 10px)}
+  .text h3,.lead{padding-left:0}
+  .entry{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr);gap:0}
+  .facts dd{margin-bottom:12px}
+}
+@media (min-width:700px){.phone{display:none!important}}
+@media (min-width:700px) and (max-width:899px){.names{font-size:14px}}
+@media (max-width:479px){#time i{display:none}}
+#time i{font-style:normal}
+@media (max-height:520px){
+  :root{--top:48px;--band:72px;--range:28px;--names:0px;--bar:76px}
+  .names{display:none}
+  #sub.big{font-size:32px}
+}
+@media (prefers-reduced-motion:no-preference){.frame iframe{transition:opacity .4s linear}}
+@media (prefers-reduced-motion:reduce){.frame img{scale:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#transcript">Skip the film, read the transcript</a>
+<header>
+  <a class="wordmark" href="#">Matthew A. Cottrell</a>
+  <nav class="menu" aria-label="Main">
+    <button type="button" data-open="scenes">Scenes</button>
+    <button type="button" data-open="transcript">Transcript</button>
+    <a class="wide" href="#work-with-me">Work with me</a>
+  </nav>
+</header>
+<main>
+  <h1 class="vh">Matthew A. Cottrell, product designer</h1>
+  <section class="bar" aria-label="Film controls">
+    <div class="row">
+      <button type="button" id="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg><span>Play</span></button>
+      <span id="title">Opening</span>
+      <a id="more" href="#work-with-me" hidden>Work with me</a>
+      <span id="time">0:00</span>
+    </div>
+    <div class="line"><input type="range" id="pos" min="0" max="1" step="0.1" value="0" aria-label="Film position"></div>
+    <div class="names"></div>
+  </section>
+  <section id="film" aria-label="The film">
+    <div class="stage">
+      <div class="pic"></div>
+      <div class="band"><p id="sub"></p></div>
+    </div>
+  </section>
+  <section id="credits" class="roll" aria-label="Credits"></section>
+</main>
+<footer class="roll"></footer>
+<noscript><p>This film needs JavaScript. My writing is on <a href="https://classiccottrell.substack.com/">Substack</a> and you can reach me on <a href="https://www.linkedin.com/in/classiccottrell/">LinkedIn</a>.</p></noscript>
+<dialog id="scenes" aria-labelledby="scenes-h"></dialog>
+<dialog id="transcript" aria-labelledby="transcript-h"></dialog>
+<script src="content.js"></script>
+<script>
+(() => {
+const CC = window.CC, $ = (id) => document.getElementById(id), root = document.documentElement;
+const PX = 90, ROLL = 70; // pixels per second: film, credits
+const query = (q) => window.matchMedia ? matchMedia(q) : { matches: false };
+const calm = query('(prefers-reduced-motion: reduce)'), narrow = query('(max-width: 559px)');
+const by = (list, slug) => list.find((x) => x.slug === slug);
+const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const plain = (name) => name[0].toUpperCase() + name.slice(1).replace(/-/g, ' ');
+const link = (l) => `<a href="${ccHref(l.href || l.url)}">${md(l.label)}</a>`;
+const { a, b } = CC.signature.takes;
+const sig = (more = '') => `<svg class="sig" viewBox="30 15 1455 715" aria-hidden="true" ${more}><path d="${a.stem}"/><path d="${a.bar}"/><g transform="translate(800)"><path d="${b.stem}"/><path d="${b.bar}"/></g></svg>`;
+
+/* The cut */
+const live = (name) => ({ live: name, ground: 'piece', cover: '50% 50%', src: `assets/lf/${name}.webp`, width: 800, height: 800,
+  alt: `${plain(name)}, a linefield piece: drawn in white on near-black.` });
+const project = (slug, look) => {
+  const p = by(CC.work, slug), take = CC.takes.find((t) => t.id === p.take);
+  return { id: slug, ch: 'Work', title: p.title, grey: !look.live, ...p.plate, ...look, p, take, more: { text: 'Read the case study', read: slug },
+    say: [{ text: p.title, big: true }, { text: p.summary }, ...(take ? [{ text: take.text, id: take.slug }] : [])] };
+};
+const opinion = (id, look) => {
+  const take = CC.takes.find((t) => t.id === id);
+  return { ch: 'Takes', title: 'Take ' + id, name: take.text, ...look, id: take.slug, take, more: { text: 'Read the receipts', read: take.slug }, say: [{ text: take.text }] };
+};
+const portrait = (slug, look) => {
+  const d = by(CC.drawings, slug);
+  return { ...d, ...look, id: slug, ch: 'Drawings', title: `${d.character}, ${d.film}, ${d.year}`, name: d.character, d, still: true,
+    say: d.quote.match(/[^.?!]+[.?!]+/g).map((q) => ({ text: q.trim() })) };
+};
+const sketch = (slug) => by(CC.sketchbook.sketches, slug);
+
+const shots = [
+  { ...sketch('sketch-figure'), id: 'sketch-figure', ch: 'Opening', title: 'Opening', name: sketch('sketch-figure').caption, ground: 'white', z: 100, zp: 104, still: true, say: [{ text: CC.headline, whole: true }] },
+  { ...CC.hire.figure, id: 'studio', ch: 'Opening', title: 'Opening', name: CC.hire.figure.caption, ground: 'white', z: 96, zp: 110, still: true, say: [
+    { text: 'For seven years I’ve designed / enterprise IT software,' },
+    { text: 'the kind of tool people use all day at work / and only notice when it slows them down.' },
+    { text: 'Before that, six years / in creative services,' },
+    { text: 'and before that, ten years in print, / making signs and running presses.' }] },
+  project('vpat-vault', { ground: 'black', cover: '50% 20%', tall: '30% 20%' }),
+  project('linefield', live('funnel')),
+  project('forma', { ground: 'black', cover: '50% 50%', tall: '22% 50%' }),
+  project('agent-bench', { ground: 'black', cover: '50% 0', tall: '0 0' }),
+  project('terry-home-lab', { ground: 'white', z: 100, zp: 162, shift: -19 }),
+  project('ux-skill-repo', live('relay')),
+  project('brutal-ux', { ground: 'white', z: 100, zp: 170, shift: 20 }),
+  project('design-system', { ground: 'white', z: 96, zp: 150, shift: 11 }),
+  project('classiccottrell-cli', { ground: 'white', z: 100, zp: 150, fade: true }),
+  project('creative-services', { ground: 'black', cover: '50% 0' }),
+  opinion('T-01', live('old-road')),
+  opinion('T-03', live('wireframe-lattice')),
+  opinion('T-06', live('dune')),
+  opinion('T-07', live('dark-nebula')),
+  opinion('T-10', live('high-pass')),
+  opinion('T-11', { ...sketch('sketch-face'), ground: 'white', z: 100, zp: 96, still: true }),
+  opinion('T-12', live('fracture')),
+  portrait('travis', { z: 138, zp: 128, top: true }),
+  portrait('kurtz', { z: 100, zp: 112 }),
+  portrait('coach', { z: 132, zp: 122, top: true }),
+  ...CC.essays.map((e) => ({ id: 'essay-' + e.slug, ch: 'Writing', title: 'Essay', name: e.title, ground: 'black', z: 100, zp: 92, grey: true, src: e.image, width: 640, height: 480, e,
+    alt: '', more: { text: 'Read it on Substack', url: e.url }, say: [{ text: e.title, big: true }, { text: e.subtitle }] })),
+  ...CC.guides.filter((g) => g.slug === 'guide-arcade').map((g) => ({ id: g.slug, ch: 'Writing', title: 'Guide', name: g.title, ground: 'black', mid: true, grey: true, still: true, src: g.image, width: 960, height: 360, g,
+    alt: 'The arcade title card, in pixel art.', more: { text: 'Read the guide', url: g.url }, say: [{ text: g.title, big: true }, { text: g.summary.match(/^.+?[a-z]\.(?=\s|$)/)[0] }] })),
+];
+
+/* Subtitles: cards of one or two lines, broken at a sentence if there is one, else where the sense allows */
+function cards(text, max) {
+  if (text.length <= max) return [[text]];
+  const words = text.split(' ');
+  let cuts = words.slice(1).map((_, i) => {
+    const one = words.slice(0, i + 1).join(' '), two = words.slice(i + 1).join(' ');
+    const fits = one.length <= max && two.length <= max, comma = /[,:]$/.test(one), joins = /^(and|or|that|is|into|to|with|for|because|until|by)\b/.test(two);
+    return { one, two, fits, end: /[a-z0-9%][.?!]$/.test(one), cost: Math.abs(one.length - two.length) + (!fits && Math.min(one.length, two.length) < 14 ? 40 : 0) - (comma ? fits ? 16 : 34 : 0) - (joins ? comma ? 40 : 10 : 0)
+      + (/^(a|an|the|of|to|in|on|at|and|or|for|with|my|your|you|that|is|by|new|one|can|VPAT)$/.test(words[i]) ? 14 : 0) };
+  });
+  if (cuts.some((c) => c.end)) cuts = cuts.filter((c) => c.end);
+  const fit = cuts.filter((c) => c.fits);
+  const best = (fit.length ? fit : cuts).reduce((m, c) => c.cost < m.cost ? c : m);
+  return fit.length ? [[best.one, best.two]] : [...cards(best.one, max), ...cards(best.two, max)];
+}
+const cues = [], times = new Map();
+let end = 0;
+shots.forEach((s, i) => {
+  s.i = i; s.at = end;
+  times.set(s.id, end);
+  if (!times.has(s.ch.toLowerCase())) times.set(s.ch.toLowerCase(), end);
+  s.say.forEach((l) => {
+    if (l.id) times.set(l.id, end);
+    const wide = l.big ? [[l.text]] : l.text.includes(' / ') ? [l.text.split(' / ')] : cards(l.text, 42);
+    l.text = l.text.replace(' / ', ' ');
+    wide.forEach((lines) => {
+      const text = lines.join(' '), secs = Math.max(2.2, text.length / 14 + .7);
+      let read = 0; // a phone fits half as much, so it shows the same card in turns
+      const tall = (l.big ? [[text]] : l.whole ? [lines] : cards(text, 28)).map((part) => ({ lines: part, to: (read += part.join(' ').length + 1) / (text.length + 1) }));
+      cues.push({ shot: s, at: end, secs, big: !!l.big, wide: [{ lines, to: 1 }], tall });
+      end += secs;
+    });
+  });
+  s.secs = end - s.at;
+});
+times.set('guide-home-lab', times.get('terry-home-lab'));
+times.set('sketch-face', times.get('captions-and-numbers'));
+const chapters = [...new Set(shots.map((s) => s.ch))].map((name) => {
+  const own = shots.filter((s) => s.ch === name);
+  own[own.length - 1].last = true;
+  return { name, key: name.toLowerCase(), at: own[0].at, own };
+});
+
+const frame = (s, src) => `<${src ? 'span' : 'div'} class="frame ${s.ground}${s.cover ? ' cover' : ''}${s.top ? ' top' : ''}${s.mid ? ' mid' : ''}${s.grey ? ' grey' : ''}${s.fade ? ' fade' : ''}" style="--z:${s.z || 100};--zp:${s.zp || 100};--r:${(s.width / s.height).toFixed(4)};--at:${s.cover || '50% 100%'};--atp:${s.tall || s.cover || '50% 100%'};--shift:${s.shift || 0}%"${src ? '' : ' hidden'}><img ${src ? `src="${s.src}" loading="lazy" alt=""` : `alt="${md(s.alt)}" decoding="sync"`} width="${s.width}" height="${s.height}"></${src ? 'span' : 'div'}>`;
+
+/* Transcript */
+const receipt = (t) => `<p>${md(t.receipt)}</p><p class="src">${t.sources.map(link).join('')}</p>`;
+const guide = (g) => `<div class="take" id="t-${g.slug}"><h5 tabindex="-1">${md(g.title)}</h5><p>${md(g.summary)}</p><p>Updated ${day(g.updated)}</p><p class="src"><a href="${ccHref(g.url)}">Read the guide</a></p></div>`;
+const day = (d) => new Date(d + 'T12:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+const caseStudy = (p, s) => `${p.standfirst === p.summary ? '' : `<p class="stand">${md(p.standfirst)}</p>`}
+  <dl class="facts"><dt>Role</dt><dd>${md(p.role)}</dd><dt>Year</dt><dd>${p.year}</dd><dt>Status</dt><dd>${md(p.status)}</dd><dt>Made with</dt><dd>${md(p.stack.split(' · ').join(', '))}</dd>${
+    p.links.length || p.linksNote ? `<dt>Links</dt><dd>${p.links.map(link).join(' ')}${p.linksNote ? `${p.links.length ? '<br>' : ''}${md(p.linksNote)}` : ''}</dd>` : ''}</dl>
+  <ul class="nums">${p.numbers.map((n) => `<li>${md(n)}</li>`).join('')}</ul>
+  ${p.plate ? `<figure><div class="shot"><img src="${p.plate.src}" width="${p.plate.width}" height="${p.plate.height}" alt="${md(p.plate.alt)}" loading="lazy">${
+    p.plate.callouts.map((c, i) => `<span class="pin" aria-hidden="true" style="left:${c.x}%;top:${c.y}%">${i + 1}</span>`).join('')}</div><figcaption>${md(p.plate.caption)}</figcaption></figure>
+  ${p.plate.callouts.length ? `<ol>${p.plate.callouts.map((c) => `<li>${md(c.text)}</li>`).join('')}</ol>` : ''}` : ''}
+  ${caseHTML(p).replace(/<(\/?)h3>/g, '<$1h5>')}
+  ${p.pullQuote ? `<p class="pull">${md(p.pullQuote)}</p>` : ''}${p.note ? `<p>${md(p.note)}</p>` : ''}
+  ${s.take ? `<div class="take" id="t-${s.take.slug}"><h5 tabindex="-1">Take ${s.take.id}</h5><p class="said">${md(s.take.text)}</p>${receipt(s.take)}</div>` : ''}
+  ${CC.guides.filter((g) => g.project === p.slug).map(guide).join('')}`;
+const entry = (s) => {
+  const said = s.d ? [s.d.quote] : s.say.filter((l) => !l.big).map((l) => l.text);
+  return `<article class="entry" id="t-${s.id}"><a class="at" href="#${s.id}" data-at="${s.at}">${clock(s.at)}</a><div class="txt${s.p ? ' case' : ''}">
+  <h4 tabindex="-1">${md(s.p || s.d || s.take ? s.title : s.name)}</h4>${s.alt ? `<p class="seen">[${md(s.alt)}]</p>` : ''}${s.take && !s.p && s.caption ? `<p>${md(s.caption)}</p>` : ''}${said.map((t) => `<p class="said">${md(t)}</p>`).join('')}${
+    s.p ? caseStudy(s.p, s) : s.take ? receipt(s.take) : s.d ? `<p>Drawn from ${md(s.d.actor)}. Directed by ${md(s.d.director)}.</p>`
+    : s.e ? `<p>${day(s.e.date)}</p><p class="src"><a href="${s.e.url}">Read it on Substack</a></p>` : s.g ? `<p>Updated ${day(s.g.updated)}</p><p class="src"><a href="${ccHref(s.g.url)}">Read the guide</a></p>` : ''}</div></article>`;
+};
+const leads = { Drawings: md(CC.drawingsIntro), Writing: `${md(CC.writingIntro)} <a href="${CC.subscribe}">Subscribe on Substack</a>` };
+const ending = (id, title, html) => `<article class="entry" id="t-${id}"><a class="at" href="#${id}" aria-label="${title} in the credits">Credits</a><div class="txt"><h4 tabindex="-1">${title}</h4>${html}</div></article>`;
+const about = CC.bio.map((t) => `<p class="mid">${md(t)}</p>`).join('');
+const list = (tag, cls, items) => `<${tag} class="${cls}">${items.map((t) => `<li>${md(t)}</li>`).join('')}</${tag}>`;
+const back = '<button type="button" class="back" autofocus>Back to the film</button>';
+
+$('transcript').innerHTML = `<div class="head"><h2 id="transcript-h">Transcript</h2><ul>${[...chapters.map((c) => c.name), 'Credits'].map((n) => `<li><a href="#${n.toLowerCase()}">${n}</a></li>`).join('')}</ul>${back}</div>
+<div class="text">${chapters.map((c) => `<h3 id="t-${c.key}" tabindex="-1">${c.name}</h3>${leads[c.name] ? `<p class="lead">${leads[c.name]}</p>` : ''}${c.own.map(entry).join('')}`).join('')}
+<h3 id="t-credits" tabindex="-1">Credits</h3>${ending('about', md(CC.name), about)}${
+  ending('rules', 'Rules on set', `<ul class="rules">${CC.rules.map((r) => `<li id="t-${r.id.toLowerCase()}">${md(r.text)} ${link({ label: r.source, href: r.href })}</li>`).join('')}</ul>`)}${
+  ending('work-with-me', md(CC.hire.headline), `<p>${md(CC.hire.standfirst)}</p>${list('ul', 'can', CC.hire.help)}${list('ol', 'how', CC.hire.steps)}<p class="src"><a href="${CC.contact.url}">Message me on LinkedIn</a></p>`)}</div>`;
+
+/* Scenes */
+$('scenes').innerHTML = `<div class="head"><h2 id="scenes-h">Scenes</h2>${back}</div><div class="groups">${chapters.map((c) => `<h3>${c.name}</h3><div class="grid">${
+  c.own.map((s) => `<button type="button" data-at="${s.at}"><span class="cell ${s.ground}">${frame(s, true)}</span><span class="name">${md(s.name || s.title)}</span></button>`).join('')}</div>`).join('')}
+  <h3>Credits</h3><p class="more"><a href="#about">About me</a><a href="#rules">Rules on set</a><a href="#work-with-me">Work with me</a></p></div>`;
+
+/* Credits */
+const pair = (l, r, id) => `<div class="pair"${id ? ` id="${id}"` : ''}><dt>${l}</dt><dd>${r}</dd></div>`;
+$('credits').innerHTML = `<div class="part" id="about">${sig()}<h2 tabindex="-1">${md(CC.name)}</h2>${about}</div>
+<div class="part"><h2>Cast, in order of appearance</h2><dl>${CC.drawings.map((d) => pair(`<a href="#${d.slug}">${md(d.character)}</a>`, `${md(d.film)}, ${d.year}<small>Drawn from ${md(d.actor)}, directed by ${md(d.director)}</small>`)).join('')}</dl>
+  <h3>Extras and props</h3><div class="extras">${[...CC.sketchbook.sketches, CC.desk].map((s) => `<figure><img src="${s.src}" width="${s.width}" height="${s.height}" alt="${md(s.alt)}" loading="lazy"><figcaption>${md(s.caption)}</figcaption></figure>`).join('')}</div></div>
+<div class="part" id="rules"><h2 tabindex="-1">Rules on set</h2><dl>${CC.rules.map((r) => pair(link({ label: r.source, href: r.href }), md(r.text), r.id.toLowerCase())).join('')}</dl></div>
+<div class="part" id="work-with-me"><h2 tabindex="-1">${md(CC.hire.headline)}</h2><p class="mid">${md(CC.hire.standfirst)}</p>${list('ul', 'help', CC.hire.help)}${list('ol', 'steps', CC.hire.steps)}
+  <p class="ask"><a href="${CC.contact.url}">Message me on LinkedIn</a></p></div>
+<div class="part"><h2>Moving pictures</h2><dl>${shots.filter((s) => s.live).map((s) => pair(md(s.title), plain(s.live))).join('')}</dl>
+  <p class="mid after">${calm.matches ? '' : 'Drawn live in your browser. '}All of them are pieces from <a href="#linefield">linefield</a>.</p></div>`;
+document.querySelector('footer').innerHTML = `<ul class="away">${CC.social.map((s) => `<li>${link(s)}</li>`).join('')}</ul><p>© ${CC.since}–2026 ${md(CC.name)}</p><p><a href="#">Back to the first frame</a></p><p><a href="../index.html">Site studies</a></p>`;
+
+/* Dialogs: closing gives back the focus and the second you left from */
+const boxes = [$('scenes'), $('transcript')], play = $('play');
+let left = null;
+function open(box, from, name) {
+  pause();
+  if (!box.open) { left = { from, y: scrollY }; box.showModal(); box.scrollTop = 0; }
+  const el = name && $('t-' + name);
+  if (!el) return;
+  el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  (el.querySelector('[tabindex="-1"]') || el).focus({ preventScroll: true });
+}
+function leave() { left = null; boxes.forEach((d) => d.open && d.close()); }
+boxes.forEach((d) => {
+  d.addEventListener('close', () => {
+    if (!left) return;
+    scrollTo({ top: left.y, behavior: 'instant' });
+    left.from?.focus({ preventScroll: true });
+    left = null;
+  });
+  d.querySelector('.back').addEventListener('click', () => d.close());
+});
+
+/* The film: scroll position is the only state, everything on screen is drawn from it */
+const film = $('film'), pic = document.querySelector('.pic'), sub = $('sub'), range = $('pos'), title = $('title'), more = $('more'), time = $('time');
+const theme = document.querySelector('meta[name="theme-color"]');
+pic.innerHTML = shots.map((s) => frame(s)).join('') + sig('hidden').replace('"sig"', '"sig mark"');
+const frames = [...pic.querySelectorAll('.frame')], mark = pic.querySelector('.mark');
+film.style.setProperty('--len', Math.ceil(end * PX) + 'px');
+range.max = end.toFixed(1);
+const place = (t) => `left:calc((100% - var(--thumb))*${(t / end).toFixed(5)} + var(--thumb)/2)`;
+document.querySelector('.line').insertAdjacentHTML('beforeend', chapters.slice(1).map((c) => `<span class="tick" style="${place(c.at)}"></span>`).join(''));
+document.querySelector('.names').innerHTML = chapters.map((c) => `<button type="button" data-at="${c.at}" style="${place(c.at)}">${c.name}</button>`).join('');
+const names = [...document.querySelectorAll('.names button')];
+const roll = { title: 'Credits' };
+let shot, shown, cue = 0, label, second, queued = 0, timer = 0;
+
+function draw() {
+  queued = 0;
+  const y = Math.max(0, scrollY - film.offsetTop), t = Math.min(end, y / PX);
+  cue = cues.length - 1;
+  while (cue && cues[cue].at > t) cue--;
+  const c = cues[cue], s = c.shot, parts = narrow.matches ? c.tall : c.wide;
+  const part = parts.find((p) => p.to > (t - c.at) / c.secs) || parts[parts.length - 1];
+  if (s !== shot) cut(s);
+  if (part !== shown) { shown = part; speak(part.lines, c.big); }
+  if (!s.still && !calm.matches) frames[s.i].firstChild.style.scale = 1 + .05 * (t - s.at) / s.secs;
+  const rest = s.at + s.secs - t;
+  mark.toggleAttribute('hidden', !(s.last && rest > 0 && rest <= .8));
+  const now = y > end * PX + innerHeight / 2 ? roll : s;
+  if (now !== label) { label = now; caption(now); second = null; }
+  if (Math.abs(range.value - t) > .06) range.value = t;
+  range.style.setProperty('--p', t / end * 100 + '%');
+  if (second !== Math.floor(t)) {
+    second = Math.floor(t);
+    time.innerHTML = `${clock(t)}<i> / ${clock(end)}</i>`;
+    range.setAttribute('aria-valuetext', `${now.title}, ${clock(t)} of ${clock(end)}`);
+  }
+}
+function cut(s) {
+  shot = s;
+  root.dataset.ground = s.ground;
+  theme.content = { white: '#ffffff', black: '#000000', piece: '#0a0a0d' }[s.ground];
+  frames.forEach((f, i) => { f.hidden = i !== s.i; });
+  shots.slice(s.i, s.i + 3).forEach((n) => { const img = frames[n.i].firstChild; if (!img.getAttribute('src')) img.src = n.src; });
+  clearTimeout(timer);
+  pic.querySelectorAll('iframe').forEach((f) => f.remove());
+  if (s.live && !calm.matches) timer = setTimeout(() => { // not while someone is scrubbing past
+    const f = document.createElement('iframe');
+    f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+    f.addEventListener('load', () => { f.classList.add('on'); held = false; hold(false); });
+    f.src = `assets/lf/${s.live}.html`;
+    frames[s.i].append(f);
+  }, 160);
+}
+function hold(on) { // drawings move while the film moves, and settle within five seconds of the last scroll. Pause stops them at once
+  clearTimeout(rest);
+  if (!on && !playing) rest = setTimeout(hold, 4500, true);
+  if (on !== held) pic.querySelector('iframe')?.contentWindow.postMessage(on ? 'hold' : 'go', '*');
+  held = on;
+}
+function speak(lines, big) {
+  sub.className = big ? 'big' : '';
+  sub.innerHTML = lines.map((l) => `<span>${md(l)}</span>`).join(' ');
+  fit();
+}
+function fit() { // never more than two lines, never taller than the band
+  sub.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(sub).fontSize) || 23;
+  const lines = sub.className ? 2.2 : 2.44, room = sub.parentNode.clientHeight * .88;
+  while (size > 17 && (sub.offsetHeight > size * lines + 2 || sub.offsetHeight > room || sub.scrollWidth > sub.clientWidth)) sub.style.fontSize = --size + 'px';
+}
+function caption(now) {
+  const m = now.more;
+  title.textContent = now.title;
+  const held = document.activeElement === more;
+  more.hidden = !m && now.ch !== 'Opening';
+  more.className = m ? '' : 'phone'; // the menu has no room for this link on a phone, so the opening carries it
+  if (held && getComputedStyle(more).display === 'none') play.focus({ preventScroll: true });
+  more.textContent = m ? m.text : 'Work with me';
+  more.href = m ? m.url || '#' + m.read : '#work-with-me';
+  more.parentNode.classList.toggle('linked', !more.hidden);
+  names.forEach((n, i) => chapters[i].name === now.ch ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'));
+}
+const queue = () => { queued ||= requestAnimationFrame(draw); };
+const again = () => { shown = null; queue(); };
+addEventListener('scroll', () => { queue(); if (Math.abs(scrollY - head) > 2) hold(false); }, { passive: true }); // not for the film's own scrolling
+addEventListener('resize', again);
+calm.addEventListener?.('change', () => { shot = null; again(); });
+document.fonts?.ready.then(again);
+
+/* Playing scrolls the page and nothing else */
+let playing = false, head = 0, last = 0, loop = 0, rest = 0, held = false;
+function seek(t) {
+  head = film.offsetTop + (t > 0 ? Math.min(Math.ceil(t * PX) + 1, Math.floor(end * PX)) : 0); // one pixel past the cut, so rounding never shows the shot before
+  scrollTo({ top: head, behavior: 'instant' });
+  hold(false);
+  if ($('credits').contains(document.activeElement)) play.focus({ preventScroll: true }); // don't leave the keyboard down in the credits
+}
+function set(on) {
+  playing = on;
+  play.querySelector('path').setAttribute('d', on ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M3 1.5v13L14 8z');
+  play.querySelector('span').textContent = on ? 'Pause' : 'Play';
+  hold(!on);
+}
+function pause() { cancelAnimationFrame(loop); if (playing) set(false); }
+function start() {
+  pause();
+  if (scrollY >= root.scrollHeight - innerHeight - 2) seek(0);
+  head = scrollY;
+  last = 0;
+  set(true);
+  loop = requestAnimationFrame(run);
+}
+function run(ts) {
+  if (!playing) return;
+  if (Math.abs(scrollY - head) > 40) return pause(); // someone dragged the scrollbar
+  const gone = last ? Math.min(.25, (ts - last) / 1000) : 0, stop = root.scrollHeight - innerHeight;
+  last = ts;
+  head = Math.min(stop, head + gone * (head < film.offsetTop + end * PX ? PX : ROLL));
+  scrollTo({ top: head, behavior: 'instant' });
+  if (head >= stop) return pause();
+  loop = requestAnimationFrame(run);
+}
+function step(way) {
+  pause();
+  cancelAnimationFrame(queued);
+  draw(); // from where the page is now, so two quick presses count as two
+  const past = label === roll, n = past && way < 0 ? cue : cue + way;
+  if (n < cues.length) seek(cues[Math.max(0, n)].at);
+  else if (!past) go('credits');
+}
+play.addEventListener('click', () => playing ? pause() : start());
+range.addEventListener('input', () => { pause(); seek(+range.value); });
+addEventListener('wheel', pause, { passive: true });
+addEventListener('touchmove', pause, { passive: true });
+document.addEventListener('visibilitychange', () => document.hidden && pause());
+document.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || boxes.some((d) => d.open)) return;
+  if (/^(Arrow|Page|Home|End)/.test(e.key)) pause();
+  const onRange = e.target === range, side = { ArrowLeft: -1, ArrowRight: 1, ...(onRange && { ArrowDown: -1, ArrowUp: 1 }) }[e.key];
+  if (!onRange && !(side && e.target.closest?.('button')) && e.target.closest?.('a,button,input')) return;
+  if (side) { e.preventDefault(); step(side); }
+  else if (e.key === ' ' && !e.shiftKey) { e.preventDefault(); if (!e.repeat) playing ? pause() : start(); }
+});
+
+/* Names in the address, and every link and button that jumps */
+function go(name) {
+  if (name === 'transcript') return open($('transcript'), play);
+  const el = name && $(name);
+  if (times.has(name)) { leave(); seek(times.get(name)); }
+  else if (el && $('credits').contains(el)) {
+    pause(); leave();
+    el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    el.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
+  }
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest?.('a,[data-open],[data-at]');
+  if (!t || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const href = t.getAttribute('href') || '', name = href.slice(1);
+  if (t.dataset.open) return open($(t.dataset.open), t);
+  if (t.dataset.at) {
+    e.preventDefault();
+    const inside = t.closest('dialog');
+    leave(); seek(+t.dataset.at);
+    if (inside) play.focus({ preventScroll: true }); // Space plays from here
+    return;
+  }
+  if (href[0] !== '#') return;
+  if (t === more && label.more) { e.preventDefault(); return open($('transcript'), t, name); }
+  if (name === 'transcript') { e.preventDefault(); return open($('transcript'), t); }
+  if (t.closest('#transcript') && !t.classList.contains('at') && $('t-' + name)) { e.preventDefault(); return open($('transcript'), t, name); }
+  if (href === location.hash) { e.preventDefault(); go(name); }
+});
+const route = () => go(location.hash.slice(1));
+addEventListener('hashchange', route);
+set(false);
+draw();
+if (location.hash) route();
+})();
+</script>
+</body>
+</html>
